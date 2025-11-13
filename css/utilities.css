@@ -1,0 +1,778 @@
+/* ============================================
+   UTILITY CLASSES
+
+   Comprehensive utility class library for rapid UI development.
+   All utilities reference CSS variables from variables.css.
+
+   Naming Convention:
+   - Property abbreviation + size/value
+   - Responsive: property-{breakpoint}-value
+   - Example: mt-md (margin-top: var(--space-md))
+
+   ============================================ */
+
+/* ============================================
+   SPACING UTILITIES
+   ============================================ */
+
+/* Margin - All Sides */
+.m-0 { margin: 0; }
+.m-xs { margin: var(--space-xs); }
+.m-sm { margin: var(--space-sm); }
+.m-md { margin: var(--space-md); }
+.m-lg { margin: var(--space-lg); }
+.m-xl { margin: var(--space-xl); }
+.m-xxl { margin: var(--space-xxl); }
+.m-auto { margin: auto; }
+
+/* Margin Top */
+.mt-0 { margin-top: 0; }
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mt-xxl { margin-top: var(--space-xxl); }
+.mt-auto { margin-top: auto; }
+
+/* Margin Bottom */
+.mb-0 { margin-bottom: 0; }
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+.mb-xxl { margin-bottom: var(--space-xxl); }
+.mb-auto { margin-bottom: auto; }
+
+/* Margin Left */
+.ml-0 { margin-left: 0; }
+.ml-xs { margin-left: var(--space-xs); }
+.ml-sm { margin-left: var(--space-sm); }
+.ml-md { margin-left: var(--space-md); }
+.ml-lg { margin-left: var(--space-lg); }
+.ml-xl { margin-left: var(--space-xl); }
+.ml-xxl { margin-left: var(--space-xxl); }
+.ml-auto { margin-left: auto; }
+
+/* Margin Right */
+.mr-0 { margin-right: 0; }
+.mr-xs { margin-right: var(--space-xs); }
+.mr-sm { margin-right: var(--space-sm); }
+.mr-md { margin-right: var(--space-md); }
+.mr-lg { margin-right: var(--space-lg); }
+.mr-xl { margin-right: var(--space-xl); }
+.mr-xxl { margin-right: var(--space-xxl); }
+.mr-auto { margin-right: auto; }
+
+/* Margin Horizontal (Left + Right) */
+.mx-0 { margin-left: 0; margin-right: 0; }
+.mx-xs { margin-left: var(--space-xs); margin-right: var(--space-xs); }
+.mx-sm { margin-left: var(--space-sm); margin-right: var(--space-sm); }
+.mx-md { margin-left: var(--space-md); margin-right: var(--space-md); }
+.mx-lg { margin-left: var(--space-lg); margin-right: var(--space-lg); }
+.mx-xl { margin-left: var(--space-xl); margin-right: var(--space-xl); }
+.mx-xxl { margin-left: var(--space-xxl); margin-right: var(--space-xxl); }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Margin Vertical (Top + Bottom) */
+.my-0 { margin-top: 0; margin-bottom: 0; }
+.my-xs { margin-top: var(--space-xs); margin-bottom: var(--space-xs); }
+.my-sm { margin-top: var(--space-sm); margin-bottom: var(--space-sm); }
+.my-md { margin-top: var(--space-md); margin-bottom: var(--space-md); }
+.my-lg { margin-top: var(--space-lg); margin-bottom: var(--space-lg); }
+.my-xl { margin-top: var(--space-xl); margin-bottom: var(--space-xl); }
+.my-xxl { margin-top: var(--space-xxl); margin-bottom: var(--space-xxl); }
+
+/* Padding - All Sides */
+.p-0 { padding: 0; }
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+.p-xxl { padding: var(--space-xxl); }
+
+/* Padding Top */
+.pt-0 { padding-top: 0; }
+.pt-xs { padding-top: var(--space-xs); }
+.pt-sm { padding-top: var(--space-sm); }
+.pt-md { padding-top: var(--space-md); }
+.pt-lg { padding-top: var(--space-lg); }
+.pt-xl { padding-top: var(--space-xl); }
+.pt-xxl { padding-top: var(--space-xxl); }
+
+/* Padding Bottom */
+.pb-0 { padding-bottom: 0; }
+.pb-xs { padding-bottom: var(--space-xs); }
+.pb-sm { padding-bottom: var(--space-sm); }
+.pb-md { padding-bottom: var(--space-md); }
+.pb-lg { padding-bottom: var(--space-lg); }
+.pb-xl { padding-bottom: var(--space-xl); }
+.pb-xxl { padding-bottom: var(--space-xxl); }
+
+/* Padding Left */
+.pl-0 { padding-left: 0; }
+.pl-xs { padding-left: var(--space-xs); }
+.pl-sm { padding-left: var(--space-sm); }
+.pl-md { padding-left: var(--space-md); }
+.pl-lg { padding-left: var(--space-lg); }
+.pl-xl { padding-left: var(--space-xl); }
+.pl-xxl { padding-left: var(--space-xxl); }
+
+/* Padding Right */
+.pr-0 { padding-right: 0; }
+.pr-xs { padding-right: var(--space-xs); }
+.pr-sm { padding-right: var(--space-sm); }
+.pr-md { padding-right: var(--space-md); }
+.pr-lg { padding-right: var(--space-lg); }
+.pr-xl { padding-right: var(--space-xl); }
+.pr-xxl { padding-right: var(--space-xxl); }
+
+/* Padding Horizontal (Left + Right) */
+.px-0 { padding-left: 0; padding-right: 0; }
+.px-xs { padding-left: var(--space-xs); padding-right: var(--space-xs); }
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+.px-xxl { padding-left: var(--space-xxl); padding-right: var(--space-xxl); }
+
+/* Padding Vertical (Top + Bottom) */
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+.py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+.py-xxl { padding-top: var(--space-xxl); padding-bottom: var(--space-xxl); }
+
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+
+/* Display */
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-flex { display: flex; }
+.d-inline-flex { display: inline-flex; }
+.d-grid { display: grid; }
+.d-none { display: none; }
+
+/* Flexbox Direction */
+.flex-row { flex-direction: row; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-column { flex-direction: column; }
+.flex-column-reverse { flex-direction: column-reverse; }
+
+/* Flexbox Wrap */
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+.flex-wrap-reverse { flex-wrap: wrap-reverse; }
+
+/* Justify Content */
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+/* Align Items */
+.align-start { align-items: flex-start; }
+.align-end { align-items: flex-end; }
+.align-center { align-items: center; }
+.align-baseline { align-items: baseline; }
+.align-stretch { align-items: stretch; }
+
+/* Align Self */
+.align-self-start { align-self: flex-start; }
+.align-self-end { align-self: flex-end; }
+.align-self-center { align-self: center; }
+.align-self-baseline { align-self: baseline; }
+.align-self-stretch { align-self: stretch; }
+
+/* Flex Properties */
+.flex-1 { flex: 1; }
+.flex-auto { flex: auto; }
+.flex-initial { flex: initial; }
+.flex-none { flex: none; }
+
+/* Flex Grow */
+.flex-grow-0 { flex-grow: 0; }
+.flex-grow-1 { flex-grow: 1; }
+
+/* Flex Shrink */
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-shrink-1 { flex-shrink: 1; }
+
+/* Gap Utilities */
+.gap-0 { gap: 0; }
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* Row Gap */
+.row-gap-0 { row-gap: 0; }
+.row-gap-xs { row-gap: var(--space-xs); }
+.row-gap-sm { row-gap: var(--space-sm); }
+.row-gap-md { row-gap: var(--space-md); }
+.row-gap-lg { row-gap: var(--space-lg); }
+.row-gap-xl { row-gap: var(--space-xl); }
+
+/* Column Gap */
+.col-gap-0 { column-gap: 0; }
+.col-gap-xs { column-gap: var(--space-xs); }
+.col-gap-sm { column-gap: var(--space-sm); }
+.col-gap-md { column-gap: var(--space-md); }
+.col-gap-lg { column-gap: var(--space-lg); }
+.col-gap-xl { column-gap: var(--space-xl); }
+
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+
+/* Text Alignment */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+
+/* Text Transform */
+.text-uppercase { text-transform: uppercase; }
+.text-lowercase { text-transform: lowercase; }
+.text-capitalize { text-transform: capitalize; }
+.text-normal-case { text-transform: none; }
+
+/* Font Weight */
+.font-regular { font-weight: var(--regular); }
+.font-semibold { font-weight: var(--semibold); }
+.font-bold { font-weight: var(--bold); }
+
+/* Font Size */
+.text-tiny { font-size: var(--tiny); }
+.text-small { font-size: var(--small); }
+.text-body { font-size: var(--body); }
+.text-h4 { font-size: var(--heading-4); }
+.text-h3 { font-size: var(--heading-3); }
+.text-h2 { font-size: var(--heading-2); }
+.text-h1 { font-size: var(--heading-1); }
+
+/* Text Color */
+.text-dark { color: var(--text-dark); }
+.text-medium { color: var(--text-medium); }
+.text-light { color: var(--text-light); }
+.text-primary { color: var(--primary-green); }
+.text-white { color: var(--white); }
+.text-success { color: var(--success-green); }
+.text-warning { color: var(--warning-orange); }
+.text-error { color: var(--error-red); }
+
+/* Line Height */
+.leading-tight { line-height: 1.25; }
+.leading-normal { line-height: 1.5; }
+.leading-relaxed { line-height: 1.75; }
+.leading-loose { line-height: 2; }
+
+/* Text Decoration */
+.text-underline { text-decoration: underline; }
+.text-no-underline { text-decoration: none; }
+.text-line-through { text-decoration: line-through; }
+
+/* White Space */
+.whitespace-normal { white-space: normal; }
+.whitespace-nowrap { white-space: nowrap; }
+.whitespace-pre { white-space: pre; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+
+/* Text Overflow */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clip { text-overflow: clip; }
+
+/* Word Break */
+.break-normal { word-break: normal; }
+.break-words { word-break: break-word; }
+.break-all { word-break: break-all; }
+
+
+/* ============================================
+   BACKGROUND UTILITIES
+   ============================================ */
+
+.bg-white { background-color: var(--white); }
+.bg-background { background-color: var(--background); }
+.bg-primary { background-color: var(--primary-green); }
+.bg-success { background-color: var(--success-green); }
+.bg-warning { background-color: var(--warning-orange); }
+.bg-error { background-color: var(--error-red); }
+.bg-transparent { background-color: transparent; }
+
+/* WASP Component Backgrounds */
+.bg-wasp-who { background-color: var(--wasp-who); }
+.bg-wasp-action { background-color: var(--wasp-action); }
+.bg-wasp-situation { background-color: var(--wasp-situation); }
+.bg-wasp-pattern { background-color: var(--wasp-pattern); }
+
+
+/* ============================================
+   BORDER UTILITIES
+   ============================================ */
+
+/* Border Width - All Sides */
+.border { border: 1px solid var(--border-light); }
+.border-0 { border: 0; }
+.border-2 { border: 2px solid var(--border-light); }
+
+/* Border Width - Individual Sides */
+.border-t { border-top: 1px solid var(--border-light); }
+.border-t-0 { border-top: 0; }
+.border-t-2 { border-top: 2px solid var(--border-light); }
+
+.border-b { border-bottom: 1px solid var(--border-light); }
+.border-b-0 { border-bottom: 0; }
+.border-b-2 { border-bottom: 2px solid var(--border-light); }
+
+.border-l { border-left: 1px solid var(--border-light); }
+.border-l-0 { border-left: 0; }
+.border-l-2 { border-left: 2px solid var(--border-light); }
+
+.border-r { border-right: 1px solid var(--border-light); }
+.border-r-0 { border-right: 0; }
+.border-r-2 { border-right: 2px solid var(--border-light); }
+
+/* Border Radius */
+.rounded-none { border-radius: 0; }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* Border Color */
+.border-primary { border-color: var(--primary-green); }
+.border-light { border-color: var(--border-light); }
+.border-success { border-color: var(--success-green); }
+.border-warning { border-color: var(--warning-orange); }
+.border-error { border-color: var(--error-red); }
+
+
+/* ============================================
+   WIDTH & HEIGHT UTILITIES
+   ============================================ */
+
+/* Width */
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.w-1-2 { width: 50%; }
+.w-1-3 { width: 33.333333%; }
+.w-2-3 { width: 66.666667%; }
+.w-1-4 { width: 25%; }
+.w-3-4 { width: 75%; }
+
+/* Height */
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+
+/* Min Width */
+.min-w-0 { min-width: 0; }
+.min-w-full { min-width: 100%; }
+
+/* Min Height */
+.min-h-0 { min-height: 0; }
+.min-h-full { min-height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+/* Max Width */
+.max-w-sm { max-width: 640px; }
+.max-w-md { max-width: 768px; }
+.max-w-lg { max-width: 1024px; }
+.max-w-xl { max-width: 1280px; }
+.max-w-full { max-width: 100%; }
+.max-w-content { max-width: var(--max-content-width); }
+
+/* Max Height */
+.max-h-full { max-height: 100%; }
+.max-h-screen { max-height: 100vh; }
+
+
+/* ============================================
+   POSITION UTILITIES
+   ============================================ */
+
+.position-static { position: static; }
+.position-relative { position: relative; }
+.position-absolute { position: absolute; }
+.position-fixed { position: fixed; }
+.position-sticky { position: sticky; }
+
+/* Position Shorthands */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+
+/* Position Values */
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+
+/* ============================================
+   OVERFLOW UTILITIES
+   ============================================ */
+
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-scroll { overflow: scroll; }
+
+.overflow-x-auto { overflow-x: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-x-visible { overflow-x: visible; }
+.overflow-x-scroll { overflow-x: scroll; }
+
+.overflow-y-auto { overflow-y: auto; }
+.overflow-y-hidden { overflow-y: hidden; }
+.overflow-y-visible { overflow-y: visible; }
+.overflow-y-scroll { overflow-y: scroll; }
+
+
+/* ============================================
+   SHADOW UTILITIES
+   ============================================ */
+
+.shadow-none { box-shadow: none; }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+
+/* ============================================
+   Z-INDEX UTILITIES
+   ============================================ */
+
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.z-auto { z-index: auto; }
+
+
+/* ============================================
+   OPACITY UTILITIES
+   ============================================ */
+
+.opacity-0 { opacity: 0; }
+.opacity-25 { opacity: 0.25; }
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+
+/* ============================================
+   CURSOR UTILITIES
+   ============================================ */
+
+.cursor-auto { cursor: auto; }
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+.cursor-move { cursor: move; }
+.cursor-text { cursor: text; }
+
+
+/* ============================================
+   VISIBILITY UTILITIES
+   ============================================ */
+
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+
+/* ============================================
+   POINTER EVENTS UTILITIES
+   ============================================ */
+
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
+
+
+/* ============================================
+   TRANSITION UTILITIES
+   ============================================ */
+
+.transition-fast { transition: all var(--transition-fast); }
+.transition-normal { transition: all var(--transition-normal); }
+.transition-slow { transition: all var(--transition-slow); }
+.transition-none { transition: none; }
+
+
+/* ============================================
+   RESPONSIVE UTILITIES
+
+   Mobile-first approach: Base styles apply to all screens,
+   then override at larger breakpoints.
+
+   Breakpoints:
+   - Mobile: 320px+ (default)
+   - Tablet: 768px+
+   - Desktop: 1024px+
+   ============================================ */
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  /* Display */
+  .tablet\:d-block { display: block; }
+  .tablet\:d-inline { display: inline; }
+  .tablet\:d-inline-block { display: inline-block; }
+  .tablet\:d-flex { display: flex; }
+  .tablet\:d-grid { display: grid; }
+  .tablet\:d-none { display: none; }
+
+  /* Flexbox */
+  .tablet\:flex-row { flex-direction: row; }
+  .tablet\:flex-column { flex-direction: column; }
+
+  /* Text Alignment */
+  .tablet\:text-left { text-align: left; }
+  .tablet\:text-center { text-align: center; }
+  .tablet\:text-right { text-align: right; }
+
+  /* Spacing */
+  .tablet\:m-0 { margin: 0; }
+  .tablet\:p-0 { padding: 0; }
+  .tablet\:mt-md { margin-top: var(--space-md); }
+  .tablet\:mb-md { margin-bottom: var(--space-md); }
+  .tablet\:px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+  .tablet\:py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  /* Display */
+  .desktop\:d-block { display: block; }
+  .desktop\:d-inline { display: inline; }
+  .desktop\:d-inline-block { display: inline-block; }
+  .desktop\:d-flex { display: flex; }
+  .desktop\:d-grid { display: grid; }
+  .desktop\:d-none { display: none; }
+
+  /* Flexbox */
+  .desktop\:flex-row { flex-direction: row; }
+  .desktop\:flex-column { flex-direction: column; }
+
+  /* Text Alignment */
+  .desktop\:text-left { text-align: left; }
+  .desktop\:text-center { text-align: center; }
+  .desktop\:text-right { text-align: right; }
+
+  /* Spacing */
+  .desktop\:m-0 { margin: 0; }
+  .desktop\:p-0 { padding: 0; }
+  .desktop\:mt-lg { margin-top: var(--space-lg); }
+  .desktop\:mb-lg { margin-bottom: var(--space-lg); }
+  .desktop\:px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+  .desktop\:py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+}
+
+
+/* ============================================
+   HIDE/SHOW UTILITIES BY BREAKPOINT
+
+   Usage:
+   - .hide-mobile: Hidden on mobile, visible on tablet+
+   - .hide-tablet: Hidden on tablet, visible on mobile and desktop
+   - .hide-desktop: Hidden on desktop, visible on mobile and tablet
+   - .show-mobile-only: Visible only on mobile
+   - .show-tablet-only: Visible only on tablet
+   - .show-desktop-only: Visible only on desktop
+   ============================================ */
+
+/* Hide on Mobile (show on tablet+) */
+.hide-mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hide-mobile {
+    display: block;
+  }
+}
+
+/* Hide on Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hide-tablet {
+    display: none;
+  }
+}
+
+/* Hide on Desktop */
+@media (min-width: 1024px) {
+  .hide-desktop {
+    display: none;
+  }
+}
+
+/* Show on Mobile Only */
+.show-mobile-only {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .show-mobile-only {
+    display: none;
+  }
+}
+
+/* Show on Tablet Only */
+.show-tablet-only {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .show-tablet-only {
+    display: block;
+  }
+}
+
+/* Show on Desktop Only */
+.show-desktop-only {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .show-desktop-only {
+    display: block;
+  }
+}
+
+
+/* ============================================
+   ACCESSIBILITY UTILITIES
+
+   Screen-reader only content, focus states, etc.
+   ============================================ */
+
+/* Screen Reader Only - Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible for keyboard navigation */
+.focus-visible:focus {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+/* Remove focus outline (use with caution, ensure alternative focus indicator) */
+.focus-none:focus {
+  outline: none;
+}
+
+
+/* ============================================
+   UTILITY COMBINATIONS
+
+   Common utility combinations for frequent patterns
+   ============================================ */
+
+/* Centered container with max width */
+.container {
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+/* Flex center - horizontally and vertically */
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Flex between - space between with vertical center */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Aspect Ratios */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+
+/* ============================================
+   PRINT UTILITIES
+
+   Utilities specific to print media
+   ============================================ */
+
+@media print {
+  .print\:d-none {
+    display: none !important;
+  }
+
+  .print\:d-block {
+    display: block !important;
+  }
+
+  .print\:break-before {
+    page-break-before: always;
+  }
+
+  .print\:break-after {
+    page-break-after: always;
+  }
+
+  .print\:break-inside-avoid {
+    page-break-inside: avoid;
+  }
+}
