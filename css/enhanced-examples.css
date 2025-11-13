@@ -212,7 +212,8 @@
   font-weight: 600;
 }
 
-.prompt-part.who {
+.prompt-part.who,
+.prompt-part.role {
   background: rgba(76, 175, 80, 0.2);
   color: #1b5e20;
 }
@@ -222,12 +223,14 @@
   color: #0d47a1;
 }
 
-.prompt-part.situation {
+.prompt-part.situation,
+.prompt-part.context {
   background: rgba(255, 193, 7, 0.3);
   color: #795600;
 }
 
-.prompt-part.pattern {
+.prompt-part.pattern,
+.prompt-part.end-format {
   background: rgba(156, 39, 176, 0.2);
   color: #4a148c;
 }
@@ -247,20 +250,24 @@
   border-left: 4px solid;
 }
 
-.prompt-breakdown-item.who {
-  border-left-color: var(--wasp-who);
+.prompt-breakdown-item.who,
+.prompt-breakdown-item.care-role {
+  border-left-color: var(--care-role);
 }
 
-.prompt-breakdown-item.action {
-  border-left-color: var(--wasp-action);
+.prompt-breakdown-item.action,
+.prompt-breakdown-item.care-action {
+  border-left-color: var(--care-action);
 }
 
-.prompt-breakdown-item.situation {
-  border-left-color: var(--wasp-situation);
+.prompt-breakdown-item.situation,
+.prompt-breakdown-item.care-context {
+  border-left-color: var(--care-context);
 }
 
-.prompt-breakdown-item.pattern {
-  border-left-color: var(--wasp-pattern);
+.prompt-breakdown-item.pattern,
+.prompt-breakdown-item.care-end-format {
+  border-left-color: var(--care-end-format);
 }
 
 .prompt-breakdown-icon {
@@ -275,24 +282,28 @@
   font-weight: 700;
 }
 
-.prompt-breakdown-item.who .prompt-breakdown-icon {
+.prompt-breakdown-item.who .prompt-breakdown-icon,
+.prompt-breakdown-item.care-role .prompt-breakdown-icon {
   background: rgba(76, 175, 80, 0.2);
-  color: var(--wasp-who);
+  color: var(--care-role);
 }
 
-.prompt-breakdown-item.action .prompt-breakdown-icon {
+.prompt-breakdown-item.action .prompt-breakdown-icon,
+.prompt-breakdown-item.care-action .prompt-breakdown-icon {
   background: rgba(33, 150, 243, 0.2);
-  color: var(--wasp-action);
+  color: var(--care-action);
 }
 
-.prompt-breakdown-item.situation .prompt-breakdown-icon {
+.prompt-breakdown-item.situation .prompt-breakdown-icon,
+.prompt-breakdown-item.care-context .prompt-breakdown-icon {
   background: rgba(255, 193, 7, 0.3);
-  color: var(--wasp-situation);
+  color: var(--care-context);
 }
 
-.prompt-breakdown-item.pattern .prompt-breakdown-icon {
+.prompt-breakdown-item.pattern .prompt-breakdown-icon,
+.prompt-breakdown-item.care-end-format .prompt-breakdown-icon {
   background: rgba(156, 39, 176, 0.2);
-  color: var(--wasp-pattern);
+  color: var(--care-end-format);
 }
 
 .prompt-breakdown-content {
@@ -307,20 +318,24 @@
   margin-bottom: 4px;
 }
 
-.prompt-breakdown-item.who .prompt-breakdown-label {
-  color: var(--wasp-who);
+.prompt-breakdown-item.who .prompt-breakdown-label,
+.prompt-breakdown-item.care-role .prompt-breakdown-label {
+  color: var(--care-role);
 }
 
-.prompt-breakdown-item.action .prompt-breakdown-label {
-  color: var(--wasp-action);
+.prompt-breakdown-item.action .prompt-breakdown-label,
+.prompt-breakdown-item.care-action .prompt-breakdown-label {
+  color: var(--care-action);
 }
 
-.prompt-breakdown-item.situation .prompt-breakdown-label {
-  color: var(--wasp-situation);
+.prompt-breakdown-item.situation .prompt-breakdown-label,
+.prompt-breakdown-item.care-context .prompt-breakdown-label {
+  color: var(--care-context);
 }
 
-.prompt-breakdown-item.pattern .prompt-breakdown-label {
-  color: var(--wasp-pattern);
+.prompt-breakdown-item.pattern .prompt-breakdown-label,
+.prompt-breakdown-item.care-end-format .prompt-breakdown-label {
+  color: var(--care-end-format);
 }
 
 .prompt-breakdown-text {
@@ -605,6 +620,86 @@
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-dark);
+}
+
+/* ===== CARE Framework Styles ===== */
+
+/* CARE component boxes - reordered for CARE sequence */
+.care-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border-left: 4px solid;
+}
+
+.care-box.care-context {
+  background: rgba(255, 193, 7, 0.1);
+  border-color: var(--care-context);
+}
+
+.care-box.care-action {
+  background: rgba(33, 150, 243, 0.1);
+  border-color: var(--care-action);
+}
+
+.care-box.care-role {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: var(--care-role);
+}
+
+.care-box.care-end-format {
+  background: rgba(156, 39, 176, 0.1);
+  border-color: var(--care-end-format);
+}
+
+.care-label {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* Legacy WASP boxes for backward compatibility */
+.wasp-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border-left: 4px solid;
+}
+
+.wasp-box.wasp-who {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: var(--care-role);
+}
+
+.wasp-box.wasp-action {
+  background: rgba(33, 150, 243, 0.1);
+  border-color: var(--care-action);
+}
+
+.wasp-box.wasp-situation {
+  background: rgba(255, 193, 7, 0.1);
+  border-color: var(--care-context);
+}
+
+.wasp-box.wasp-pattern {
+  background: rgba(156, 39, 176, 0.1);
+  border-color: var(--care-end-format);
+}
+
+.wasp-label {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* Example sections supporting both frameworks */
+.example-care,
+.example-wasp {
+  margin: 24px 0;
 }
 
 /* ===== MOBILE OPTIMIZATIONS ===== */

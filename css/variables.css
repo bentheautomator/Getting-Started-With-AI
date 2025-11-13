@@ -19,7 +19,17 @@
   --wasp-action: #2196F3;
   --wasp-situation: #FFC107;
   --wasp-pattern: #9C27B0;
+  /* CARE Component Colors */
+  --care-context: #FFC107;    /* Was situation - now first */
+  --care-action: #2196F3;     /* Stays the same */
+  --care-role: #4CAF50;       /* Was who */
+  --care-end-format: #9C27B0; /* Was pattern */
 
+  /* Legacy WASP mappings for backward compatibility */
+  --wasp-who: var(--care-role);
+  --wasp-action: var(--care-action);
+  --wasp-situation: var(--care-context);
+  --wasp-pattern: var(--care-end-format);
   /* Font Sizes */
   --heading-1: 32px;
   --heading-2: 26px;

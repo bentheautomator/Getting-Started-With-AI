@@ -281,34 +281,60 @@ Visual assets (SVG files) are in root directory with `visual-*.svg` naming patte
 
 ## Deployment
 
+This is a **pure static HTML site** with zero dependencies. It works on any hosting platform.
+
 ### Quick Deploy Options
 
-**Netlify (Recommended):**
-1. Drag entire folder to https://app.netlify.com
-2. Done - live in ~30 seconds
+**Netlify (Recommended - Easiest):**
+1. Drag entire project folder to https://app.netlify.com
+2. Site is live in ~30 seconds
+3. No configuration needed - Netlify auto-detects HTML
 
-**Vercel:**
+**GitHub Pages (Free for Public Repos):**
+1. Push to GitHub repository
+2. Settings → Pages → Select branch `main`, folder `/` (root)
+3. Site live at `username.github.io/repo-name`
+4. No configuration needed
+
+**Vercel (Alternative):**
 ```bash
 npm install -g vercel
 vercel
+# Follow prompts - live in 30 seconds
 ```
 
-**GitHub Pages:**
-1. Push to GitHub
-2. Settings → Pages → Select branch
-3. Site live at username.github.io/repo-name
+**Any Static Host:**
+Upload all files via FTP/SFTP. Works on:
+- Apache servers
+- Nginx servers
+- AWS S3 + CloudFront
+- Azure Static Web Apps
+- Any web hosting with HTML support
 
 ### Pre-Deployment Checklist
 
-- All 9 content pages created and linked
-- All navigation links working
-- Mobile menu functional
-- Copy buttons working on all examples
-- Progress tracking functioning
-- No console errors
-- Tested in Chrome, Safari, Firefox, Edge
-- Print test for reference materials (quick-reference.html)
-- All SVG assets moved to assets/images/ directory
+- ✓ All 10 pages (1 homepage + 9 content pages) linked correctly
+- ✓ Navigation shows both CARE and WASP frameworks
+- ✓ All CTAs use consistent styling (margin-bottom: 48px, min-width: 250px)
+- ✓ Page titles say "CARE & BAIT Guide" (not "WASP & BAIT Guide")
+- ✓ Footers say "CARE & BAIT Guide" (not "WASP & BAIT Guide")
+- ✓ Mobile menu functional
+- ✓ Copy buttons working on all examples
+- ✓ Progress tracking functioning (localStorage)
+- ✓ No console errors
+- ✓ Tested in Chrome, Safari, Firefox, Edge
+- ✓ Print test for reference materials
+- ✓ BAIT checklist works with both CARE and WASP
+
+### Why No Build Process?
+
+This site intentionally avoids build tools for:
+- **Instant deployment** - Upload files, done
+- **Easy editing** - Edit HTML directly, no compilation
+- **Zero dependencies** - No npm, no Node.js required
+- **Maximum compatibility** - Works on any host
+- **Fast page loads** - No bundle overhead
+- **Simple maintenance** - What you see is what deploys
 
 ## Testing
 
@@ -407,3 +433,49 @@ Use provided bash scripts:
 - `apply-all-fixes.sh` - Apply multiple fixes
 
 All scripts modify files in `pages/` directory using `sed`.
+
+### Maintaining Navigation/Header/Footer Across Pages
+
+The site intentionally duplicates header/nav/footer HTML across all 10 pages for:
+- **SEO** - All links visible to search engines in raw HTML
+- **Performance** - No JavaScript fetch delays or FOUC
+- **Accessibility** - Works perfectly without JavaScript
+- **Reliability** - No component loading failures
+- **Simplicity** - What you see is what you deploy
+
+**To Update Navigation:**
+
+**Option 1: Use Bash Scripts (Recommended)**
+```bash
+./update-all-pages.sh  # Updates all pages with consistent nav
+```
+
+**Option 2: Find & Replace in Editor**
+- VS Code: `Cmd+Shift+F` (Find in Files)
+- Search in: `pages/` directory
+- Find: [old navigation HTML]
+- Replace: [new navigation HTML]
+- Replace All
+
+**Option 3: Manual Update**
+If changing just one link:
+1. Open all 10 files (index.html + pages/*.html)
+2. Make identical change in each
+3. Takes ~5 minutes
+
+**Maintenance Reality:**
+- Navigation changes ~once every 2-3 months
+- Takes 5 minutes with find/replace
+- NOT a maintenance burden worth solving with components
+- Duplication is intentional and beneficial
+
+**Why Not Components?**
+We evaluated JavaScript component loading but rejected it because:
+- ❌ Degrades SEO (nav not in initial HTML)
+- ❌ Breaks accessibility (requires JavaScript)
+- ❌ Adds 1-2 second FOUC on page load
+- ❌ Introduces fetch failures as failure mode
+- ❌ 10x testing complexity
+- ❌ Solves a non-problem (nav rarely changes)
+
+Keep it simple. Embrace the static approach.
