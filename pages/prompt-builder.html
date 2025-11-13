@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt Builder - CARE & BAIT Guide</title>
+  <title>Prompt Builder - AI Frameworks Made Easy</title>
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -293,7 +293,7 @@
   <div class="site-wrapper">
     <header class="site-header">
       <div class="header-content">
-        <a href="../index.html" class="site-logo">🎯 CARE & BAIT</a>
+        <a href="../index.html" class="site-logo">🎯 AI Frameworks Made Easy</a>
         <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
           <div class="font-size-toggle" aria-label="Font size control">
             <button class="font-size-btn" data-size="small" aria-label="Small text" title="Small">S</button>
@@ -405,17 +405,17 @@
             <form id="prompt-form">
               <div class="form-group" id="field1-group">
                 <label for="who">
-                  <span id="field1-label">R - Role</span>
-                  <span class="label-helper" id="field1-helper">What expert should the AI be?</span>
+                  <span id="field1-label">C - Context</span>
+                  <span class="label-helper" id="field1-helper">What background does the AI need?</span>
                 </label>
                 <input
                   type="text"
                   id="who"
-                  placeholder="e.g., You are a professional pest control customer service manager"
+                  placeholder="e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price"
                   maxlength="200"
                 >
                 <div class="char-counter"><span id="who-count">0</span>/200</div>
-                <div class="field-hint" id="field1-hint">💡 Tip: Be specific about expertise level and audience focus</div>
+                <div class="field-hint" id="field1-hint">💡 Tip: Include relevant details: audience, location, constraints, specific circumstances</div>
               </div>
 
               <div class="form-group" id="field2-group">
@@ -434,16 +434,16 @@
 
               <div class="form-group" id="field3-group">
                 <label for="situation">
-                  <span id="field3-label">C - Context</span>
-                  <span class="label-helper" id="field3-helper">What background does the AI need?</span>
+                  <span id="field3-label">R - Role</span>
+                  <span class="label-helper" id="field3-helper">What expert should the AI be?</span>
                 </label>
                 <textarea
                   id="situation"
-                  placeholder="e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price"
+                  placeholder="e.g., You are a professional pest control customer service manager"
                   maxlength="500"
                 ></textarea>
                 <div class="char-counter"><span id="situation-count">0</span>/500</div>
-                <div class="field-hint" id="field3-hint">💡 Tip: Include relevant details: audience, location, constraints, specific circumstances</div>
+                <div class="field-hint" id="field3-hint">💡 Tip: Be specific about expertise level and audience focus</div>
               </div>
 
               <div class="form-group" id="field4-group">
@@ -552,7 +552,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2025 CARE & BAIT Guide</p>
+          <p>&copy; 2025 AI Frameworks Made Easy</p>
         </div>
       </div>
     </footer>
@@ -580,10 +580,10 @@
         description: 'CARE: Context → Action → Role → End Format (Default, recommended for beginners)',
         fields: {
           field1: {
-            label: 'R - Role',
-            helper: 'What expert should the AI be?',
-            placeholder: 'e.g., You are a professional pest control customer service manager',
-            hint: '💡 Tip: Be specific about expertise level and audience focus'
+            label: 'C - Context',
+            helper: 'What background does the AI need?',
+            placeholder: 'e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price',
+            hint: '💡 Tip: Include relevant details: audience, location, constraints, specific circumstances'
           },
           field2: {
             label: 'A - Action',
@@ -592,10 +592,10 @@
             hint: '💡 Tip: Use action verbs like Write, Create, Explain, Generate'
           },
           field3: {
-            label: 'C - Context',
-            helper: 'What background does the AI need?',
-            placeholder: 'e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price',
-            hint: '💡 Tip: Include relevant details: audience, location, constraints, specific circumstances'
+            label: 'R - Role',
+            helper: 'What expert should the AI be?',
+            placeholder: 'e.g., You are a professional pest control customer service manager',
+            hint: '💡 Tip: Be specific about expertise level and audience focus'
           },
           field4: {
             label: 'E - End Format',
@@ -610,7 +610,7 @@
           examples: '<strong>I</strong>nclude Examples - End Format shows desired style',
           tone: '<strong>T</strong>one & Format - Length and tone specified in End Format'
         },
-        assemblyOrder: ['situation', 'action', 'who', 'pattern'] // Context, Action, Role, End Format
+        assemblyOrder: ['who', 'action', 'situation', 'pattern'] // Context, Action, Role, End Format (field1, field2, field3, field4)
       },
       wasp: {
         title: '🐝 Build Your WASP Prompt',

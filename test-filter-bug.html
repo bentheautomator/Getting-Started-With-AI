@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Filter Bug Test</title>
+  <style>
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border: 2px solid red; /* Debug border */
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border: 2px solid #ccc;
+      background: white;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: green;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Filter Bug Diagnostic</h1>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" id="filter-tabs-test">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="customer">Customer Service</button>
+      <button class="filter-btn" data-category="marketing">Marketing</button>
+    </div>
+  </div>
+
+  <div id="examples-container" style="border: 2px solid blue; min-height: 200px; padding: 20px;">
+    Examples will appear here
+  </div>
+
+  <div id="debug-output" style="margin-top: 20px; padding: 10px; background: #f0f0f0;">
+    Debug output will appear here
+  </div>
+
+  <script>
+    const debugOutput = document.getElementById('debug-output');
+
+    function log(message) {
+      console.log(message);
+      debugOutput.innerHTML += `<div>${message}</div>`;
+    }
+
+    log('Script loaded');
+    log('Filter tabs element exists: ' + (document.getElementById('filter-tabs-test') !== null));
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      log('Attaching listener to button: ' + btn.dataset.category);
+
+      btn.addEventListener('click', () => {
+        log('Button clicked: ' + btn.dataset.category);
+
+        try {
+          // Remove active from all
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active');
+            log('Removed active from: ' + b.dataset.category);
+          });
+
+          // Add active to clicked
+          btn.classList.add('active');
+          log('Added active to: ' + btn.dataset.category);
+
+          // Render examples
+          renderExamples(btn.dataset.category);
+
+          log('Filter tabs still visible: ' + (document.getElementById('filter-tabs-test').offsetHeight > 0));
+
+        } catch (error) {
+          log('ERROR: ' + error.message);
+          console.error(error);
+        }
+      });
+    });
+
+    function renderExamples(category) {
+      log('Rendering examples for category: ' + category);
+      const container = document.getElementById('examples-container');
+      container.innerHTML = `<p>Showing ${category} examples</p>`;
+      log('Examples rendered successfully');
+    }
+  </script>
+</body>
+</html>
