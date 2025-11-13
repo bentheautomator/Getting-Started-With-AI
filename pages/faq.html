@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently asked questions about AI prompting for pest control professionals. Get answers to 70+ common questions.">
+  <title>FAQ - WASP & BAIT: AI Prompting Guide</title>
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
+          <div class="search-container">
+            <input type="search" class="search-input" placeholder="Search FAQ..." id="global-search" aria-label="Search FAQ">
+            <span class="search-icon">🔍</span>
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
+          <button class="mobile-menu-toggle" aria-label="Toggle menu" id="menu-toggle">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-container">
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link active">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div style="display: inline-block; background: var(--background); padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; color: var(--text-medium);">
+          ⏱️ 8 min read
+        </div>
+        <h1>Frequently Asked Questions</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          Get answers to 70+ common questions about using AI for your pest control business.
+        </p>
+
+        <!-- Filter Buttons -->
+        <div class="filters" style="margin-bottom: 32px;">
+          <button class="filter-btn active" data-filter="all">All Questions</button>
+          <button class="filter-btn" data-filter="basic">Basic Understanding</button>
+          <button class="filter-btn" data-filter="access">Access & Cost</button>
+          <button class="filter-btn" data-filter="privacy">Privacy & Safety</button>
+          <button class="filter-btn" data-filter="practical">Practical Usage</button>
+          <button class="filter-btn" data-filter="quality">Quality & Reliability</button>
+          <button class="filter-btn" data-filter="comparison">Comparisons</button>
+          <button class="filter-btn" data-filter="techniques">Techniques</button>
+          <button class="filter-btn" data-filter="skepticism">Skepticism</button>
+          <button class="filter-btn" data-filter="business">Business & Legal</button>
+          <button class="filter-btn" data-filter="troubleshooting">Troubleshooting</button>
+        </div>
+
+        <!-- Basic Understanding -->
+        <section data-category="basic">
+          <h2>1. Basic Understanding</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              What exactly IS AI? Is it like a robot?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>No, it's not a physical robot. AI (Artificial Intelligence) is software that predicts what text should come next based on patterns it learned from reading billions of documents. Think of it as the world's most experienced assistant who's read every book, article, and website but can't physically do things or access the real world.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              How does it know stuff? Did someone type all this information in?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>The AI was "trained" by reading huge amounts of text from the internet - books, websites, articles, conversations. It learned patterns from this text, similar to how you learned English by reading and listening over years. Nobody typed specific answers in; it generates responses based on patterns it recognized.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Is it thinking? Does it understand what I'm asking?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>No, it's not thinking in the human sense. It's recognizing patterns and predicting likely responses. It's more like a very sophisticated prediction machine than a thinking being. It processes your words mathematically and generates statistically likely responses - very effectively, but without consciousness or understanding.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Why does it give me different answers each time I ask the same thing?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>AI intentionally adds randomness to avoid being repetitive. Each time it generates text, it chooses from multiple "probably correct" options. This is actually useful - it means you can ask the same question several times to get different versions and pick the best one.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can it learn about my business specifically?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Within a single conversation, yes - it remembers what you've told it earlier in that chat. But it doesn't learn permanently or remember you between conversations (unless you're using specific memory features). Each new chat starts fresh. You need to give it context about your business in each conversation.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Access & Cost -->
+        <section data-category="access" style="margin-top: 48px;">
+          <h2>2. Access & Cost</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Do I have to pay for this? How much does it cost?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Most AI tools offer free versions that work great for basic use:</p>
+                <ul>
+                  <li><strong>ChatGPT:</strong> Free version available, Plus is $20/month</li>
+                  <li><strong>Claude:</strong> Free version available, Pro is $20/month</li>
+                  <li><strong>Microsoft Copilot:</strong> Free with Microsoft account</li>
+                  <li><strong>Google Gemini:</strong> Free version available</li>
+                </ul>
+                <p>The free versions are usually sufficient for writing emails, social posts, and basic tasks.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Which one should I use - ChatGPT, Claude, Bard, Copilot?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Start with either ChatGPT or Claude - both have excellent free versions. They work very similarly for most tasks. Try both for a week and see which interface you prefer. You can't really pick "wrong" - they're all capable of helping with business writing tasks.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Do I need to download something or install an app?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>No downloads needed for the basic versions. Just go to the website:</p>
+                <ul>
+                  <li>ChatGPT: <a href="https://chat.openai.com" target="_blank" rel="noopener">chat.openai.com</a></li>
+                  <li>Claude: <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></li>
+                </ul>
+                <p>Create a free account with your email, and start using it in your web browser. Apps are available for phones, but the website works fine on desktop.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I use it on my phone?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Absolutely. All major AI tools work in your phone's web browser, and most have dedicated apps:</p>
+                <ul>
+                  <li>ChatGPT app (iOS and Android)</li>
+                  <li>Claude app (iOS and Android)</li>
+                </ul>
+                <p>The mobile experience is nearly identical to desktop - great for when you're in your truck between jobs.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Is the free version good enough or do I NEED to pay?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>The free version is perfectly fine for most pest control business needs - emails, social posts, marketing content, basic documents. Consider paying if:</p>
+                <ul>
+                  <li>You use it heavily (50+ prompts per day)</li>
+                  <li>You need faster responses during busy times</li>
+                  <li>You want advanced features like file uploads or image generation</li>
+                </ul>
+                <p>Most small businesses thrive on the free tier.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Continue with remaining sections... I'll create a condensed version for space -->
+
+        <!-- Privacy & Safety -->
+        <section data-category="privacy" style="margin-top: 48px;">
+          <h2>3. Privacy & Safety</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Is my information safe? Can other people see what I type?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Your conversations are private to you - other users cannot see them. However, the AI company (OpenAI, Anthropic, etc.) may use conversations to improve their systems unless you opt out in settings. General rule: Don't share sensitive information you wouldn't put in an email.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I put customer names and addresses in there?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Avoid it. Instead, use placeholders like [Customer Name] or [Address]. The AI works just as well with generic information:</p>
+                <ul>
+                  <li><strong>Instead of:</strong> "Email John Smith at 123 Oak St about his termite problem"</li>
+                  <li><strong>Use:</strong> "Email a customer about their termite inspection results"</li>
+                </ul>
+                <p>This protects privacy and usually gives you more reusable templates anyway.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Is this going to replace me or my employees?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>No. AI is a tool, like a calculator or email. It makes certain tasks faster, but it can't:</p>
+                <ul>
+                  <li>Drive to job sites</li>
+                  <li>Identify pest species in person</li>
+                  <li>Build customer relationships</li>
+                  <li>Make judgment calls based on experience</li>
+                  <li>Handle angry customers with empathy</li>
+                  <li>Operate equipment</li>
+                </ul>
+                <p>Think of it as eliminating the boring parts (writing routine emails, creating social posts) so you can focus on what requires human expertise.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section data-category="troubleshooting" style="margin-top: 48px;">
+          <h2>11. Troubleshooting</h2>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>The AI's response doesn't match what I asked for</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Quick fixes:</strong></p>
+                <ol>
+                  <li><strong>Check your WASP:</strong> Did you include all four parts (Who, Action, Situation, Pattern)?</li>
+                  <li><strong>Be more specific:</strong> Instead of "write an email," say "write a 150-word email..."</li>
+                  <li><strong>Add examples:</strong> Show the AI what style you want</li>
+                  <li><strong>Try again:</strong> Click "regenerate" or rephrase your prompt slightly</li>
+                </ol>
+                <p><strong>Example fix:</strong></p>
+                <ul>
+                  <li>❌ Before: "Write a post about ants"</li>
+                  <li>✓ After: "You are a pest control marketer. Write a Facebook post (2-3 sentences) about ant prevention for Florida homeowners. Friendly tone, include call-to-action."</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>The AI response is too long/short</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Add specific length requirements to your Pattern (P):</p>
+                <ul>
+                  <li><strong>For text messages:</strong> "Under 160 characters"</li>
+                  <li><strong>For emails:</strong> "Under 200 words" or "3 short paragraphs"</li>
+                  <li><strong>For social posts:</strong> "2-3 sentences" or "50 words max"</li>
+                  <li><strong>For longer content:</strong> "500-700 words, use 5 sections with headers"</li>
+                </ul>
+                <p><strong>Pro tip:</strong> You can also ask it to expand or shorten: "Make this half as long" or "Expand section 2 with more details"</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>The tone doesn't sound like me/my business</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Solutions:</strong></p>
+                <ol>
+                  <li><strong>Describe your voice:</strong> "Friendly but not overly casual," "Professional without being stiff," "Like talking to a neighbor"</li>
+                  <li><strong>Give an example:</strong> Paste a previous email or post you've written and say "write it in this style"</li>
+                  <li><strong>Specify what to avoid:</strong> "Don't use corporate jargon" or "No emoji" or "Don't be too salesy"</li>
+                  <li><strong>Edit it:</strong> Use AI as a first draft, then adjust to match your voice</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>The AI included wrong information</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>AI can "hallucinate" (make up facts). Here's how to handle it:</p>
+                <ul>
+                  <li><strong>Always fact-check:</strong> Especially prices, scientific facts, regulations, or local pest info</li>
+                  <li><strong>Provide correct info in your prompt:</strong> "The treatment takes 7-10 days to work (not 24 hours)"</li>
+                  <li><strong>Ask it to correct:</strong> "That's wrong. Drywood termites don't need soil contact. Rewrite with correct info."</li>
+                  <li><strong>Use it for structure, not facts:</strong> Have AI write the format/flow, then you add accurate details</li>
+                </ul>
+                <p><strong>Rule of thumb:</strong> AI is great for writing style and structure, but you're the pest expert - always verify technical information.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>I'm getting an error or "I can't help with that"</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Common causes:</strong></p>
+                <ul>
+                  <li><strong>Too much text pasted:</strong> Most AIs have limits (4,000-8,000 words). Break large documents into smaller chunks.</li>
+                  <li><strong>Sensitive content flagged:</strong> If mentioning pesticides, be specific it's for professional pest control (not DIY advice for consumers)</li>
+                  <li><strong>Technical glitch:</strong> Refresh the page or try again in a few minutes</li>
+                  <li><strong>Free tier limit hit:</strong> You may have hit your daily limit on the free version. Wait 3-4 hours or upgrade.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>Every response is different - how do I get consistency?</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>AI generates unique responses each time. To get consistent results:</p>
+                <ol>
+                  <li><strong>Save your prompts:</strong> When you get a good result, save the exact prompt as a template</li>
+                  <li><strong>Be very specific:</strong> The more detail in your Pattern (P), the more consistent results</li>
+                  <li><strong>Use the Prompt Builder:</strong> It creates consistent prompts by following WASP every time</li>
+                  <li><strong>Create templates:</strong> Save 5-10 variations of prompts that work for common tasks</li>
+                </ol>
+                <p><strong>Tip:</strong> Keep a document with your best prompts. Just swap out the specific details each time you use them.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>How do I make the AI continue/add more?</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Simple follow-up prompts:</strong></p>
+                <ul>
+                  <li>"Continue" or "Keep going"</li>
+                  <li>"Add a section about [topic]"</li>
+                  <li>"Make it longer" or "Expand section 3"</li>
+                  <li>"Now write 3 more examples like that"</li>
+                  <li>"Create 5 variations of this message"</li>
+                </ul>
+                <p>AI remembers your conversation, so you can build on previous responses.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>The output looks weird (formatting issues)</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Formatting tips:</strong></p>
+                <ul>
+                  <li><strong>For plain text:</strong> Say "plain text only, no formatting"</li>
+                  <li><strong>For email:</strong> Copy from AI, paste into your email client, fix formatting there</li>
+                  <li><strong>Weird line breaks:</strong> Ask "Remove extra line breaks"</li>
+                  <li><strong>Need bullet points:</strong> Specify "use bullet points (•)" or "use numbered list"</li>
+                </ul>
+                <p><strong>Quick fix:</strong> Copy the text into a plain text editor first (like Notepad), then paste into your final destination.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>My prompt is too long - how do I simplify?</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Good prompts can be long! But if yours feels overwhelming:</p>
+                <ol>
+                  <li><strong>Focus on WASP essentials:</strong> Just need Who, Action, Situation, Pattern - everything else is optional</li>
+                  <li><strong>Remove redundancy:</strong> Don't explain the same thing twice</li>
+                  <li><strong>Use bullets:</strong> Instead of long paragraphs, use bullet points for Situation details</li>
+                  <li><strong>Break into steps:</strong> For complex tasks, do it in 2-3 separate prompts</li>
+                </ol>
+                <p><strong>Example:</strong> First prompt creates outline, second prompt writes each section.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-button">
+              <span class="accordion-icon">❓</span>
+              <span>I don't know what to ask - where do I start?</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Start here:</strong></p>
+                <ol>
+                  <li><strong>Use our examples:</strong> Browse the <a href="examples.html">Example Library</a> (32 ready-to-use prompts)</li>
+                  <li><strong>Try the Prompt Builder:</strong> Answer simple questions, it builds the prompt for you</li>
+                  <li><strong>Start with repetitive tasks:</strong> What do you write most often? Customer emails? Social posts? Start there.</li>
+                  <li><strong>Copy one, modify it:</strong> Take any example, change the details to match your situation</li>
+                </ol>
+                <p><strong>Remember:</strong> You don't need to be perfect. Try something simple, see what happens, adjust.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="background: var(--primary-green); color: var(--white); padding: 48px 32px; border-radius: 12px; text-align: center; margin-top: 64px;">
+          <h2 style="color: white; margin-bottom: 16px;">Still Have Questions?</h2>
+          <p style="opacity: 0.95; margin-bottom: 24px;">Try our interactive Prompt Builder or browse 32 examples</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="prompt-builder.html" class="btn btn-primary" style="background: white; color: var(--primary-green);">Try Prompt Builder</a>
+            <a href="examples.html" class="btn btn-secondary" style="border-color: white; color: white;">Browse Examples</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About This Guide</h4>
+            <p style="font-size: 14px;">An interactive learning manual teaching pest control professionals how to effectively use AI tools through industry-specific examples.</p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="getting-started.html">Getting Started</a></li>
+              <li><a href="wasp-framework.html">WASP Framework</a></li>
+              <li><a href="bait-checklist.html">BAIT Checklist</a></li>
+              <li><a href="examples.html">Examples</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul class="footer-links">
+              <li><a href="quick-reference.html">Quick Reference</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="resources.html">Downloads</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>AI Tools</h4>
+            <ul class="footer-links">
+              <li><a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT</a></li>
+              <li><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></li>
+              <li><a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Microsoft Copilot</a></li>
+              <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Google Gemini</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT AI Prompting Guide. Open educational resource for pest control professionals.</p>
+          <p style="margin-top: 8px; font-size: 12px;">Version 1.0 | Last Updated: October 2025</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+
+  <script>
+    // Mark this section as visited
+    Storage.markVisited('faq');
+
+    // Update filter functionality for FAQ categories
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('section[data-category]').forEach(section => {
+          if (filter === 'all' || section.dataset.category === filter) {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WASP & BAIT: Learn AI prompting for pest control professionals. Interactive guide with 32 templates, examples, and tools.">
+  <meta name="keywords" content="AI prompting, pest control, ChatGPT, Claude, business AI, WASP framework, BAIT checklist">
+  <title>WASP & BAIT: AI Prompting Guide for Pest Control Professionals</title>
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="WASP & BAIT: AI Prompting Guide">
+  <meta property="og:description" content="Start learning AI prompting in 5 minutes. Made for pest control businesses with 32 ready-to-use examples.">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile-enhancements.css">
+  <link rel="stylesheet" href="css/enhanced-examples.css">
+  <link rel="stylesheet" href="css/print.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+  <div class="site-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-content">
+        <a href="index.html" class="site-logo">🐝 WASP & BAIT</a>
+
+        <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
+          <div class="search-container">
+            <input type="search" class="search-input" placeholder="Search examples, topics..." id="global-search" aria-label="Search site">
+            <span class="search-icon">🔍</span>
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
+          <button class="mobile-menu-toggle" aria-label="Toggle menu" id="menu-toggle">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="index.html" class="nav-link active">🏠 Home</a></li>
+                <li><a href="pages/getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="pages/wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="pages/bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="pages/examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="pages/prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="pages/use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="pages/quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="pages/faq.html" class="nav-link">❓ FAQ (Questions)</a></li>
+                <li><a href="pages/resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+          <div style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-bottom: 12px;">
+            ⏱️ 3 min read
+          </div>
+          <h1>Learn AI Prompting - Start in 5 Minutes</h1>
+          <p>Made for pest control business owners. Master the basics fast, then practice with 32 ready-to-use examples. Build better prompts with WASP. Check your work with BAIT.</p>
+          <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green); margin-top: 16px;">Get Started →</a>
+        </section>
+
+        <!-- Progress Overview -->
+        <section id="progress-overview" style="margin-bottom: 48px;">
+          <h2>Your Progress</h2>
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div>
+                <h3 style="margin: 0;">Welcome Back!</h3>
+                <p style="margin: 0; color: var(--text-medium);">Keep learning to master AI prompting</p>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 32px; font-weight: bold; color: var(--primary-green);" id="completion-percentage">0%</div>
+                <div style="font-size: 14px; color: var(--text-medium);">Complete</div>
+              </div>
+            </div>
+            <div style="background: var(--background); height: 8px; border-radius: 4px; overflow: hidden;">
+              <div style="background: var(--success-green); height: 100%; width: 0%; transition: width 0.3s;" id="progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section style="margin-bottom: 48px;">
+          <h2>Start Here</h2>
+          <div class="quick-links">
+            <a href="pages/getting-started.html" class="quick-link-card">
+              <div class="quick-link-icon">🎓</div>
+              <div class="quick-link-title">Getting Started</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Learn AI basics and choose your tool</p>
+            </a>
+
+            <a href="pages/wasp-framework.html" class="quick-link-card">
+              <div class="quick-link-icon">🐝</div>
+              <div class="quick-link-title">WASP Framework</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Build prompts that get results</p>
+            </a>
+
+            <a href="pages/examples.html" class="quick-link-card">
+              <div class="quick-link-icon">📚</div>
+              <div class="quick-link-title">Example Library</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">32 ready-to-use examples</p>
+            </a>
+
+            <a href="pages/prompt-builder.html" class="quick-link-card">
+              <div class="quick-link-icon">🔨</div>
+              <div class="quick-link-title">Prompt Builder</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Create custom prompts</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Time Savings -->
+        <section style="margin-bottom: 48px;">
+          <div class="card" style="background: linear-gradient(135deg, rgba(45, 80, 22, 0.1), rgba(39, 174, 96, 0.1)); border-left: 4px solid var(--success-green);">
+            <h3>⏱️ How Much Time Can You Save?</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px;">
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">10-15 min</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Writing customer emails</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 20 min → Now: 5 min</div>
+              </div>
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">30-45 min</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Creating social media posts</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 1 hour → Now: 15 min</div>
+              </div>
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">5-10 hours</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Per week total</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Get back time for real work</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- What You'll Learn -->
+        <section style="margin-bottom: 48px;">
+          <h2>What You'll Learn</h2>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="color: var(--wasp-who);">🐝 WASP Framework</h3>
+              <p><strong>Build great prompts</strong> using four simple parts:</p>
+              <ul>
+                <li><strong>W</strong>ho - Give AI a role (like "you are a customer service manager")</li>
+                <li><strong>A</strong>ction - Tell it what to do (like "write an email")</li>
+                <li><strong>S</strong>ituation - Give background info (what happened and who's involved)</li>
+                <li><strong>P</strong>attern - Describe how it should look and sound (length, tone, style)</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 style="color: var(--accent-gold);">✓ BAIT Checklist</h3>
+              <p><strong>Check your work</strong> with BAIT (a 4-point quality check):</p>
+              <ul>
+                <li><strong>B</strong>e Specific - Is your task clear and detailed?</li>
+                <li><strong>A</strong>dd Context - Did you give enough background?</li>
+                <li><strong>I</strong>nclude Examples - Did you describe the style you want?</li>
+                <li><strong>T</strong>one & Format - Did you specify length and tone?</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Examples -->
+        <section style="margin-bottom: 48px;">
+          <h2>Try Your First Prompt</h2>
+          <p style="color: var(--text-medium);">Here's a simple example to get you started. Copy it and try it in ChatGPT!</p>
+
+          <div class="example-card">
+            <div class="example-header">
+              <div>
+                <h3 class="example-title">Thank You Text Message</h3>
+                <div class="example-meta">
+                  <span class="badge">Customer Communication</span>
+                  <span class="badge badge-beginner">Beginner</span>
+                </div>
+              </div>
+            </div>
+            <p class="example-use-case">Send a quick thank-you text after finishing a service visit.</p>
+
+            <div class="example-wasp">
+              <div class="wasp-box wasp-who">
+                <div class="wasp-label">W - Who (Role)</div>
+                <div>You are a pest control office manager</div>
+              </div>
+              <div class="wasp-box wasp-action">
+                <div class="wasp-label">A - Action (Task)</div>
+                <div>Write a thank-you text message to a customer</div>
+              </div>
+              <div class="wasp-box wasp-situation">
+                <div class="wasp-label">S - Situation (Background)</div>
+                <div>We just finished treating their home for ants today</div>
+              </div>
+              <div class="wasp-box wasp-pattern">
+                <div class="wasp-label">P - Pattern (Style)</div>
+                <div>Keep it under 50 words, friendly tone, and ask if they have questions</div>
+              </div>
+            </div>
+
+            <div class="example-prompt">
+              <strong>Full Prompt:</strong><br><br>
+              You are a pest control office manager. Write a thank-you text message to a customer. We just finished treating their home for ants today. Keep it under 50 words, friendly tone, and ask if they have questions.
+              <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent)" style="position: absolute; top: 8px; right: 8px;">📋 Copy</button>
+            </div>
+
+            <div style="background: rgba(76, 175, 80, 0.1); padding: 20px; border-radius: 8px; margin-top: 16px; border-left: 4px solid var(--success-green);">
+              <strong>What AI Will Write:</strong><br><br>
+              <em>"Hi! Thanks for letting us help with your ant problem today. We really appreciate your business! If you have any questions about the treatment, just give us a call. Have a great day!"</em>
+            </div>
+
+            <div class="alert alert-success" style="margin-top: 16px;">
+              <strong>🎯 Try it now:</strong> Copy the prompt above, paste it into ChatGPT or Claude, and watch it create your message!
+              <br><br>
+              <strong>💡 Make it yours:</strong>
+              <ul style="margin: 8px 0 0 20px;">
+                <li>Change "ants" to whatever pest you treated</li>
+                <li>Change "today" to "yesterday" or "this morning"</li>
+                <li>Add the customer's name if you want</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="background: var(--primary-green); color: var(--white); padding: 48px 32px; border-radius: 12px; text-align: center;">
+          <h2 style="color: white; font-size: 32px; margin-bottom: 16px;">Ready to Get Started?</h2>
+          <p style="font-size: 18px; opacity: 0.95; margin-bottom: 24px;">Begin with the basics or jump straight to building prompts</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green);">Start Learning</a>
+            <a href="pages/prompt-builder.html" class="btn btn-secondary" style="border-color: white; color: white;">Try Prompt Builder</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About This Guide</h4>
+            <p style="font-size: 14px;">An interactive learning manual teaching pest control professionals how to effectively use AI tools through industry-specific examples.</p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="pages/getting-started.html">Getting Started</a></li>
+              <li><a href="pages/wasp-framework.html">WASP Framework</a></li>
+              <li><a href="pages/bait-checklist.html">BAIT Checklist</a></li>
+              <li><a href="pages/examples.html">Examples</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul class="footer-links">
+              <li><a href="pages/quick-reference.html">Quick Reference</a></li>
+              <li><a href="pages/faq.html">FAQ</a></li>
+              <li><a href="pages/resources.html">Downloads</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>AI Tools</h4>
+            <ul class="footer-links">
+              <li><a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT</a></li>
+              <li><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></li>
+              <li><a href="https://copilot.microsoft.com" target="_blank" rel="noopener">Microsoft Copilot</a></li>
+              <li><a href="https://gemini.google.com" target="_blank" rel="noopener">Google Gemini</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT AI Prompting Guide. Open educational resource for pest control professionals.</p>
+          <p style="margin-top: 8px; font-size: 12px;">Version 1.0 | Last Updated: October 2025</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- JavaScript -->
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/copy-clipboard.js"></script>
+  <script src="js/modern-interactions.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Mark homepage as visited
+    Storage.markVisited('home');
+
+    // Add reveal animations to cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.classList.add('reveal');
+    });
+  </script>
+</body>
+</html>

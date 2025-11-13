@@ -1,0 +1,77 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    The BAIT Checklist
+  </text>
+  <text x="400" y="70" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#666">
+    Quality Control Before You Send
+  </text>
+  
+  <!-- Clipboard background -->
+  <rect x="200" y="100" width="400" height="330" rx="10" fill="white" stroke="#2D5016" stroke-width="3"/>
+  <rect x="330" y="90" width="140" height="25" rx="5" fill="#2D5016"/>
+  <circle cx="400" cy="102" r="8" fill="#666"/>
+  
+  <!-- Checklist items -->
+  
+  <!-- B - Be Specific -->
+  <g>
+    <rect x="230" y="140" width="30" height="30" rx="5" fill="white" stroke="#2D5016" stroke-width="2"/>
+    <path d="M 238 152 L 246 160 L 258 145" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <text x="275" y="160" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#2D5016">
+      B - Be Specific
+    </text>
+    <text x="275" y="182" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ✓ Is my action clear and detailed?
+    </text>
+  </g>
+  
+  <!-- A - Add Context -->
+  <g>
+    <rect x="230" y="210" width="30" height="30" rx="5" fill="white" stroke="#2D5016" stroke-width="2"/>
+    <path d="M 238 222 L 246 230 L 258 215" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <text x="275" y="230" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#2D5016">
+      A - Add Context
+    </text>
+    <text x="275" y="252" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ✓ Did I give enough background?
+    </text>
+  </g>
+  
+  <!-- I - Include Examples -->
+  <g>
+    <rect x="230" y="280" width="30" height="30" rx="5" fill="white" stroke="#2D5016" stroke-width="2"/>
+    <path d="M 238 292 L 246 300 L 258 285" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <text x="275" y="300" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#2D5016">
+      I - Include Examples
+    </text>
+    <text x="275" y="322" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ✓ Did I show format, tone, or style?
+    </text>
+  </g>
+  
+  <!-- T - Tone & Format -->
+  <g>
+    <rect x="230" y="350" width="30" height="30" rx="5" fill="white" stroke="#2D5016" stroke-width="2"/>
+    <path d="M 238 362 L 246 370 L 258 355" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <text x="275" y="370" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#2D5016">
+      T - Tone &amp; Format
+    </text>
+    <text x="275" y="392" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ✓ Length, style, and voice specified?
+    </text>
+  </g>
+  
+  <!-- Bottom instruction -->
+  <rect x="150" y="445" width="500" height="40" rx="8" fill="#FFD700" opacity="0.3"/>
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    Check all 4 boxes before hitting send!
+  </text>
+</svg>

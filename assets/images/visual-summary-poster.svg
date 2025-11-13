@@ -1,0 +1,183 @@
+<svg viewBox="0 0 800 1100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with gradient effect -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8f4ea;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="1100" fill="url(#bgGradient)"/>
+  
+  <!-- Header banner -->
+  <rect x="0" y="0" width="800" height="120" fill="#2D5016"/>
+  <text x="400" y="50" font-family="Arial, sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#FFD700">
+    AI PROMPTING
+  </text>
+  <text x="400" y="85" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="white">
+    The WASP &amp; BAIT Method
+  </text>
+  <text x="400" y="108" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#FFD700">
+    For Pest Control Professionals
+  </text>
+  
+  <!-- WASP Section -->
+  <g>
+    <rect x="50" y="150" width="700" height="340" rx="15" fill="white" stroke="#2D5016" stroke-width="3"/>
+    
+    <text x="400" y="185" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#2D5016">
+      1️⃣ BUILD YOUR PROMPT
+    </text>
+    
+    <!-- WASP letters in circles -->
+    <circle cx="120" cy="240" r="35" fill="#2D5016"/>
+    <text x="120" y="253" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#FFD700">W</text>
+    
+    <circle cx="290" cy="240" r="35" fill="#2D5016"/>
+    <text x="290" y="253" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#FFD700">A</text>
+    
+    <circle cx="460" cy="240" r="35" fill="#2D5016"/>
+    <text x="460" y="253" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#FFD700">S</text>
+    
+    <circle cx="630" cy="240" r="35" fill="#2D5016"/>
+    <text x="630" y="253" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#FFD700">P</text>
+    
+    <!-- WASP descriptions -->
+    <text x="120" y="295" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">WHO</text>
+    <text x="120" y="315" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">Give the AI</text>
+    <text x="120" y="330" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">a role</text>
+    
+    <text x="290" y="295" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">ACTION</text>
+    <text x="290" y="315" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">What to do</text>
+    <text x="290" y="330" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">exactly</text>
+    
+    <text x="460" y="295" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">SITUATION</text>
+    <text x="460" y="315" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">Context &amp;</text>
+    <text x="460" y="330" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">background</text>
+    
+    <text x="630" y="295" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">PATTERN</text>
+    <text x="630" y="315" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">Examples &amp;</text>
+    <text x="630" y="330" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#666">style</text>
+    
+    <!-- Example box -->
+    <rect x="80" y="360" width="640" height="110" rx="8" fill="#f8f9fa" stroke="#2D5016" stroke-width="1"/>
+    <text x="400" y="382" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2D5016">
+      Example Prompt:
+    </text>
+    <text x="400" y="405" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#333">
+      "You are a pest control customer service expert. Write a follow-up email
+    </text>
+    <text x="400" y="422" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#333">
+      after a termite inspection. Customer concerned about $1,200 price quote.
+    </text>
+    <text x="400" y="439" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#333">
+      Keep under 150 words, empathetic tone, mention payment plan option,
+    </text>
+    <text x="400" y="456" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#333">
+      include 5-year warranty."
+    </text>
+  </g>
+  
+  <!-- Arrow down -->
+  <path d="M 400 510 L 400 540" stroke="#2D5016" stroke-width="4" marker-end="url(#arrow)"/>
+  
+  <!-- BAIT Section -->
+  <g>
+    <rect x="50" y="550" width="700" height="280" rx="15" fill="white" stroke="#FFD700" stroke-width="4"/>
+    
+    <text x="400" y="585" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#2D5016">
+      2️⃣ CHECK YOUR BAIT
+    </text>
+    
+    <text x="400" y="610" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#666" font-style="italic">
+      Before you hit send, verify all four boxes:
+    </text>
+    
+    <!-- Checklist -->
+    <g>
+      <rect x="100" y="635" width="28" height="28" rx="5" fill="none" stroke="#2D5016" stroke-width="2"/>
+      <path d="M 107 647 L 116 656 L 127 642" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="145" y="653" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+        B - Be Specific
+      </text>
+      <text x="145" y="670" font-family="Arial, sans-serif" font-size="12" fill="#666">
+        Is my action clear and detailed?
+      </text>
+    </g>
+    
+    <g>
+      <rect x="100" y="690" width="28" height="28" rx="5" fill="none" stroke="#2D5016" stroke-width="2"/>
+      <path d="M 107 702 L 116 711 L 127 697" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="145" y="708" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+        A - Add Context
+      </text>
+      <text x="145" y="725" font-family="Arial, sans-serif" font-size="12" fill="#666">
+        Did I give enough background?
+      </text>
+    </g>
+    
+    <g>
+      <rect x="100" y="745" width="28" height="28" rx="5" fill="none" stroke="#2D5016" stroke-width="2"/>
+      <path d="M 107 757 L 116 766 L 127 752" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="145" y="763" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+        I - Include Examples
+      </text>
+      <text x="145" y="780" font-family="Arial, sans-serif" font-size="12" fill="#666">
+        Did I show format, tone, or style?
+      </text>
+    </g>
+    
+    <g>
+      <rect x="100" y="800" width="28" height="28" rx="5" fill="none" stroke="#2D5016" stroke-width="2"/>
+      <path d="M 107 812 L 116 821 L 127 807" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="145" y="818" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+        T - Tone &amp; Format
+      </text>
+      <text x="145" y="835" font-family="Arial, sans-serif" font-size="12" fill="#666">
+        Length, style, and voice specified?
+      </text>
+    </g>
+  </g>
+  
+  <!-- Pro Tips Section -->
+  <g>
+    <rect x="50" y="860" width="700" height="180" rx="15" fill="#2D5016" opacity="0.95"/>
+    
+    <text x="400" y="895" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#FFD700">
+      💡 Pro Tips
+    </text>
+    
+    <text x="100" y="925" font-family="Arial, sans-serif" font-size="14" fill="white">
+      ✓ First answer not perfect? Just say "Try again with [feedback]"
+    </text>
+    
+    <text x="100" y="950" font-family="Arial, sans-serif" font-size="14" fill="white">
+      ✓ AI remembers your conversation—you can iterate and improve
+    </text>
+    
+    <text x="100" y="975" font-family="Arial, sans-serif" font-size="14" fill="white">
+      ✓ Always review and customize AI outputs before using
+    </text>
+    
+    <text x="100" y="1000" font-family="Arial, sans-serif" font-size="14" fill="white">
+      ✓ Save prompts that work well—build your own library
+    </text>
+    
+    <text x="100" y="1025" font-family="Arial, sans-serif" font-size="14" fill="white">
+      ✓ Practice makes perfect—you'll get faster every time
+    </text>
+  </g>
+  
+  <!-- Footer -->
+  <rect x="0" y="1060" width="800" height="40" fill="#2D5016" opacity="0.5"/>
+  <text x="400" y="1085" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="white">
+    Keep this guide at your desk • Use it every time you prompt AI
+  </text>
+  
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2D5016"/>
+    </marker>
+  </defs>
+</svg>

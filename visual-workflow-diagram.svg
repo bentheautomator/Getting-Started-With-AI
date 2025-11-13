@@ -1,0 +1,131 @@
+<svg viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="900" height="700" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="450" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    Your AI Prompting Workflow
+  </text>
+  
+  <!-- Step 1: Start -->
+  <g>
+    <ellipse cx="450" cy="100" rx="120" ry="40" fill="#2D5016"/>
+    <text x="450" y="108" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+      Start: I need help with...
+    </text>
+  </g>
+  
+  <!-- Arrow -->
+  <path d="M 450 140 L 450 170" stroke="#2D5016" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 2: Build with WASP -->
+  <g>
+    <rect x="250" y="180" width="400" height="180" rx="15" fill="#2D5016" opacity="0.9"/>
+    <text x="450" y="210" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#FFD700">
+      BUILD YOUR PROMPT WITH WASP
+    </text>
+    
+    <text x="280" y="245" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">W:</text>
+    <text x="310" y="245" font-family="Arial, sans-serif" font-size="14" fill="white">Who should the AI be?</text>
+    
+    <text x="280" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">A:</text>
+    <text x="310" y="275" font-family="Arial, sans-serif" font-size="14" fill="white">What action do I need?</text>
+    
+    <text x="280" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">S:</text>
+    <text x="310" y="305" font-family="Arial, sans-serif" font-size="14" fill="white">What's the situation/context?</text>
+    
+    <text x="280" y="335" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">P:</text>
+    <text x="310" y="335" font-family="Arial, sans-serif" font-size="14" fill="white">What pattern or style do I want?</text>
+  </g>
+  
+  <!-- Arrow -->
+  <path d="M 450 360 L 450 390" stroke="#2D5016" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  
+  <!-- Step 3: Check with BAIT -->
+  <g>
+    <rect x="250" y="400" width="400" height="180" rx="15" fill="#FFD700" opacity="0.3" stroke="#2D5016" stroke-width="3"/>
+    <text x="450" y="430" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#2D5016">
+      CHECK WITH BAIT
+    </text>
+    
+    <text x="280" y="465" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">✓ B:</text>
+    <text x="320" y="465" font-family="Arial, sans-serif" font-size="14" fill="#2D5016">Be Specific - Clear enough?</text>
+    
+    <text x="280" y="495" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">✓ A:</text>
+    <text x="320" y="495" font-family="Arial, sans-serif" font-size="14" fill="#2D5016">Add Context - Enough background?</text>
+    
+    <text x="280" y="525" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">✓ I:</text>
+    <text x="320" y="525" font-family="Arial, sans-serif" font-size="14" fill="#2D5016">Include Examples - Style shown?</text>
+    
+    <text x="280" y="555" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">✓ T:</text>
+    <text x="320" y="555" font-family="Arial, sans-serif" font-size="14" fill="#2D5016">Tone &amp; Format - Length specified?</text>
+  </g>
+  
+  <!-- Decision Diamond -->
+  <g>
+    <path d="M 450 600 L 550 640 L 450 680 L 350 640 Z" fill="#666" stroke="#2D5016" stroke-width="2"/>
+    <text x="450" y="635" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+      All boxes
+    </text>
+    <text x="450" y="652" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+      checked?
+    </text>
+  </g>
+  
+  <!-- No arrow - loop back -->
+  <path d="M 350 640 L 200 640 L 200 280 L 250 280" stroke="#e74c3c" stroke-width="3" fill="none" marker-end="url(#arrowhead-red)" stroke-dasharray="5,5"/>
+  <text x="150" y="460" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#e74c3c">
+    NO
+  </text>
+  <text x="120" y="485" font-family="Arial, sans-serif" font-size="12" fill="#e74c3c">
+    Add missing
+  </text>
+  <text x="125" y="500" font-family="Arial, sans-serif" font-size="12" fill="#e74c3c">
+    details
+  </text>
+  
+  <!-- Yes arrow - proceed -->
+  <path d="M 550 640 L 700 640" stroke="#27ae60" stroke-width="3" fill="none" marker-end="url(#arrowhead-green)"/>
+  <text x="600" y="625" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#27ae60">
+    YES
+  </text>
+  
+  <!-- Final step -->
+  <g>
+    <ellipse cx="780" cy="640" rx="90" ry="40" fill="#27ae60"/>
+    <text x="780" y="638" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+      Send Your
+    </text>
+    <text x="780" y="656" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+      Prompt!
+    </text>
+  </g>
+  
+  <!-- Marker definitions -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2D5016"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#e74c3c"/>
+    </marker>
+    <marker id="arrowhead-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#27ae60"/>
+    </marker>
+  </defs>
+  
+  <!-- Pro Tip -->
+  <rect x="50" y="50" width="220" height="80" rx="8" fill="#FFD700" opacity="0.2" stroke="#FFD700" stroke-width="2"/>
+  <text x="160" y="75" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    💡 Pro Tip
+  </text>
+  <text x="160" y="95" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2D5016">
+    First time? WASP might take
+  </text>
+  <text x="160" y="110" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2D5016">
+    2-3 minutes. After practice?
+  </text>
+  <text x="160" y="125" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#2D5016">
+    Under 30 seconds!
+  </text>
+</svg>

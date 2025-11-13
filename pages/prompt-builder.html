@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Builder - WASP & BAIT Guide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+  <style>
+    .builder-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    
+    @media (max-width: 768px) {
+      .builder-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .builder-section {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid var(--border-light);
+    }
+    
+    .builder-section h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: var(--primary-green);
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+    
+    .form-group .label-helper {
+      font-weight: normal;
+      font-size: 12px;
+      color: var(--text-medium);
+      margin-left: 8px;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-green);
+    }
+    
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    
+    .char-counter {
+      font-size: 12px;
+      color: var(--text-medium);
+      text-align: right;
+      margin-top: 4px;
+    }
+    
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-medium);
+      margin-top: 4px;
+      font-style: italic;
+    }
+    
+    .preview-box {
+      background: var(--background);
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--border-light);
+      min-height: 200px;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: var(--text-dark);
+    }
+    
+    .preview-box.empty {
+      color: var(--text-light);
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .bait-validation {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--background);
+      border-radius: 8px;
+    }
+    
+    .bait-validation h4 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+    
+    .bait-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    
+    .bait-item.checked {
+      background: rgba(76, 175, 80, 0.1);
+    }
+    
+    .bait-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 12px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    
+    .bait-item label {
+      font-size: 13px;
+      color: var(--text-dark);
+      cursor: pointer;
+      flex: 1;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .saved-prompts {
+      margin-top: 48px;
+    }
+    
+    .saved-prompt-item {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+    
+    .saved-prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    
+    .saved-prompt-date {
+      font-size: 12px;
+      color: var(--text-medium);
+    }
+    
+    .saved-prompt-text {
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--background);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .saved-prompt-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .scenario-selector {
+      margin-bottom: 24px;
+    }
+    
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    
+    .scenario-btn {
+      padding: 12px 16px;
+      border: 2px solid var(--border-light);
+      background: white;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 13px;
+    }
+    
+    .scenario-btn:hover {
+      border-color: var(--primary-green);
+      background: rgba(45, 80, 22, 0.05);
+    }
+    
+    .scenario-btn strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary-green);
+    }
+    
+    .scenario-btn span {
+      font-size: 12px;
+      color: var(--text-medium);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+      </div>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link active">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <h1>Interactive Prompt Builder</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          Build professional AI prompts step-by-step using the WASP framework. Your prompt updates in real-time as you type.
+        </p>
+
+        <!-- Scenario Selector -->
+        <section class="scenario-selector">
+          <h2>Start with a Scenario (Optional)</h2>
+          <p style="color: var(--text-medium); margin-bottom: 16px;">Choose a common scenario to get started quickly, or build from scratch below.</p>
+          
+          <div class="scenario-grid">
+            <button class="scenario-btn" onclick="loadScenario('appointment')">
+              <strong>📅 Appointment Reminder</strong>
+              <span>Customer service text</span>
+            </button>
+            <button class="scenario-btn" onclick="loadScenario('review')">
+              <strong>⭐ Review Request</strong>
+              <span>Post-service email</span>
+            </button>
+            <button class="scenario-btn" onclick="loadScenario('social')">
+              <strong>📱 Social Media Post</strong>
+              <span>Seasonal content</span>
+            </button>
+            <button class="scenario-btn" onclick="loadScenario('complaint')">
+              <strong>💬 Complaint Response</strong>
+              <span>Customer service</span>
+            </button>
+            <button class="scenario-btn" onclick="loadScenario('proposal')">
+              <strong>📝 Service Proposal</strong>
+              <span>Sales document</span>
+            </button>
+            <button class="scenario-btn" onclick="loadScenario('newsletter')">
+              <strong>📧 Email Newsletter</strong>
+              <span>Marketing email</span>
+            </button>
+          </div>
+        </section>
+
+        <hr style="margin: 48px 0; border: none; border-top: 2px solid var(--border-light);">
+
+        <!-- Builder Section -->
+        <section class="builder-container">
+          <!-- Input Form -->
+          <div class="builder-section">
+            <h3>🐝 Build Your WASP Prompt</h3>
+            
+            <form id="prompt-form">
+              <div class="form-group">
+                <label for="who">
+                  W - Who (Role)
+                  <span class="label-helper">What expert should the AI be?</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="who" 
+                  placeholder="e.g., You are a professional pest control customer service manager"
+                  maxlength="200"
+                >
+                <div class="char-counter"><span id="who-count">0</span>/200</div>
+                <div class="field-hint">💡 Tip: Be specific about expertise level and audience focus</div>
+              </div>
+
+              <div class="form-group">
+                <label for="action">
+                  A - Action (Task)
+                  <span class="label-helper">What should the AI create?</span>
+                </label>
+                <textarea 
+                  id="action" 
+                  placeholder="e.g., Write a follow-up email to a customer after their termite inspection"
+                  maxlength="300"
+                ></textarea>
+                <div class="char-counter"><span id="action-count">0</span>/300</div>
+                <div class="field-hint">💡 Tip: Use action verbs like Write, Create, Explain, Generate</div>
+              </div>
+
+              <div class="form-group">
+                <label for="situation">
+                  S - Situation (Context)
+                  <span class="label-helper">What background does the AI need?</span>
+                </label>
+                <textarea 
+                  id="situation" 
+                  placeholder="e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price"
+                  maxlength="500"
+                ></textarea>
+                <div class="char-counter"><span id="situation-count">0</span>/500</div>
+                <div class="field-hint">💡 Tip: Include relevant details: audience, location, constraints, specific circumstances</div>
+              </div>
+
+              <div class="form-group">
+                <label for="pattern">
+                  P - Pattern (Style)
+                  <span class="label-helper">How should it look and sound?</span>
+                </label>
+                <textarea 
+                  id="pattern" 
+                  placeholder="e.g., Keep under 150 words, empathetic tone. Include financing option and warranty. End with clear call-to-action"
+                  maxlength="400"
+                ></textarea>
+                <div class="char-counter"><span id="pattern-count">0</span>/400</div>
+                <div class="field-hint">💡 Tip: Specify length, tone, format, and any must-include elements</div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Preview Panel -->
+          <div class="builder-section">
+            <h3>👁️ Live Preview</h3>
+            <div id="preview" class="preview-box empty">
+              Start filling out the form on the left to see your prompt build in real-time...
+            </div>
+
+            <!-- BAIT Validation -->
+            <div class="bait-validation">
+              <h4>✓ BAIT Quality Check</h4>
+              <div class="bait-item" id="bait-specific">
+                <input type="checkbox" id="check-specific" disabled>
+                <label for="check-specific"><strong>B</strong>e Specific - Action is clear and detailed</label>
+              </div>
+              <div class="bait-item" id="bait-context">
+                <input type="checkbox" id="check-context" disabled>
+                <label for="check-context"><strong>A</strong>dd Context - Situation provides background</label>
+              </div>
+              <div class="bait-item" id="bait-examples">
+                <input type="checkbox" id="check-examples" disabled>
+                <label for="check-examples"><strong>I</strong>nclude Examples - Pattern shows desired style</label>
+              </div>
+              <div class="bait-item" id="bait-tone">
+                <input type="checkbox" id="check-tone" disabled>
+                <label for="check-tone"><strong>T</strong>one & Format - Length and tone specified</label>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button class="btn btn-primary" id="copy-btn" onclick="copyPromptFromBuilder()">
+                📋 Copy Prompt
+              </button>
+              <button class="btn btn-secondary" id="save-btn" onclick="savePromptFromBuilder()">
+                💾 Save Prompt
+              </button>
+              <button class="btn btn-secondary" onclick="clearForm()">
+                🗑️ Clear Form
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Help Section -->
+        <section style="background: var(--background); padding: 32px; border-radius: 12px; margin-bottom: 48px;">
+          <h2>Need Help?</h2>
+          <div class="grid grid-2">
+            <div>
+              <h3 style="font-size: 16px; margin-bottom: 12px;">📖 Review the Framework</h3>
+              <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 12px;">
+                Not sure what to put in each field? Review the complete WASP framework with examples.
+              </p>
+              <a href="wasp-framework.html" class="btn btn-secondary">Learn WASP →</a>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; margin-bottom: 12px;">💡 Browse Examples</h3>
+              <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 12px;">
+                See 32 complete examples you can copy and customize for your needs.
+              </p>
+              <a href="examples.html" class="btn btn-secondary">View Examples →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Saved Prompts Section -->
+        <section class="saved-prompts">
+          <h2>💾 My Saved Prompts</h2>
+          <p style="color: var(--text-medium); margin-bottom: 24px;">
+            Your saved prompts are stored locally in your browser. Export them to keep a backup.
+          </p>
+          
+          <div id="saved-prompts-list">
+            <div style="text-align: center; padding: 48px 20px; color: var(--text-light);">
+              <p>No saved prompts yet. Create and save your first prompt above!</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT Guide</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+  
+  <script>
+    // Prompt builder functionality
+    const fields = ['who', 'action', 'situation', 'pattern'];
+    
+    // Initialize character counters
+    fields.forEach(field => {
+      const input = document.getElementById(field);
+      const counter = document.getElementById(`${field}-count`);
+      
+      input.addEventListener('input', () => {
+        counter.textContent = input.value.length;
+        updatePreview();
+        validateBAIT();
+      });
+    });
+
+    // Update live preview
+    function updatePreview() {
+      const who = document.getElementById('who').value.trim();
+      const action = document.getElementById('action').value.trim();
+      const situation = document.getElementById('situation').value.trim();
+      const pattern = document.getElementById('pattern').value.trim();
+      
+      const preview = document.getElementById('preview');
+      
+      if (!who && !action && !situation && !pattern) {
+        preview.className = 'preview-box empty';
+        preview.textContent = 'Start filling out the form on the left to see your prompt build in real-time...';
+        return;
+      }
+      
+      preview.className = 'preview-box';
+      
+      let prompt = '';
+      if (who) prompt += who + ' ';
+      if (action) prompt += action + ' ';
+      if (situation) prompt += situation + ' ';
+      if (pattern) prompt += pattern;
+      
+      preview.textContent = prompt.trim();
+    }
+
+    // BAIT validation
+    function validateBAIT() {
+      const action = document.getElementById('action').value.trim();
+      const situation = document.getElementById('situation').value.trim();
+      const pattern = document.getElementById('pattern').value.trim();
+      
+      // B - Be Specific (action has detail)
+      const specificCheck = document.getElementById('check-specific');
+      const specificItem = document.getElementById('bait-specific');
+      if (action.length > 30 && (action.toLowerCase().includes('write') || 
+          action.toLowerCase().includes('create') || 
+          action.toLowerCase().includes('generate'))) {
+        specificCheck.checked = true;
+        specificItem.classList.add('checked');
+      } else {
+        specificCheck.checked = false;
+        specificItem.classList.remove('checked');
+      }
+      
+      // A - Add Background Info (situation has content)
+      const contextCheck = document.getElementById('check-context');
+      const contextItem = document.getElementById('bait-context');
+      if (situation.length > 40) {
+        contextCheck.checked = true;
+        contextItem.classList.add('checked');
+      } else {
+        contextCheck.checked = false;
+        contextItem.classList.remove('checked');
+      }
+      
+      // I - Include Examples (pattern has style indicators)
+      const examplesCheck = document.getElementById('check-examples');
+      const examplesItem = document.getElementById('bait-examples');
+      if (pattern.length > 30) {
+        examplesCheck.checked = true;
+        examplesItem.classList.add('checked');
+      } else {
+        examplesCheck.checked = false;
+        examplesItem.classList.remove('checked');
+      }
+      
+      // T - Tone & Format (pattern mentions tone/length/format)
+      const toneCheck = document.getElementById('check-tone');
+      const toneItem = document.getElementById('bait-tone');
+      const toneKeywords = ['tone', 'word', 'sentence', 'paragraph', 'professional', 'casual', 'friendly', 'format', 'length'];
+      const hasKeyword = toneKeywords.some(keyword => pattern.toLowerCase().includes(keyword));
+      if (hasKeyword || pattern.match(/\d+\s*(word|sentence|paragraph)/i)) {
+        toneCheck.checked = true;
+        toneItem.classList.add('checked');
+      } else {
+        toneCheck.checked = false;
+        toneItem.classList.remove('checked');
+      }
+    }
+
+    // Copy prompt from builder
+    function copyPromptFromBuilder() {
+      const preview = document.getElementById('preview');
+      const text = preview.textContent;
+      
+      if (preview.classList.contains('empty') || !text.trim()) {
+        showToast('⚠️ Please fill out the form first', 'warning');
+        return;
+      }
+      
+      copyToClipboard(text, document.getElementById('copy-btn'));
+    }
+
+    // Save prompt from builder
+    function savePromptFromBuilder() {
+      const preview = document.getElementById('preview');
+      const text = preview.textContent;
+      
+      if (preview.classList.contains('empty') || !text.trim()) {
+        showToast('⚠️ Please fill out the form first', 'warning');
+        return;
+      }
+      
+      Storage.savePrompt(text);
+      showToast('✓ Prompt saved successfully!', 'success');
+      displaySavedPrompts();
+    }
+
+    // Clear form
+    function clearForm() {
+      fields.forEach(field => {
+        document.getElementById(field).value = '';
+        document.getElementById(`${field}-count`).textContent = '0';
+      });
+      updatePreview();
+      validateBAIT();
+      showToast('Form cleared', 'info');
+    }
+
+    // Load scenario presets
+    function loadScenario(scenario) {
+      const scenarios = {
+        appointment: {
+          who: 'You are a professional pest control scheduler',
+          action: 'Write a friendly appointment confirmation text message',
+          situation: 'Customer scheduled termite inspection for tomorrow at 2 PM. Technician name is John. Service will take 1-2 hours.',
+          pattern: 'Keep under 160 characters. Include technician name, reminder to secure pets, and callback number (555-0123). Professional but warm tone.'
+        },
+        review: {
+          who: 'You are a customer service manager for a family-owned pest control company',
+          action: 'Write a short email requesting a Google review',
+          situation: 'Customer just completed successful rodent treatment. They seemed very satisfied with the service and mentioned the technician was professional.',
+          pattern: 'Under 100 words, appreciative tone. Make it easy with instructions. One gentle ask, not pushy. Include thank you for their business.'
+        },
+        social: {
+          who: 'You are a social media manager for a residential pest control business',
+          action: 'Create a Facebook post about spring mosquito season',
+          situation: 'We serve suburban homeowners in Florida. Target audience is parents with young children who want to enjoy their backyards safely.',
+          pattern: '2-3 short sentences, casual and helpful tone, 1-2 emoji okay. Include call-to-action to book free yard inspection. Educational but not scary.'
+        },
+        complaint: {
+          who: 'You are an empathetic customer service manager',
+          action: 'Write a response to a customer complaint about seeing ants after treatment',
+          situation: 'Customer had ant treatment 3 days ago, still seeing activity in kitchen. They paid $250 for the service and are frustrated. We offer free re-treatment guarantee.',
+          pattern: 'Under 150 words. Acknowledge frustration without being defensive, take responsibility, explain why this can happen briefly, offer immediate re-treatment. Professional and sincere tone.'
+        },
+        proposal: {
+          who: 'You are a commercial pest control consultant',
+          action: 'Write an executive summary for a restaurant IPM proposal',
+          situation: '5,000 sq ft restaurant, previous issues with fruit flies and occasional rodent activity. Located in urban area. They need monthly service for health department compliance.',
+          pattern: '3-4 paragraphs, under 300 words. Professional tone. Cover: our approach, service frequency, key benefits, compliance support. Include typical timeline for doation.'
+        },
+        newsletter: {
+          who: 'You are a content writer for a pest control company',
+          action: 'Write the main article for our monthly email newsletter',
+          situation: 'Topic is fall pest prevention for homeowners. Common fall pests include rodents, spiders, and stink bugs seeking warmth. Our service area gets cold winters.',
+          pattern: '4-5 short paragraphs, conversational and educational tone. Include 3-5 practical prevention tips homeowners can do themselves. End with soft call-to-action for professional inspection. Under 250 words.'
+        }
+      };
+      
+      const preset = scenarios[scenario];
+      if (preset) {
+        document.getElementById('who').value = preset.who;
+        document.getElementById('action').value = preset.action;
+        document.getElementById('situation').value = preset.situation;
+        document.getElementById('pattern').value = preset.pattern;
+        
+        // Update character counts
+        fields.forEach(field => {
+          const input = document.getElementById(field);
+          const counter = document.getElementById(`${field}-count`);
+          counter.textContent = input.value.length;
+        });
+        
+        updatePreview();
+        validateBAIT();
+        
+        // Scroll to form
+        document.getElementById('prompt-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('✓ Scenario loaded! Customize as needed.', 'success');
+      }
+    }
+
+    // Display saved prompts
+    function displaySavedPrompts() {
+      const container = document.getElementById('saved-prompts-list');
+      const data = Storage.getProgress();
+      const prompts = data.savedPrompts || [];
+      
+      if (prompts.length === 0) {
+        container.innerHTML = '<div style="text-align: center; padding: 48px 20px; color: var(--text-light);"><p>No saved prompts yet. Create and save your first prompt above!</p></div>';
+        return;
+      }
+      
+      container.innerHTML = prompts.map((prompt, index) => `
+        <div class="saved-prompt-item">
+          <div class="saved-prompt-header">
+            <div>
+              <strong>Saved Prompt #${prompts.length - index}</strong>
+              <div class="saved-prompt-date">${new Date(prompt.timestamp).toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="saved-prompt-text">${prompt.text}</div>
+          <div class="saved-prompt-actions">
+            <button class="btn btn-secondary" onclick="copyToClipboard(\`${prompt.text.replace(/`/g, '\\`')}\`, this)">
+              📋 Copy
+            </button>
+            <button class="btn btn-secondary" onclick="loadPromptToBuilder(\`${prompt.text.replace(/`/g, '\\`')}\`)">
+              📝 Edit
+            </button>
+            <button class="btn btn-secondary" onclick="deletePrompt(${index})">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      `).reverse().join('');
+    }
+
+    // Load prompt back into builder
+    function loadPromptToBuilder(text) {
+      // Clear form first
+      clearForm();
+      
+      // Try to parse the prompt (basic heuristic)
+      // This is simplified - in reality the prompt may not perfectly split
+      const sentences = text.split(/\.\s+/);
+      
+      if (sentences.length > 0) {
+        document.getElementById('who').value = sentences[0] + '.';
+        document.getElementById('who-count').textContent = sentences[0].length + 1;
+      }
+      
+      if (sentences.length > 1) {
+        document.getElementById('action').value = sentences.slice(1).join('. ');
+        document.getElementById('action-count').textContent = sentences.slice(1).join('. ').length;
+      }
+      
+      updatePreview();
+      validateBAIT();
+      
+      document.getElementById('prompt-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('💡 Prompt loaded for editing', 'info');
+    }
+
+    // Delete saved prompt
+    function deletePrompt(index) {
+      if (confirm('Are you sure you want to delete this saved prompt?')) {
+        const data = Storage.getProgress();
+        data.savedPrompts.splice(index, 1);
+        localStorage.setItem('waspBaitProgress', JSON.stringify(data));
+        displaySavedPrompts();
+        showToast('Prompt deleted', 'info');
+      }
+    }
+
+    // Initialize
+    Storage.markVisited('prompt-builder');
+    displaySavedPrompts();
+  </script>
+</body>
+</html>

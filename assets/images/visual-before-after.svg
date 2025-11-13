@@ -1,0 +1,157 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1000" height="600" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="500" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    Before &amp; After: The WASP Difference
+  </text>
+  
+  <!-- Left side - BAD PROMPT -->
+  <g>
+    <!-- Red X background -->
+    <rect x="50" y="80" width="400" height="480" rx="15" fill="#fee" stroke="#e74c3c" stroke-width="4"/>
+    
+    <!-- Label -->
+    <rect x="150" y="60" width="200" height="50" rx="25" fill="#e74c3c"/>
+    <text x="250" y="93" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">
+      ❌ BAD PROMPT
+    </text>
+    
+    <!-- Prompt text -->
+    <rect x="80" y="140" width="340" height="100" rx="8" fill="white"/>
+    <text x="250" y="175" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">
+      "Write something about
+    </text>
+    <text x="250" y="200" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333">
+      termites"
+    </text>
+    
+    <!-- Problems list -->
+    <text x="100" y="280" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#e74c3c">
+      Problems:
+    </text>
+    
+    <text x="100" y="315" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ❌ No role specified
+    </text>
+    <text x="100" y="345" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ❌ Vague action ("something")
+    </text>
+    <text x="100" y="375" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ❌ Zero context or background
+    </text>
+    <text x="100" y="405" font-family="Arial, sans-serif" font-size="14" fill="#666">
+      ❌ No format or style guidance
+    </text>
+    
+    <!-- Result preview -->
+    <rect x="80" y="430" width="340" height="110" rx="8" fill="#ffebe6" stroke="#e74c3c" stroke-width="2"/>
+    <text x="250" y="455" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">
+      Result: Generic, Unusable
+    </text>
+    <text x="250" y="480" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666" font-style="italic">
+      AI generates 500 words of
+    </text>
+    <text x="250" y="500" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666" font-style="italic">
+      encyclopedia-style termite facts.
+    </text>
+    <text x="250" y="520" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666" font-style="italic">
+      You can't use it.
+    </text>
+  </g>
+  
+  <!-- Arrow -->
+  <g>
+    <path d="M 470 320 L 530 320" stroke="#2D5016" stroke-width="4" fill="none" marker-end="url(#bigArrow)"/>
+    <text x="500" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2D5016">
+      Add WASP
+    </text>
+  </g>
+  
+  <!-- Right side - GOOD PROMPT -->
+  <g>
+    <!-- Green check background -->
+    <rect x="550" y="80" width="400" height="480" rx="15" fill="#e8f8f5" stroke="#27ae60" stroke-width="4"/>
+    
+    <!-- Label -->
+    <rect x="650" y="60" width="200" height="50" rx="25" fill="#27ae60"/>
+    <text x="750" y="93" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">
+      ✓ GOOD PROMPT
+    </text>
+    
+    <!-- Prompt text with WASP annotations -->
+    <rect x="580" y="140" width="340" height="210" rx="8" fill="white"/>
+    
+    <!-- W -->
+    <circle cx="595" cy="160" r="12" fill="#2D5016"/>
+    <text x="595" y="165" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFD700">W</text>
+    <text x="750" y="165" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      You are a termite expert writing for
+    </text>
+    <text x="750" y="180" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      concerned homeowners.
+    </text>
+    
+    <!-- A -->
+    <circle cx="595" cy="205" r="12" fill="#2D5016"/>
+    <text x="595" y="210" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFD700">A</text>
+    <text x="750" y="210" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      Explain the difference between drywood
+    </text>
+    <text x="750" y="225" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      and subterranean termites.
+    </text>
+    
+    <!-- S -->
+    <circle cx="595" cy="250" r="12" fill="#2D5016"/>
+    <text x="595" y="255" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFD700">S</text>
+    <text x="750" y="255" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      For educational blog post on our website.
+    </text>
+    
+    <!-- P -->
+    <circle cx="595" cy="280" r="12" fill="#2D5016"/>
+    <text x="595" y="285" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFD700">P</text>
+    <text x="750" y="285" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      3 short paragraphs, simple language,
+    </text>
+    <text x="750" y="300" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      no scientific terms.
+    </text>
+    <text x="750" y="315" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333">
+      Include one tip homeowners can check.
+    </text>
+    
+    <!-- Result preview -->
+    <rect x="580" y="370" width="340" height="160" rx="8" fill="#e8f8f5" stroke="#27ae60" stroke-width="2"/>
+    <text x="750" y="395" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#27ae60">
+      Result: Perfect, Ready to Use!
+    </text>
+    <text x="750" y="420" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      AI generates exactly 3 paragraphs
+    </text>
+    <text x="750" y="440" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      in homeowner-friendly language,
+    </text>
+    <text x="750" y="460" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      explains differences clearly, includes
+    </text>
+    <text x="750" y="480" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      DIY inspection tip. Copy, paste, done!
+    </text>
+  </g>
+  
+  <!-- Bottom callout -->
+  <rect x="250" y="570" width="500" height="20" rx="5" fill="#FFD700" opacity="0.3"/>
+  <text x="500" y="585" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    Same AI, Different Results - The Framework Makes All the Difference
+  </text>
+  
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="bigArrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#2D5016"/>
+    </marker>
+  </defs>
+</svg>

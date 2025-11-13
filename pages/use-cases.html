@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Use Cases - WASP & BAIT Guide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+      </div>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link active">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div style="display: inline-block; background: var(--background); padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; color: var(--text-medium);">
+          ⏱️ 6 min read
+        </div>
+        <h1>Use Cases</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          Real-world scenarios showing how to use AI for your specific business type and challenges.
+        </p>
+
+        <!-- By Business Type -->
+        <section style="margin-bottom: 48px;">
+          <h2>By Business Type</h2>
+          
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>🏠 Residential Pest Control</h3>
+            <p style="color: var(--text-medium);">Focus on homeowner communication, seasonal campaigns, and customer education.</p>
+            
+            <div style="background: var(--background); padding: 20px; border-radius: 8px; margin-top: 16px;">
+              <h4>Common Scenarios:</h4>
+              <div class="grid grid-2">
+                <div>
+                  <strong>Customer Communication</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Appointment reminders</li>
+                    <li>Service follow-ups</li>
+                    <li>Seasonal pest warnings</li>
+                    <li>Review requests</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Marketing Content</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Seasonal social posts</li>
+                    <li>Educational newsletters</li>
+                    <li>Neighborhood promotions</li>
+                    <li>Before/after stories</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <h4>Example Prompts:</h4>
+              <div class="card" style="background: rgba(76, 175, 80, 0.05); border-left: 4px solid var(--success-green);">
+                <p style="font-family: monospace; font-size: 13px;">You are a residential pest control marketing manager. Write a Facebook post for homeowners about spring mosquito prevention. Target suburban families with kids. Use 2-3 sentences, casual and helpful tone, one emoji. Include call-to-action to book free yard inspection. Emphasize family safety and outdoor enjoyment.</p>
+                <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent, this)" style="margin-top: 12px;">📋 Copy Prompt</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>🏢 Commercial Pest Control</h3>
+            <p style="color: var(--text-medium);">Professional B2B communication, compliance documentation, and facility management.</p>
+            
+            <div style="background: var(--background); padding: 20px; border-radius: 8px; margin-top: 16px;">
+              <h4>Common Scenarios:</h4>
+              <div class="grid grid-2">
+                <div>
+                  <strong>Client Communication</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Service reports</li>
+                    <li>Compliance updates</li>
+                    <li>Inspection findings</li>
+                    <li>Emergency responses</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Proposals & Reports</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>IPM program proposals</li>
+                    <li>Facility assessments</li>
+                    <li>Treatment protocols</li>
+                    <li>Compliance documentation</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <h4>Example Prompts:</h4>
+              <div class="card" style="background: rgba(76, 175, 80, 0.05); border-left: 4px solid var(--success-green);">
+                <p style="font-family: monospace; font-size: 13px;">You are a commercial pest control consultant. Write a summary email to a restaurant manager after monthly inspection. Found minor fruit fly activity in prep area (addressed), no rodent activity, all monitoring stations clear. Keep under 200 words, professional tone. Include: findings summary, actions taken, recommendations for staff, next visit date. Emphasize compliance and food safety.</p>
+                <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent, this)" style="margin-top: 12px;">📋 Copy Prompt</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>🪵 Termite Specialists</h3>
+            <p style="color: var(--text-medium);">Technical explanations, treatment comparisons, and customer education about wood-destroying pests.</p>
+            
+            <div style="background: var(--background); padding: 20px; border-radius: 8px; margin-top: 16px;">
+              <h4>Common Scenarios:</h4>
+              <div class="grid grid-2">
+                <div>
+                  <strong>Customer Education</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Treatment options explained</li>
+                    <li>Inspection findings</li>
+                    <li>Prevention tips</li>
+                    <li>Warranty coverage</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Sales Support</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Treatment comparisons</li>
+                    <li>Value justification</li>
+                    <li>Follow-up sequences</li>
+                    <li>Objection handling</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <h4>Example Prompts:</h4>
+              <div class="card" style="background: rgba(76, 175, 80, 0.05); border-left: 4px solid var(--success-green);">
+                <p style="font-family: monospace; font-size: 13px;">You are a termite specialist explaining treatments to concerned homeowners. Create a simple comparison of liquid treatment vs bait stations for subterranean termites. Use bullet points (4-5 points each). Cover: how it works, timeline to results, typical cost range, best suited for. Plain English, no technical jargon. Objective comparison, not selling. Under 200 words total.</p>
+                <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent, this)" style="margin-top: 12px;">📋 Copy Prompt</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🦝 Wildlife Removal</h3>
+            <p style="color: var(--text-medium);">Humane solutions, emergency response, and prevention education.</p>
+            
+            <div style="background: var(--background); padding: 20px; border-radius: 8px; margin-top: 16px;">
+              <h4>Common Scenarios:</h4>
+              <div class="grid grid-2">
+                <div>
+                  <strong>Emergency Response</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Same-day service communication</li>
+                    <li>Safety information</li>
+                    <li>What to expect</li>
+                    <li>Temporary measures</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Education & Prevention</strong>
+                  <ul style="font-size: 14px; margin-top: 8px;">
+                    <li>Exclusion explanations</li>
+                    <li>Humane methods</li>
+                    <li>Prevention tips</li>
+                    <li>Seasonal patterns</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- By Challenge -->
+        <section style="margin-bottom: 48px;">
+          <h2>By Common Challenge</h2>
+
+          <div class="grid grid-2">
+            <div class="card" style="border-left: 4px solid var(--primary-green);">
+              <h3>📞 Customer Service Challenges</h3>
+              <ul style="font-size: 14px;">
+                <li><strong>Complaint handling:</strong> Professional responses to service issues</li>
+                <li><strong>Price objections:</strong> Value explanations without being pushy</li>
+                <li><strong>Scheduling conflicts:</strong> Polite rescheduling messages</li>
+                <li><strong>Follow-up sequences:</strong> Automated but personal communications</li>
+              </ul>
+              <a href="examples.html?filter=customer" class="btn btn-secondary" style="margin-top: 16px; width: 100%;">See Examples →</a>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--accent-gold);">
+              <h3>📱 Marketing Challenges</h3>
+              <ul style="font-size: 14px;">
+                <li><strong>Consistent posting:</strong> Social media content calendars</li>
+                <li><strong>Seasonal campaigns:</strong> Timely pest prevention messaging</li>
+                <li><strong>Local SEO:</strong> Location-specific content creation</li>
+                <li><strong>Email newsletters:</strong> Engaging educational content</li>
+              </ul>
+              <a href="examples.html?filter=marketing" class="btn btn-secondary" style="margin-top: 16px; width: 100%;">See Examples →</a>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--success-green);">
+              <h3>⚙️ Operations Challenges</h3>
+              <ul style="font-size: 14px;">
+                <li><strong>Training materials:</strong> SOPs and checklists for new techs</li>
+                <li><strong>Safety protocols:</strong> Clear safety documentation</li>
+                <li><strong>Quality control:</strong> Inspection and review processes</li>
+                <li><strong>Documentation:</strong> Report templates and summaries</li>
+              </ul>
+              <a href="examples.html?filter=operations" class="btn btn-secondary" style="margin-top: 16px; width: 100%;">See Examples →</a>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--warning-orange);">
+              <h3>💰 Sales Challenges</h3>
+              <ul style="font-size: 14px;">
+                <li><strong>Proposal writing:</strong> Professional service proposals</li>
+                <li><strong>Follow-up timing:</strong> Nurture sequences for quotes</li>
+                <li><strong>Upselling:</strong> Service package descriptions</li>
+                <li><strong>Objection handling:</strong> Responses to common concerns</li>
+              </ul>
+              <a href="examples.html?filter=sales" class="btn btn-secondary" style="margin-top: 16px; width: 100%;">See Examples →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Wins -->
+        <section style="margin-bottom: 48px;">
+          <h2>Quick Wins: Start Here</h2>
+          <p style="color: var(--text-medium); margin-bottom: 24px;">These use cases deliver immediate value with minimal setup.</p>
+
+          <div class="card" style="background: linear-gradient(135deg, var(--primary-green), var(--success-green)); color: white;">
+            <h3 style="color: white;">⚡ 5-Minute Wins</h3>
+            <div class="grid grid-2" style="margin-top: 16px;">
+              <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 8px;">
+                <h4 style="color: white; font-size: 16px;">1. Review Request</h4>
+                <p style="font-size: 14px; opacity: 0.9;">Generate personalized review request messages after successful treatments. Increases reviews by 30-40%.</p>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 8px;">
+                <h4 style="color: white; font-size: 16px;">2. Social Media Posts</h4>
+                <p style="font-size: 14px; opacity: 0.9;">Create seasonal pest prevention tips. Post 2-3x per week with minimal effort.</p>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 8px;">
+                <h4 style="color: white; font-size: 16px;">3. Appointment Reminders</h4>
+                <p style="font-size: 14px; opacity: 0.9;">Professional SMS reminders that reduce no-shows. Template once, use forever.</p>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 8px;">
+                <h4 style="color: white; font-size: 16px;">4. Email Signatures</h4>
+                <p style="font-size: 14px; opacity: 0.9;">Seasonal email signatures with current promotions. Update monthly in seconds.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section style="background: var(--background); padding: 48px 32px; border-radius: 12px; text-align: center;">
+          <h2>Ready to Try These?</h2>
+          <p style="color: var(--text-medium); margin-bottom: 24px; font-size: 18px;">Browse 32 ready-to-use example prompts or build your own</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="examples.html" class="btn btn-primary">Browse All Examples →</a>
+            <a href="prompt-builder.html" class="btn btn-secondary">Build Custom Prompt →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT Guide</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+  <script>Storage.markVisited('use-cases');</script>
+</body>
+</html>

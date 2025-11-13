@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example Library - WASP & BAIT Guide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+  <style>
+    .filter-bar {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      border: 2px solid var(--border-light);
+      position: sticky;
+      top: 80px;
+      z-index: 10;
+    }
+    
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    
+    .filter-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--border-light);
+      background: white;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+      border-color: var(--primary-green);
+      background: rgba(45, 80, 22, 0.05);
+    }
+    
+    .filter-btn.active {
+      background: var(--primary-green);
+      color: white;
+      border-color: var(--primary-green);
+    }
+    
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .search-box input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-green);
+    }
+    
+    .example-card {
+      background: white;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .example-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .example-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    
+    .example-title {
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .example-title h3 {
+      margin: 0 0 8px 0;
+      color: var(--text-dark);
+    }
+    
+    .example-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .example-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .difficulty-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .difficulty-easy {
+      background: rgba(76, 175, 80, 0.2);
+      color: #2d5016;
+    }
+    
+    .difficulty-medium {
+      background: rgba(255, 193, 7, 0.3);
+      color: #795600;
+    }
+    
+    .difficulty-advanced {
+      background: rgba(255, 152, 0, 0.3);
+      color: #b34200;
+    }
+    
+    .example-description {
+      color: var(--text-medium);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .wasp-breakdown {
+      margin-bottom: 20px;
+    }
+    
+    .wasp-breakdown h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    
+    .wasp-component {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      border-left: 4px solid;
+    }
+    
+    .wasp-who {
+      background: rgba(76, 175, 80, 0.1);
+      border-color: var(--wasp-who);
+    }
+    
+    .wasp-action {
+      background: rgba(33, 150, 243, 0.1);
+      border-color: var(--wasp-action);
+    }
+    
+    .wasp-situation {
+      background: rgba(255, 193, 7, 0.1);
+      border-color: var(--wasp-situation);
+    }
+    
+    .wasp-pattern {
+      background: rgba(156, 39, 176, 0.1);
+      border-color: var(--wasp-pattern);
+    }
+    
+    .wasp-label {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .full-prompt {
+      background: var(--background);
+      padding: 16px;
+      border-radius: 8px;
+      border: 2px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+    
+    .full-prompt h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    
+    .prompt-text {
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .expected-output {
+      background: rgba(76, 175, 80, 0.05);
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--success-green);
+      margin-bottom: 20px;
+    }
+    
+    .expected-output h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    
+    .output-preview {
+      font-size: 13px;
+      color: var(--text-medium);
+      line-height: 1.6;
+    }
+    
+    .tips-section {
+      background: rgba(255, 193, 7, 0.1);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .tips-section h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+    
+    .tips-section ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-medium);
+    }
+    
+    .tips-section li {
+      margin-bottom: 6px;
+    }
+    
+    .related-examples {
+      font-size: 13px;
+      color: var(--text-medium);
+    }
+    
+    .related-examples a {
+      color: var(--primary-green);
+      text-decoration: none;
+      margin-right: 12px;
+    }
+    
+    .related-examples a:hover {
+      text-decoration: underline;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-light);
+    }
+    
+    .favorite-btn {
+      background: white;
+      border: 2px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    
+    .favorite-btn:hover {
+      border-color: var(--accent-gold);
+      background: rgba(255, 215, 0, 0.1);
+    }
+    
+    .favorite-btn.favorited {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+    
+    .stats-bar {
+      display: flex;
+      gap: 24px;
+      padding: 16px;
+      background: var(--background);
+      border-radius: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-green);
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+      </div>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link active">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <h1>Example Prompt Library</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          32 ready-to-use prompts for pest control businesses. Copy, customize, and use immediately.
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-value" id="total-examples">32</div>
+            <div class="stat-label">Total Examples</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="showing-examples">32</div>
+            <div class="stat-label">Showing</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="favorites-count">0</div>
+            <div class="stat-label">Favorites</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-category="all">📑 All Examples</button>
+            <button class="filter-btn" data-category="customer">💬 Customer Service</button>
+            <button class="filter-btn" data-category="marketing">📱 Marketing</button>
+            <button class="filter-btn" data-category="operations">⚙️ Operations</button>
+            <button class="filter-btn" data-category="sales">💰 Sales</button>
+            <button class="filter-btn" data-category="team">👥 Team Management</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="example-search" placeholder="Search examples..." aria-label="Search examples">
+            <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+          </div>
+        </div>
+
+        <!-- Examples Container -->
+        <div id="examples-container">
+          <!-- Examples will be dynamically inserted here -->
+        </div>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT Guide</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+  
+  <script>
+    // Example data
+    const examples = [
+      // Customer Service Examples
+      {
+        id: 'appointment-reminder',
+        title: 'Appointment Reminder Text',
+        category: 'customer',
+        difficulty: 'easy',
+        description: 'Professional SMS reminder for upcoming service appointments. Reduces no-shows and improves customer communication.',
+        wasp: {
+          who: 'You are a professional pest control scheduler',
+          action: 'Write a friendly appointment confirmation text message',
+          situation: 'Customer scheduled termite inspection for tomorrow at 2 PM with John as the technician. Service takes 1-2 hours.',
+          pattern: 'Keep under 160 characters. Include technician name, pet reminder, estimated time, and callback number (555-0123). Professional but warm.'
+        },
+        fullPrompt: 'You are a professional pest control scheduler. Write a friendly appointment confirmation text message. Customer scheduled termite inspection for tomorrow at 2 PM with John as the technician. Service takes 1-2 hours. Keep under 160 characters. Include technician name, pet reminder, estimated time, and callback number (555-0123). Professional but warm.',
+        output: 'Hi! Reminder: John will arrive tomorrow at 2 PM for your termite inspection (1-2 hrs). Please secure pets. Questions? Call 555-0123. See you soon!',
+        tips: [
+          'Replace bracketed details with your business info',
+          'Add your actual callback number',
+          'Include any specific prep instructions for your service type',
+          'Test the character count to ensure it fits in one SMS'
+        ],
+        related: ['review-request', 'followup-email']
+      },
+      {
+        id: 'review-request',
+        title: 'Google Review Request Email',
+        category: 'customer',
+        difficulty: 'easy',
+        description: 'Post-service email requesting customer reviews. Increases positive reviews when sent to satisfied customers.',
+        wasp: {
+          who: 'You are a customer service manager for a family-owned pest control company',
+          action: 'Write a short email requesting a Google review',
+          situation: 'Customer just completed successful rodent treatment. They seemed very satisfied and praised the technician\'s professionalism.',
+          pattern: 'Under 100 words, appreciative tone. Include simple review link instructions. One gentle ask, not pushy. Thank them for their business.'
+        },
+        fullPrompt: 'You are a customer service manager for a family-owned pest control company. Write a short email requesting a Google review. Customer just completed successful rodent treatment. They seemed very satisfied and praised the technician\'s professionalism. Under 100 words, appreciative tone. Include simple review link instructions. One gentle ask, not pushy. Thank them for their business.',
+        output: 'Subject: Thank You for Trusting Us!\n\nHi [Name],\n\nWe\'re so glad we could help with your rodent issue! Your kind words about our technician really made our day.\n\nIf you have a moment, we\'d be grateful if you could share your experience on Google. Your feedback helps other homeowners find us:\n\n1. Search "[Your Company]" on Google\n2. Click "Write a review"\n3. Share your thoughts\n\nThank you for choosing our family business!\n\nBest,\n[Your Name]',
+        tips: [
+          'Send within 24-48 hours of service for best response',
+          'Only send to customers who expressed satisfaction',
+          'Provide direct Google review link if possible',
+          'Personalize with customer and technician names'
+        ],
+        related: ['appointment-reminder', 'testimonial-request']
+      },
+      {
+        id: 'complaint-response',
+        title: 'Service Complaint Response',
+        category: 'customer',
+        difficulty: 'medium',
+        description: 'Professional response to customer complaints. De-escalates situations and shows accountability.',
+        wasp: {
+          who: 'You are an empathetic customer service manager',
+          action: 'Write a response to a customer complaint about seeing ants after treatment',
+          situation: 'Customer had ant treatment 3 days ago, still seeing activity. Paid $250, frustrated. We offer free re-treatment guarantee.',
+          pattern: 'Under 150 words. Acknowledge frustration without defensiveness, explain why briefly, offer immediate re-treatment. Professional and sincere.'
+        },
+        fullPrompt: 'You are an empathetic customer service manager. Write a response to a customer complaint about seeing ants after treatment. Customer had ant treatment 3 days ago, still seeing activity. Paid $250, frustrated. We offer free re-treatment guarantee. Under 150 words. Acknowledge frustration without defensiveness, explain why briefly, offer immediate re-treatment. Professional and sincere.',
+        output: 'Dear [Name],\n\nI completely understand your frustration, and I sincerely apologize for this experience. You deserve better results for your investment.\n\nIt\'s not uncommon to see ant activity for 3-5 days after treatment as the colony is disrupted. However, I don\'t want you to wait and wonder. Let\'s get this resolved immediately.\n\nI\'d like to send our senior technician out tomorrow at no charge for a thorough re-treatment. We\'ll also extend your service warranty by an additional 30 days.\n\nCan you do tomorrow afternoon, or would Friday morning work better?\n\nThank you for giving us the chance to make this right.\n\nSincerely,\n[Your Name]',
+        tips: [
+          'Never blame the customer or make excuses',
+          'Offer specific solutions with timeframes',
+          'Give them choice in scheduling',
+          'Follow up after re-treatment to ensure satisfaction'
+        ],
+        related: ['price-objection', 'reschedule-request']
+      },
+      {
+        id: 'price-objection',
+        title: 'Price Objection Response',
+        category: 'customer',
+        difficulty: 'medium',
+        description: 'Addressing customer concerns about pricing without being pushy. Focuses on value rather than discounting.',
+        wasp: {
+          who: 'You are a pest control sales consultant',
+          action: 'Write an email response to a customer who says your termite treatment quote is too expensive',
+          situation: 'Quoted $1,800 for liquid termite treatment. Customer got $1,200 quote elsewhere. Our service includes 5-year warranty, annual inspections, and eco-friendly products.',
+          pattern: '3 short paragraphs, under 200 words. Empathetic, explain value difference without criticizing competitors. Professional not defensive. Offer payment plan option.'
+        },
+        fullPrompt: 'You are a pest control sales consultant. Write an email response to a customer who says your termite treatment quote is too expensive. Quoted $1,800 for liquid termite treatment. Customer got $1,200 quote elsewhere. Our service includes 5-year warranty, annual inspections, and eco-friendly products. 3 short paragraphs, under 200 words. Empathetic, explain value difference without criticizing competitors. Professional not defensive. Offer payment plan option.',
+        output: 'Hi [Name],\n\nI appreciate you being upfront about the pricing concern. I completely understand you want the best value for your home investment.\n\nThe $600 difference reflects some important distinctions in our service. Our treatment includes a 5-year warranty with annual inspections at no extra cost—that\'s typically $150-200/year elsewhere. We also use eco-friendly products that are safer for your family and pets. Many lower-priced services use basic treatments without follow-up or warranty coverage, which can mean repeat problems and additional costs down the road.\n\nThat said, I want to make this work for you. We offer 0% financing over 12 months ($150/month), and I can often schedule within 48 hours to prevent further damage. Would you like me to email you the warranty details so you can compare exactly what\'s covered?\n\nI\'m here to answer any questions.\n\nBest,\n[Your Name]',
+        tips: [
+          'Focus on what\'s included, not what competitors lack',
+          'Break down costs to show long-term value',
+          'Offer financing to overcome budget concerns',
+          'Emphasize risk of delaying treatment for termites'
+        ],
+        related: ['proposal-executive-summary', 'service-guarantee']
+      },
+      {
+        id: 'followup-email',
+        title: 'Post-Service Follow-up',
+        category: 'customer',
+        difficulty: 'easy',
+        description: 'Check-in email after service completion. Demonstrates care and catches issues early.',
+        wasp: {
+          who: 'You are a customer success manager for a pest control company',
+          action: 'Write a follow-up email to check on customer satisfaction after bed bug treatment',
+          situation: 'Treatment was completed 7 days ago. Bed bug treatments require 2-3 weeks to fully eliminate activity. Want to check if they have questions.',
+          pattern: 'Friendly and caring tone, under 120 words. Ask about results, remind them of timeline, offer to answer questions. Include direct contact info.'
+        },
+        fullPrompt: 'You are a customer success manager for a pest control company. Write a follow-up email to check on customer satisfaction after bed bug treatment. Treatment was completed 7 days ago. Bed bug treatments require 2-3 weeks to fully eliminate activity. Want to check if they have questions. Friendly and caring tone, under 120 words. Ask about results, remind them of timeline, offer to answer questions. Include direct contact info.',
+        output: 'Hi [Name],\n\nI wanted to check in on how things are going after your bed bug treatment last week. We know this can be a stressful situation, and we\'re here to support you.\n\nIt typically takes 2-3 weeks to see complete results as the treatment continues working. You might still notice some activity this week, which is normal.\n\nHave you noticed any improvement? Do you have any questions or concerns?\n\nFeel free to call or text me directly at 555-0123. I\'m here to help.\n\nTake care,\n[Your Name]',
+        tips: [
+          'Send follow-ups at pest-right intervals (bed bugs: 7 days, general pest: 2-3 days)',
+          'Provide your direct contact, not just a general number',
+          'Set realistic expectations about timeline',
+          'Make it easy for them to report concerns'
+        ],
+        related: ['appointment-reminder', 'complaint-response']
+      },
+      {
+        id: 'reschedule-request',
+        title: 'Reschedule Request',
+        category: 'customer',
+        difficulty: 'easy',
+        description: 'Professional message requesting to reschedule an appointment. Maintains relationship while addressing scheduling needs.',
+        wasp: {
+          who: 'You are a scheduling coordinator',
+          action: 'Write an email asking to reschedule tomorrow\'s appointment due to technician illness',
+          situation: 'Customer has mosquito treatment scheduled for tomorrow at 10 AM. Our technician called in sick. Can offer today at 4 PM or day after tomorrow anytime.',
+          pattern: 'Under 100 words, apologetic but professional. Give specific alternative options. Make it easy to respond. Offer small consideration for inconvenience.'
+        },
+        fullPrompt: 'You are a scheduling coordinator. Write an email asking to reschedule tomorrow\'s appointment due to technician illness. Customer has mosquito treatment scheduled for tomorrow at 10 AM. Our technician called in sick. Can offer today at 4 PM or day after tomorrow anytime. Under 100 words, apologetic but professional. Give specific alternative options. Make it easy to respond. Offer small consideration for inconvenience.',
+        output: 'Hi [Name],\n\nI apologize for the short notice, but we need to reschedule your mosquito treatment originally set for tomorrow at 10 AM. Our technician is unexpectedly ill.\n\nWe can accommodate:\n- Today at 4 PM\n- Day after tomorrow—any time that works for you\n\nTo apologize for the inconvenience, I\'d like to add a complimentary perimeter spray to your service.\n\nWhich option works best? Just reply to this email or call 555-0123.\n\nThank you for understanding!\n[Your Name]',
+        tips: [
+          'Contact as soon as you know about the conflict',
+          'Give clear alternative options',
+          'Offer something extra when you cause the inconvenience',
+          'Make it easy to respond with a simple choice'
+        ],
+        related: ['appointment-reminder', 'complaint-response']
+      },
+
+      // Marketing Examples
+      {
+        id: 'social-seasonal',
+        title: 'Seasonal Social Media Post',
+        category: 'marketing',
+        difficulty: 'easy',
+        description: 'Engaging social post about seasonal pest activity. Educates while promoting services.',
+        wasp: {
+          who: 'You are a social media manager for a residential pest control business',
+          action: 'Create a Facebook post about spring mosquito season starting',
+          situation: 'We serve suburban homeowners in Florida. Target parents with young children who want safe backyard enjoyment.',
+          pattern: '2-3 short sentences, casual helpful tone, 1-2 emoji. Educational not scary. Call-to-action for free yard inspection.'
+        },
+        fullPrompt: 'You are a social media manager for a residential pest control business. Create a Facebook post about spring mosquito season starting. We serve suburban homeowners in Florida. Target parents with young children who want safe backyard enjoyment. 2-3 short sentences, casual helpful tone, 1-2 emoji. Educational not scary. Call-to-action for free yard inspection.',
+        output: '🦟 Spring means backyard fun—but also mosquito season! Did you know a single mosquito can lay up to 300 eggs at a time? Let\'s protect your family\'s outdoor time with our family-safe mosquito barrier treatments. Book your FREE yard inspection this week! 👉 [link]',
+        tips: [
+          'Post early in the season before pest issues peak',
+          'Use emojis sparingly (1-2 max)',
+          'Include clear call-to-action with link',
+          'Test different times of day for best engagement'
+        ],
+        related: ['email-newsletter', 'blog-prevention']
+      },
+      {
+        id: 'google-ad',
+        title: 'Google Ad Copy',
+        category: 'marketing',
+        difficulty: 'medium',
+        description: 'Compelling search ad text that drives clicks and conversions within character limits.',
+        wasp: {
+          who: 'You are a digital marketing specialist for pest control',
+          action: 'Write Google ad copy for emergency bed bug services',
+          situation: 'Target anxious homeowners searching "bed bug treatment near me". We offer same-day service, pet-safe treatments, and 6-month guarantee.',
+          pattern: 'Headline (30 chars max), Description line 1 (90 chars), Description line 2 (90 chars). Urgent but not scary. Include key benefits and CTA.'
+        },
+        fullPrompt: 'You are a digital marketing specialist for pest control. Write Google ad copy for emergency bed bug services. Target anxious homeowners searching "bed bug treatment near me". We offer same-day service, pet-safe treatments, and 6-month guarantee. Headline (30 chars max), Description line 1 (90 chars), Description line 2 (90 chars). Urgent but not scary. Include key benefits and CTA.',
+        output: 'Headline: Bed Bug Treatment Today\n\nDescription 1: Same-day bed bug elimination. Pet-safe treatments. 6-month guarantee. Call now!\n\nDescription 2: Fast, effective bed bug removal by licensed pros. Free inspection. Book today.',
+        tips: [
+          'Use character counters to stay within Google limits',
+          'Focus on speed and guarantee for bed bug ads',
+          'Test multiple ad variations',
+          'Include location in ad extensions'
+        ],
+        related: ['social-seasonal', 'email-newsletter']
+      },
+      {
+        id: 'email-newsletter',
+        title: 'Monthly Email Newsletter',
+        category: 'marketing',
+        difficulty: 'medium',
+        description: 'Educational newsletter content that keeps you top-of-mind with customers.',
+        wasp: {
+          who: 'You are a content writer for a pest control company',
+          action: 'Write the main article for monthly newsletter about fall pest prevention',
+          situation: 'Topic is fall pests (rodents, spiders, stink bugs seeking warmth). Service area has cold winters. Target homeowners.',
+          pattern: '4-5 short paragraphs, under 250 words. Conversational and educational. Include 3-5 DIY prevention tips. Soft call-to-action for professional inspection.'
+        },
+        fullPrompt: 'You are a content writer for a pest control company. Write the main article for monthly newsletter about fall pest prevention. Topic is fall pests (rodents, spiders, stink bugs seeking warmth). Service area has cold winters. Target homeowners. 4-5 short paragraphs, under 250 words. Conversational and educational. Include 3-5 DIY prevention tips. Soft call-to-action for professional inspection.',
+        output: '**Fall Pests: What\'s Trying to Move in With You This Season?**\n\nAs temperatures drop, pests start looking for warm places to spend the winter—and your cozy home looks pretty appealing! Rodents, spiders, and stink bugs are the most common uninvited fall guests.\n\n**Why Fall?**\nMost pests can\'t survive freezing temperatures, so they seek shelter in late September through November. Once they\'re inside, they can reproduce and become a year-round problem.\n\n**5 Things You Can Do Now:**\n1. Seal cracks around doors, windows, and foundation\n2. Clean gutters to remove pest hiding spots\n3. Trim branches away from your roofline\n4. Store firewood at least 20 feet from your home\n5. Install door sweeps and repair torn screens\n\n**When to Call the Pros**\nIf you\'re seeing signs of activity—droppings, gnaw marks, or frequent sightings—it\'s time for a professional inspection. We catch problems before they become infestations.\n\nSchedule your fall pest inspection this month and we\'ll make sure your home stays pest-free all winter. [Schedule Now]',
+        tips: [
+          'Send newsletters consistently (same day each month)',
+          'Focus on education first, selling second',
+          'Include customer testimonials or success stories',
+          'Make it mobile-friendly—most emails are opened on phones'
+        ],
+        related: ['social-seasonal', 'blog-prevention']
+      },
+      {
+        id: 'blog-prevention',
+        title: 'SEO Blog Post',
+        category: 'marketing',
+        difficulty: 'advanced',
+        description: 'Long-form blog content optimized for search engines. Drives organic traffic.',
+        wasp: {
+          who: 'You are an SEO content writer specializing in pest control',
+          action: 'Write an introduction for a blog post titled "5 Signs You Have Termites (And What to Do About It)"',
+          situation: 'Target keyword: "signs of termites". Audience: homeowners who suspect termite damage. Goal: rank on Google, convert readers to inspection bookings.',
+          pattern: '3 paragraphs, 150-200 words. Hook with relatable scenario, mention keyword naturally, promise value. Conversational tone. End with article preview.'
+        },
+        fullPrompt: 'You are an SEO content writer specializing in pest control. Write an introduction for a blog post titled "5 Signs You Have Termites (And What to Do About It)". Target keyword: "signs of termites". Audience: homeowners who suspect termite damage. Goal: rank on Google, convert readers to inspection bookings. 3 paragraphs, 150-200 words. Hook with relatable scenario, mention keyword naturally, promise value. Conversational tone. End with article preview.',
+        output: 'You\'re painting the living room when you notice something odd—the wood trim sounds hollow when you tap it. Or maybe you\'ve spotted small piles of what looks like sawdust near your baseboards. Your gut tells you something\'s wrong, but how do you know if it\'s termites?\n\nRecognizing the signs of termites early can save you thousands of dollars in repair costs. Termites cause over $5 billion in property damage each year in the U.S., and most homeowners insurance doesn\'t cover it. The good news? If you know what to look for, you can catch an infestation before it becomes catastrophic.\n\nIn this guide, we\'ll walk you through the five most common warning signs that termites have moved into your home—from visible damage to subtle clues most people miss. Plus, we\'ll explain exactly what to do if you spot any of these red flags. Let\'s dive in.',
+        tips: [
+          'Research target keywords before writing',
+          'Use keyword in title, intro, and headers naturally',
+          'Add internal links to other blog posts and service pages',
+          'Include images with alt text for SEO'
+        ],
+        related: ['email-newsletter', 'social-seasonal']
+      },
+      {
+        id: 'testimonial-request',
+        title: 'Video Testimonial Request',
+        category: 'marketing',
+        difficulty: 'medium',
+        description: 'Request for customer video testimonials. More engaging than text reviews.',
+        wasp: {
+          who: 'You are a marketing manager',
+          action: 'Write an email asking a very satisfied customer to record a short video testimonial',
+          situation: 'Customer had serious rodent infestation, we solved it completely, they\'ve referred 3 neighbors. Want video for website and social media.',
+          pattern: 'Under 150 words, appreciative and casual tone. Explain how easy it is (phone video, 1-2 minutes). Offer $50 service credit incentive.'
+        },
+        fullPrompt: 'You are a marketing manager. Write an email asking a very satisfied customer to record a short video testimonial. Customer had serious rodent infestation, we solved it completely, they\'ve referred 3 neighbors. Want video for website and social media. Under 150 words, appreciative and casual tone. Explain how easy it is (phone video, 1-2 minutes). Offer $50 service credit incentive.',
+        output: 'Hi [Name]!\n\nYour kind words about our rodent treatment—and the three referrals!—have meant so much to our team. Thank you!\n\nI have a small favor to ask: Would you be willing to record a quick video (just 1-2 minutes on your phone) sharing your experience? We\'d love to feature your story on our website to help other homeowners facing similar issues.\n\nWhat we\'re looking for:\n- What problem you had\n- Why you chose us\n- How the experience went\n\nSuper casual—no script needed! Just share whatever feels natural.\n\nAs a thank you, we\'ll credit your account $50 toward your next service.\n\nInterested? Just reply and I\'ll send simple instructions!\n\nThanks again,\n[Your Name]',
+        tips: [
+          'Only ask customers who\'ve expressed extreme satisfaction',
+          'Provide simple talking points, not a script',
+          'Make it optional and low-pressure',
+          'Offer incentive but don\'t make it feel transactional'
+        ],
+        related: ['review-request', 'social-seasonal']
+      },
+      {
+        id: 'referral-program',
+        title: 'Referral Program Email',
+        category: 'marketing',
+        difficulty: 'easy',
+        description: 'Announcement email for customer referral program. Turns satisfied customers into advocates.',
+        wasp: {
+          who: 'You are a customer loyalty manager',
+          action: 'Write an email announcing a new customer referral program',
+          situation: 'Give $50 credit for each referred customer who books service. Referred customer gets $25 off first service. No limit on referrals.',
+          pattern: 'Under 150 words, excited but professional tone. Explain program clearly with numbers. Make it easy to refer (simple process). Include CTA button/link.'
+        },
+        fullPrompt: 'You are a customer loyalty manager. Write an email announcing a new customer referral program. Give $50 credit for each referred customer who books service. Referred customer gets $25 off first service. No limit on referrals. Under 150 words, excited but professional tone. Explain program clearly with numbers. Make it easy to refer (simple process). Include CTA button/link.',
+        output: 'Subject: Earn $50 for Every Friend You Refer! 🎉\n\nHi [Name],\n\nGreat news! We just launched our referral rewards program, and you\'re invited.\n\n**Here\'s how it works:**\n- Refer a friend, neighbor, or family member\n- They get $25 off their first service\n- You get $50 account credit when they book\n- No limit—refer as many people as you\'d like!\n\nSimply share your unique referral link: [Personal Link]\n\nYour friends will get quality pest control they can trust, and you\'ll earn credits toward your next service. Everybody wins!\n\nStart referring today → [Button: Get My Link]\n\nThank you for being a valued customer!\n\n[Your Name]',
+        tips: [
+          'Make the math obvious and generous',
+          'Provide unique tracking links per customer',
+          'Send quarterly reminders about the program',
+          'Feature top referrers in newsletters'
+        ],
+        related: ['review-request', 'testimonial-request']
+      },
+
+      // Operations Examples
+      {
+        id: 'sop-inspection',
+        title: 'Inspection SOP',
+        category: 'operations',
+        difficulty: 'medium',
+        description: 'Standard operating procedure for termite inspections. Ensures consistency across technicians.',
+        wasp: {
+          who: 'You are an operations manager creating training materials',
+          action: 'Write a checklist-style SOP for residential termite inspections',
+          situation: 'New technicians need step-by-step process. Must cover exterior, interior, crawlspace, and reporting. Average inspection time: 45-60 minutes.',
+          pattern: 'Numbered checklist format, clear action items. Include safety reminders. Professional instructional tone. Under 300 words.'
+        },
+        fullPrompt: 'You are an operations manager creating training materials. Write a checklist-style SOP for residential termite inspections. New technicians need step-by-step process. Must cover exterior, interior, crawlspace, and reporting. Average inspection time: 45-60 minutes. Numbered checklist format, clear action items. Include safety reminders. Professional instructional tone. Under 300 words.',
+        output: '**Residential Termite Inspection SOP**\n\n**Pre-Inspection (5 min):**\n1. Verify customer name and address\n2. Review previous service history\n3. Gather tools: flashlight, probe, moisture meter, ladder, inspection forms\n4. Introduce yourself and explain inspection process\n\n**Exterior Inspection (20 min):**\n5. Walk perimeter, checking foundation every 3 feet\n6. Look for mud tubes, wood damage, moisture\n7. Inspect wooden structures: deck, fence, shed\n8. Check roof eaves and attic vents\n9. Note landscaping touching structure\n10. Photograph any findings\n\n**Interior Inspection (15 min):**\n11. Check all window and door frames\n12. Inspect baseboards, especially corners\n13. Test hollow-sounding wood with probe\n14. Check plumbing areas for moisture\n15. Look for frass (termite droppings)\n\n**Crawlspace/Basement (15 min):**\n⚠️ Safety: Test stability, watch for hazards\n16. Inspect floor joists and subfloor\n17. Check support posts and piers\n18. Look for moisture issues\n19. Examine any exposed wood\n\n**Reporting (5 min):**\n20. Complete inspection report with photos\n21. Review findings with homeowner\n22. Explain treatment options if needed\n23. Provide written report and quote\n24. Schedule follow-up or treatment\n\n**Notes:** Always wear right PPE. If you find active infestation, explain timeline clearly. Leave business card even if no issues found.',
+        tips: [
+          'Include photos or diagrams for training',
+          'Update SOPs annually based on tech feedback',
+          'Have new techs shadow experienced ones',
+          'Create separate SOPs for different pest types'
+        ],
+        related: ['safety-protocol', 'tech-training']
+      },
+      {
+        id: 'safety-protocol',
+        title: 'Chemical Safety Protocol',
+        category: 'operations',
+        difficulty: 'advanced',
+        description: 'Safety procedures for handling and applying pesticides. Critical for compliance and technician safety.',
+        wasp: {
+          who: 'You are a safety compliance officer',
+          action: 'Create a chemical safety checklist for technicians applying liquid pesticides',
+          situation: 'Must comply with EPA regulations and state licensing requirements. Cover PPE, mixing, application, and disposal.',
+          pattern: 'Checklist format with YES/NO boxes. Include regulatory citations. Serious professional tone. Emphasize safety. Under 250 words.'
+        },
+        fullPrompt: 'You are a safety compliance officer. Create a chemical safety checklist for technicians applying liquid pesticides. Must comply with EPA regulations and state licensing requirements. Cover PPE, mixing, application, and disposal. Checklist format with YES/NO boxes. Include regulatory citations. Serious professional tone. Emphasize safety. Under 250 words.',
+        output: '**Liquid Pesticide Application Safety Checklist**\n\n*Required before EVERY application (EPA 40 CFR Part 170)*\n\n**Personal Protective Equipment (PPE):**\n☐ Long pants and long-sleeved shirt\n☐ Chemical-resistant gloves (nitrile or neoprene)\n☐ Safety glasses or goggles\n☐ Closed-toe boots\n☐ Respirator (if label requires)\n\n**Pre-Application:**\n☐ Read product label completely\n☐ Verify product is right for target pest\n☐ Check weather (no rain forecast, wind <10 mph)\n☐ Post required signage\n☐ Notify building occupants per label\n☐ Mix in well-ventilated area\n☐ Measure product accurately\n☐ Inspect equipment for leaks\n\n**During Application:**\n☐ Follow label rates exactly\n☐ Avoid drift to non-target areas\n☐ Keep bystanders away\n☐ Keep SDS sheet accessible\n\n**Post-Application:**\n☐ Wash hands and exposed skin\n☐ Store products in locked area\n☐ Clean equipment properly\n☐ Dispose of containers per regulations\n☐ Complete application records\n☐ Document any exposures or incidents\n\n**Emergency Contacts:**\nPoison Control: 1-800-222-1222\nCompany Safety Officer: [Number]\n\n⚠️ Violations can result in license suspension, fines up to $25,000, or criminal prosecution. When in doubt, call your supervisor.',
+        tips: [
+          'Keep laminated copies in every service vehicle',
+          'Review annually during safety training',
+          'Document that technicians received training',
+          'Update immediately when regulations change'
+        ],
+        related: ['sop-inspection', 'incident-report']
+      },
+      {
+        id: 'tech-training',
+        title: 'New Technician Training Guide',
+        category: 'operations',
+        difficulty: 'medium',
+        description: 'Onboarding guide for new pest control technicians. Covers first 30 days.',
+        wasp: {
+          who: 'You are a training coordinator',
+          action: 'Write a "Week 1" section of new technician training guide',
+          situation: 'New hires need structured onboarding. Cover company culture, safety basics, vehicle setup, and shadowing. Build confidence and competence.',
+          pattern: 'Day-by-day breakdown. Friendly but professional tone. Include action items and completion checkboxes. Under 300 words.'
+        },
+        fullPrompt: 'You are a training coordinator. Write a "Week 1" section of new technician training guide. New hires need structured onboarding. Cover company culture, safety basics, vehicle setup, and shadowing. Build confidence and competence. Day-by-day breakdown. Friendly but professional tone. Include action items and completion checkboxes. Under 300 words.',
+        output: '**New Technician Training: Week 1**\n\nWelcome to the team! This week is all about learning our culture, safety standards, and getting comfortable.\n\n**Monday - Welcome & Admin**\n☐ Complete HR paperwork\n☐ Receive uniform, ID badge, keys\n☐ Tour facility\n☐ Set up truck with supervisor\n☐ Review company handbook\n☐ Get company phone and email\n\n**Tuesday - Safety Day**\n☐ Watch safety training videos (3 hours)\n☐ Review SDS sheets for common products\n☐ PPE fitting and instruction\n☐ Emergency procedures review\n☐ Sign safety acknowledgment forms\n\n**Wednesday - Product Knowledge**\n☐ Tour warehouse, learn organization\n☐ Study 5 most common products\n☐ Label reading training\n☐ Mixing demonstration (observe only)\n☐ Equipment overview\n\n**Thursday - Shadow Day 1**\n☐ Ride with senior tech (observe only)\n☐ Watch customer interactions\n☐ Note inspection techniques\n☐ Ask questions!\n☐ Debrief at end of day\n\n**Friday - Shadow Day 2**\n☐ Ride with different tech\n☐ Assist with simple tasks if comfortable\n☐ Practice customer communication\n☐ End-of-week review with manager\n☐ Set goals for Week 2\n\n**Week 1 Goals:**\n- Understand our safety culture\n- Know where everything is\n- Feel comfortable in uniform and vehicle\n- Learn names of team members\n- Ask lots of questions!\n\n*Remember: Everyone was new once. We invest in your success. Don\'t hesitate to ask for help.*',
+        tips: [
+          'Assign a specific mentor for each new hire',
+          'Check in daily during first week',
+          'Adjust pace based on individual learning speed',
+          'Celebrate small wins to build confidence'
+        ],
+        related: ['sop-inspection', 'safety-protocol']
+      },
+      {
+        id: 'quality-checklist',
+        title: 'Service Quality Checklist',
+        category: 'operations',
+        difficulty: 'easy',
+        description: 'Post-service quality control checklist. Ensures consistent service delivery.',
+        wasp: {
+          who: 'You are a quality control manager',
+          action: 'Create a self-inspection checklist technicians complete after every service',
+          situation: 'Need to verify service quality before leaving customer property. Cover treatment, documentation, customer communication, and site cleanup.',
+          pattern: 'Simple YES checklist, 10-12 items. Quick to complete (under 2 minutes). Professional tone. Include customer-facing elements.'
+        },
+        fullPrompt: 'You are a quality control manager. Create a self-inspection checklist technicians complete after every service. Need to verify service quality before leaving customer property. Cover treatment, documentation, customer communication, and site cleanup. Simple YES checklist, 10-12 items. Quick to complete (under 2 minutes). Professional tone. Include customer-facing elements.',
+        output: '**Service Completion Checklist**\n*Complete before leaving property*\n\n**Treatment Quality:**\n☐ All treatment areas covered per work order\n☐ Product applied at correct rates\n☐ No visible spills or over-application\n☐ Equipment functioning properly\n\n**Documentation:**\n☐ Service report completed with details\n☐ Photos taken of key areas\n☐ Customer signature obtained\n☐ Next service date scheduled (if applicable)\n\n**Customer Communication:**\n☐ Explained what was done\n☐ Provided re-entry timing\n☐ Answered all customer questions\n☐ Left invoice/service summary\n\n**Site Condition:**\n☐ All doors/windows reclosed\n☐ No equipment or trash left behind\n☐ Treated areas look professional\n☐ Customer property respected\n\n**Before You Leave:**\n☐ Thank customer for their business\n☐ Confirm they have your contact info\n\n*Any "NO" answers? Address before leaving or note in system for follow-up.*',
+        tips: [
+          'Review checklist during weekly team meetings',
+          'Use digital form on tablets/phones',
+          'Spot-check random jobs for compliance',
+          'Tie checklist completion to performance reviews'
+        ],
+        related: ['sop-inspection', 'customer-satisfaction']
+      },
+      {
+        id: 'incident-report',
+        title: 'Incident Report Template',
+        category: 'operations',
+        difficulty: 'medium',
+        description: 'Template for reporting safety incidents, property damage, or customer complaints. Critical for liability protection.',
+        wasp: {
+          who: 'You are a risk management coordinator',
+          action: 'Create an incident report form for technicians',
+          situation: 'Need to document any accidents, injuries, property damage, or serious complaints. Must capture facts for insurance and legal purposes.',
+          pattern: 'Form format with fill-in-blank fields. Neutral factual tone. Include date/time, parties involved, description, witnesses, actions taken. Under 250 words.'
+        },
+        fullPrompt: 'You are a risk management coordinator. Create an incident report form for technicians. Need to document any accidents, injuries, property damage, or serious complaints. Must capture facts for insurance and legal purposes. Form format with fill-in-blank fields. Neutral factual tone. Include date/time, parties involved, description, witnesses, actions taken. Under 250 words.',
+        output: '**Incident Report Form**\n*Complete immediately after any incident*\n\n**Incident Type:** (check one)\n☐ Personal Injury  ☐ Property Damage  ☐ Chemical Exposure  ☐ Customer Complaint  ☐ Vehicle Accident  ☐ Other: _____\n\n**Date:** ___/___/___  **Time:** ___:___ AM/PM\n\n**Location:** ______________________________\n\n**People Involved:**\nTechnician: ______________________________\nCustomer: ______________________________\nOthers: ______________________________\n\n**Witnesses:**\nName: _____________________ Phone: ______________\nName: _____________________ Phone: ______________\n\n**Description of Incident:**\n(What happened? Be specific and factual)\n_________________________________________________\n_________________________________________________\n_________________________________________________\n\n**Contributing Factors:**\n(Weather, equipment, conditions, etc.)\n_________________________________________________\n\n**Immediate Actions Taken:**\n_________________________________________________\n_________________________________________________\n\n**Injuries/Damage:**\n☐ None  ☐ Minor  ☐ Serious\nDetails: __________________________________________\n\n**Photos Taken:** ☐ Yes  ☐ No\n\n**Customer Notified:** ☐ Yes  ☐ No  ☐ N/A\n\n**Supervisor Notified:** Name: _____________ Time: _____\n\n**Technician Signature:** ______________ Date: _____\n\n*SUBMIT TO OPERATIONS MANAGER WITHIN 2 HOURS*\n\n*Do not discuss fault or liability. Report facts only.*',
+        tips: [
+          'Keep blank forms in every vehicle',
+          'Train technicians on when to file (hint: when in doubt, file)',
+          'Follow up on every report within 24 hours',
+          'Review patterns quarterly to prevent future incidents'
+        ],
+        related: ['safety-protocol', 'complaint-response']
+      },
+
+      // Sales Examples
+      {
+        id: 'proposal-executive-summary',
+        title: 'Commercial Proposal Summary',
+        category: 'sales',
+        difficulty: 'advanced',
+        description: 'Executive summary for commercial pest control proposals. Gets read by decision-makers.',
+        wasp: {
+          who: 'You are a commercial pest control consultant',
+          action: 'Write executive summary for restaurant IPM proposal',
+          situation: '5,000 sq ft restaurant, previous fruit fly and rodent issues. Urban location. Need monthly service for health compliance.',
+          pattern: '3-4 paragraphs, under 300 words. Professional tone. Cover: approach, service frequency, benefits, compliance support, timeline.'
+        },
+        fullPrompt: 'You are a commercial pest control consultant. Write executive summary for restaurant IPM proposal. 5,000 sq ft restaurant, previous fruit fly and rodent issues. Urban location. Need monthly service for health compliance. 3-4 paragraphs, under 300 words. Professional tone. Cover: approach, service frequency, benefits, compliance support, timeline.',
+        output: '**Executive Summary: Integrated Pest Management Program**\n\n**Overview**\nThis proposal outlines a complete Integrated Pest Management (IPM) program designed specifically for [Restaurant Name]\'s 5,000 sq ft facility. Our approach combines preventive measures, monitoring systems, and targeted treatments to maintain a pest-free environment while ensuring full compliance with local health department regulations.\n\n**Service Approach**\nWe recommend monthly service visits with a focus on your previously identified challenges: fruit fly activity near prep areas and potential rodent entry points common in urban locations. Our program includes:\n- Installation and monitoring of 15 insect light traps and 20 rodent monitoring stations\n- Monthly interior and exterior inspections with detailed documentation\n- Targeted treatments using food-service-safe products\n- Quarterly drain treatments for fruit fly prevention\n- Staff training on sanitation practices that prevent pest issues\n\n**Key Benefits**\n- **Compliance Support:** Full documentation for health inspections, including digital service reports available 24/7\n- **Rapid Response:** Emergency visits within 4 hours at no additional cost\n- **Food Safety:** All products are NSF-certified for food handling areas\n- **Communication:** Direct contact with your assigned service specialist\n\n**Startation Timeline**\nInitial intensive treatment and monitoring installation: Week 1\nTransition to monthly preventive program: Week 2-4\nFull program operational: Month 2 onward\n\nWe look forward to partnering with [Restaurant Name] to maintain the highest standards of food safety and pest prevention.',
+        tips: [
+          'Customize for each client\'s specific situation',
+          'Use their industry\'s terminology',
+          'Emphasize compliance and documentation for commercial clients',
+          'Include specific numbers (trap counts, response times)'
+        ],
+        related: ['price-objection', 'service-guarantee']
+      },
+      {
+        id: 'upsell-email',
+        title: 'Service Upgrade Email',
+        category: 'sales',
+        difficulty: 'medium',
+        description: 'Email offering service upgrades to existing customers. Increases revenue without being pushy.',
+        wasp: {
+          who: 'You are an account manager',
+          action: 'Write an email offering termite monitoring upgrade to general pest control customers',
+          situation: 'Customer has quarterly pest control. We offer annual termite monitoring as add-on for $150/year. Many homes in area have termite risk.',
+          pattern: 'Under 150 words, helpful not salesy. Explain value and risk. Make it easy to add. Offer limited-time discount for existing customers.'
+        },
+        fullPrompt: 'You are an account manager. Write an email offering termite monitoring upgrade to general pest control customers. Customer has quarterly pest control. We offer annual termite monitoring as add-on for $150/year. Many homes in area have termite risk. Under 150 words, helpful not salesy. Explain value and risk. Make it easy to add. Offer limited-time discount for existing customers.',
+        output: 'Hi [Name],\n\nI wanted to reach out with something that might interest you. As one of our valued quarterly pest control customers, I know you take home protection seriously.\n\nMany homeowners in our area don\'t realize termites cause more damage than fires and floods combined—and most insurance doesn\'t cover it. We offer annual termite monitoring as an add-on to your existing service: $150/year (normally $195).\n\n**What\'s Included:**\n- Annual termite inspection\n- 12 monitoring stations around your home\n- Quarterly checks (done during your regular visits)\n- Early detection before damage occurs\n\nSince you\'re already a customer, we can add this to your next visit—no separate appointment needed.\n\nInterested? Just reply "yes" and I\'ll add it to your account.\n\nThanks,\n[Your Name]',
+        tips: [
+          'Target customers who\'ve been with you 6+ months',
+          'Time upsells around seasonal risk (spring for termites)',
+          'Make it zero-friction to add',
+          'Offer existing customer discount'
+        ],
+        related: ['proposal-executive-summary', 'price-objection']
+      },
+      {
+        id: 'quote-followup',
+        title: 'Quote Follow-up Sequence',
+        category: 'sales',
+        difficulty: 'medium',
+        description: 'Follow-up email after sending a quote. Moves prospects toward decision without being pushy.',
+        wasp: {
+          who: 'You are a sales consultant',
+          action: 'Write first follow-up email 3 days after sending termite treatment quote',
+          situation: 'Quoted $1,800 for treatment. Customer seemed interested but wanted to think about it. They have active termite damage that will worsen.',
+          pattern: 'Under 150 words, helpful and consultative. Ask if they have questions, mention urgency without pressure. Make next step clear.'
+        },
+        fullPrompt: 'You are a sales consultant. Write first follow-up email 3 days after sending termite treatment quote. Quoted $1,800 for treatment. Customer seemed interested but wanted to think about it. They have active termite damage that will worsen. Under 150 words, helpful and consultative. Ask if they have questions, mention urgency without pressure. Make next step clear.',
+        output: 'Hi [Name],\n\nI wanted to check in on the termite treatment proposal I sent over on [Date]. Have you had a chance to review it?\n\nI know this is a big decision, and I\'m happy to answer any questions you might have about:\n- Our treatment process\n- The warranty coverage\n- Financing options\n- Timeline to get started\n\nI also want to mention that termite damage progresses quickly—especially this time of year when they\'re most active. Every few weeks of delay can mean additional structural damage and repair costs.\n\nI have availability this week to get your treatment scheduled. Would you like me to hold a spot for you?\n\nFeel free to call me directly at 555-0123.\n\nBest,\n[Your Name]',
+        tips: [
+          'Follow up within 3 days of sending quote',
+          'Send 2-3 follow-ups spaced 3-5 days apart',
+          'Change your approach in each follow-up (question, urgency, success story)',
+          'Know when to move on (after 3rd follow-up, mark as "long-term nurture")'
+        ],
+        related: ['price-objection', 'proposal-executive-summary']
+      },
+      {
+        id: 'package-comparison',
+        title: 'Service Package Comparison',
+        category: 'sales',
+        difficulty: 'medium',
+        description: 'Comparison chart for different service tiers. Helps customers choose the right level.',
+        wasp: {
+          who: 'You are a sales manager',
+          action: 'Write comparison text for 3 pest control service tiers: Basic, Plus, Premium',
+          situation: 'Basic: quarterly exterior ($99/quarter). Plus: quarterly interior/exterior ($149/quarter). Premium: bi-monthly with termite monitoring ($199/quarter). Need to show value progression.',
+          pattern: 'Table or side-by-side format. 5-7 feature comparisons. Highlight Premium as "most popular". Clear, concise descriptions.'
+        },
+        fullPrompt: 'You are a sales manager. Write comparison text for 3 pest control service tiers: Basic, Plus, Premium. Basic: quarterly exterior ($99/quarter). Plus: quarterly interior/exterior ($149/quarter). Premium: bi-monthly with termite monitoring ($199/quarter). Need to show value progression. Table or side-by-side format. 5-7 feature comparisons. Highlight Premium as "most popular". Clear, concise descriptions.',
+        output: '**Choose Your Protection Plan**\n\n| Feature | Basic | Plus | Premium ⭐ ||\n|---------|-------|------|----------|\n| **Price** | $99/qtr | $149/qtr | $199/qtr |\n| **Service Frequency** | Quarterly (4x/year) | Quarterly (4x/year) | Bi-monthly (6x/year) |\n| **Exterior Treatment** | ✓ | ✓ | ✓ |\n| **Interior Treatment** | - | ✓ | ✓ |\n| **Termite Monitoring** | - | - | ✓ |\n| **Emergency Visits** | Additional fee | Free | Free + Priority |\n| **Service Guarantee** | 30 days | 60 days | 90 days |\n| **Best For** | Budget-conscious | Complete protection | Maximum peace of mind |\n\n**⭐ Most Popular: Premium Plan**\nOur most complete protection. Save with more frequent visits that catch problems early, plus termite monitoring that prevents costly damage.\n\n**All Plans Include:**\n- Licensed technician visits\n- Eco-friendly products\n- Digital service reports\n- Free estimates',
+        tips: [
+          'Anchor pricing (show premium first to make mid-tier look reasonable)',
+          'Highlight most profitable tier as "most popular"',
+          'Show what\'s included in ALL plans at bottom',
+          'Use checkmarks and visual hierarchy'
+        ],
+        related: ['upsell-email', 'price-objection']
+      },
+      {
+        id: 'service-guarantee',
+        title: 'Service Guarantee Statement',
+        category: 'sales',
+        difficulty: 'easy',
+        description: 'Clear guarantee statement that reduces purchase anxiety. Builds trust and confidence.',
+        wasp: {
+          who: 'You are a customer assurance specialist',
+          action: 'Write our service guarantee statement for the website',
+          situation: 'We guarantee results or we re-treat for free. If not satisfied after re-treatment, refund most recent service. Want to reduce purchase risk.',
+          pattern: 'Clear, confident tone. 2-3 short paragraphs, under 150 words. Explain what\'s covered, process, no fine print. Professional but friendly.'
+        },
+        fullPrompt: 'You are a customer assurance specialist. Write our service guarantee statement for the website. We guarantee results or we re-treat for free. If not satisfied after re-treatment, refund most recent service. Want to reduce purchase risk. Clear, confident tone. 2-3 short paragraphs, under 150 words. Explain what\'s covered, process, no fine print. Professional but friendly.',
+        output: '**Our 100% Satisfaction Guarantee**\n\nWe stand behind our work with a simple promise: if pests come back between scheduled treatments, we come back at no charge.\n\n**Here\'s How It Works:**\nIf you see pest activity after we\'ve treated, just call us. We\'ll return within 48 hours (usually next day) and re-treat the affected areas at absolutely no cost to you. If you\'re still not satisfied after our re-treatment, we\'ll refund your most recent service payment—no questions asked.\n\n**Why We Can Offer This:**\nWe use proven methods, professional-grade products, and experienced technicians. Our re-service rate is less than 3% because we do it right the first time. But when issues do arise, we make them right immediately.\n\nThat\'s our promise. No fine print.',
+        tips: [
+          'Display guarantee prominently on website and proposals',
+          'Train staff to mention guarantee during sales calls',
+          'Track guarantee claims to identify service quality issues',
+          'Use guarantee in marketing ("satisfaction guaranteed or your money back")'
+        ],
+        related: ['price-objection', 'complaint-response']
+      },
+      {
+        id: 'cold-email',
+        title: 'B2B Cold Email',
+        category: 'sales',
+        difficulty: 'advanced',
+        description: 'Cold outreach email to potential commercial clients. Opens doors without being spammy.',
+        wasp: {
+          who: 'You are a B2B sales development rep',
+          action: 'Write a cold email to property manager of large apartment complex',
+          situation: 'Complex has 200 units, likely has ongoing pest issues, may be using competitor. Want to schedule discovery call.',
+          pattern: 'Under 100 words, personalized subject line. Lead with value, not your company. One clear CTA. Professional not salesy.'
+        },
+        fullPrompt: 'You are a B2B sales development rep. Write a cold email to property manager of large apartment complex. Complex has 200 units, likely has ongoing pest issues, may be using competitor. Want to schedule discovery call. Under 100 words, personalized subject line. Lead with value, not your company. One clear CTA. Professional not salesy.',
+        output: 'Subject: Reducing Pest Complaints at [Property Name]\n\nHi [Name],\n\nI work with property managers who struggle with recurring tenant pest complaints, especially in larger complexes like [Property Name].\n\nWe\'ve helped similar properties reduce complaint calls by 60%+ with our tenant-friendly IPM approach—including a resident communication program that prevents false calls.\n\nWould you be open to a 15-minute call to discuss what\'s working (and not working) with pest management at [Property Name]? I can share some specific strategies other 200+ unit properties are using.\n\nHow does [Day] at [Time] look?\n\nBest,\n[Your Name]\n[Title] | [Company] | [Phone]',
+        tips: [
+          'Research the prospect before emailing (property size, location, reviews)',
+          'Reference their specific situation, not generic pain points',
+          'Lead with outcome, not features',
+          'Make scheduling frictionless (suggest specific times)'
+        ],
+        related: ['proposal-executive-summary', 'followup-email']
+      },
+
+      // Team Management Examples
+      {
+        id: 'team-recognition',
+        title: 'Team Member Recognition Email',
+        category: 'team',
+        difficulty: 'easy',
+        description: 'Public recognition email for exceptional performance. Boosts morale and reinforces desired behaviors.',
+        wasp: {
+          who: 'You are an operations manager',
+          action: 'Write a team-wide email recognizing a technician who received exceptional customer review',
+          situation: 'Tech named Marcus received 5-star review praising his professionalism, knowledge, and going above-and-beyond. Customer was elderly woman nervous about chemicals.',
+          pattern: 'Under 150 words, celebratory tone. Include specific details from review. Make Marcus feel valued, inspire others. Professional but warm.'
+        },
+        fullPrompt: 'You are an operations manager. Write a team-wide email recognizing a technician who received exceptional customer review. Tech named Marcus received 5-star review praising his professionalism, knowledge, and going above-and-beyond. Customer was elderly woman nervous about chemicals. Under 150 words, celebratory tone. Include specific details from review. Make Marcus feel valued, inspire others. Professional but warm.',
+        output: 'Subject: 🌟 Shoutout to Marcus!\n\nTeam,\n\nI wanted to share an amazing customer review we received this week about Marcus.\n\nMrs. Patterson wrote:\n\n"Marcus was absolutely wonderful. I was very nervous about having chemicals in my home, and he took extra time to explain every product, show me the labels, and reassure me about safety. He even offered to use the most eco-friendly options. He treated me like family. This company is lucky to have him!"\n\nMarcus—this is exactly the kind of care and professionalism that makes us who we are. Thank you for representing our company so well and for going the extra mile to make Mrs. Patterson comfortable.\n\nTeam, let\'s all follow Marcus\'s example of patience, education, and genuine care for our customers.\n\nGreat work, Marcus! 🏆\n\n[Manager Name]',
+        tips: [
+          'Recognize publicly, coach privately',
+          'Be specific about what they did well',
+          'Send these regularly (weekly if possible)',
+          'Include recognition in team meetings too'
+        ],
+        related: ['performance-feedback', 'team-meeting']
+      },
+      {
+        id: 'performance-feedback',
+        title: 'Performance Improvement Plan',
+        category: 'team',
+        difficulty: 'advanced',
+        description: 'Constructive feedback document for underperforming team member. Clear, fair, and action-oriented.',
+        wasp: {
+          who: 'You are a human resources manager',
+          action: 'Write a performance improvement email to technician with recurring customer complaints',
+          situation: 'Tech has 3 complaints in 2 months (late arrivals, rushed service, not listening to customer concerns). Previously verbally coached. Need formal written plan.',
+          pattern: 'Professional, direct but respectful. State specific issues, desired improvements, timeline, support offered, consequences. Under 300 words.'
+        },
+        fullPrompt: 'You are a human resources manager. Write a performance improvement email to technician with recurring customer complaints. Tech has 3 complaints in 2 months (late arrivals, rushed service, not listening to customer concerns). Previously verbally coached. Need formal written plan. Professional, direct but respectful. State specific issues, desired improvements, timeline, support offered, consequences. Under 300 words.',
+        output: 'Subject: Performance Improvement Plan - Action Required\n\nDear [Name],\n\nThis email confirms our conversation today regarding recent performance concerns. I want to be clear about expectations and support you in getting back on track.\n\n**Issues Identified:**\nOver the past two months, we\'ve received three customer complaints regarding:\n1. Late arrivals without communication (March 15, April 2)\n2. Services completed in unusually short time (March 22)\n3. Not addressing customer questions or concerns (April 2, April 8)\n\nThese issues were discussed verbally on March 20, but have continued.\n\n**Required Improvements:**\n1. **Punctuality:** Arrive within scheduled window 100% of the time. If delayed, call customer AND dispatch immediately.\n2. **Service Quality:** Spend right time on each job (minimum 30 minutes for standard service). Complete full perimeter treatment.\n3. **Communication:** Ask customers if they have questions. Listen actively. Document concerns in service notes.\n\n**Support Provided:**\n- You\'ll shadow senior tech Dave for two days next week\n- Weekly check-ins with me for next 30 days\n- Time management coaching session scheduled\n\n**Timeline:**\nWe\'ll review your progress in 30 days (May 15). We need to see zero customer complaints and consistent completion of the above expectations.\n\n**Next Steps:**\nFailure to meet these expectations may result in further disciplinary action up to and including termination.\n\nI believe you can turn this around. Let\'s meet Monday at 8 AM to discuss questions and start fresh.\n\nRegards,\n[Manager Name]',
+        tips: [
+          'Document everything—this protects the company legally',
+          'Be specific with dates, examples, and expectations',
+          'Offer genuine support and resources',
+          'Follow through on timeline and consequences'
+        ],
+        related: ['team-recognition', 'termination-letter']
+      },
+      {
+        id: 'team-meeting',
+        title: 'Team Meeting Agenda',
+        category: 'team',
+        difficulty: 'easy',
+        description: 'Structured agenda for weekly team meetings. Keeps meetings focused and productive.',
+        wasp: {
+          who: 'You are an operations coordinator',
+          action: 'Create agenda template for weekly technician team meetings',
+          situation: 'Meetings are Mondays, 7:30-8:15 AM. Need to cover: safety, schedule changes, customer feedback, new products/procedures, Q&A.',
+          pattern: 'Bulleted agenda with time allocations. Keep it tight—45 minutes max. Space for notes. Professional but casual tone.'
+        },
+        fullPrompt: 'You are an operations coordinator. Create agenda template for weekly technician team meetings. Meetings are Mondays, 7:30-8:15 AM. Need to cover: safety, schedule changes, customer feedback, new products/procedures, Q&A. Bulleted agenda with time allocations. Keep it tight—45 minutes max. Space for notes. Professional but casual tone.',
+        output: '**Weekly Team Meeting Agenda**\nDate: ___________  \nTime: 7:30-8:15 AM\n\n**1. Safety Moment (5 min)**\n- Topic of the week: ___________________\n- Any incidents from last week to review?\n- Reminders:\n\n**2. Week Ahead Preview (10 min)**\n- Schedule changes or coverage needs\n- Special jobs (large commercial, difficult properties)\n- Weather considerations\n- Notes:\n\n**3. Customer Feedback (10 min)**\n- ⭐ Customer compliments (read reviews)\n- 😟 Issues or complaints to learn from\n- Follow-up needed:\n\n**4. Training & Updates (10 min)**\n- New products or procedures\n- Equipment updates\n- Policy changes\n- This week\'s focus area:\n\n**5. Questions & Open Discussion (8 min)**\n- Tech concerns or suggestions\n- Resources needed\n- Action items:\n\n**6. Wrap-up (2 min)**\n- This week\'s goal: ___________________\n- Shout-outs:\n\n**Next Meeting:** ___________\n\n*Start on time, end on time. Come prepared with questions.*',
+        tips: [
+          'Stick to the agenda—don\'t let meetings run long',
+          'Rotate who leads the safety moment',
+          'Always end with something positive',
+          'Distribute agenda day before so people can prepare'
+        ],
+        related: ['team-recognition', 'tech-training']
+      }
+    ];
+
+    // Initialize
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function renderExamples() {
+      const container = document.getElementById('examples-container');
+      let filtered = examples;
+
+      // Apply category filter
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(ex => ex.category === currentFilter);
+      }
+
+      // Apply search
+      if (searchQuery) {
+        filtered = filtered.filter(ex => {
+          const searchableText = `${ex.title} ${ex.description} ${ex.fullPrompt}`.toLowerCase();
+          return searchableText.includes(searchQuery.toLowerCase());
+        });
+      }
+
+      // Update stats
+      document.getElementById('showing-examples').textContent = filtered.length;
+
+      // Render
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="no-results"><p>No examples found. Try a different filter or search.</p></div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(example => `
+        <div class="example-card" data-id="${example.id}">
+          <div class="example-header">
+            <div class="example-title">
+              <h3>${example.title}</h3>
+              <div class="example-meta">
+                <span class="badge">${getCategoryName(example.category)}</span>
+                <span class="difficulty-badge difficulty-${example.difficulty}">${example.difficulty}</span>
+              </div>
+            </div>
+            <div class="example-actions">
+              <button class="favorite-btn" onclick="toggleFavorite('${example.id}')" title="Bookmark">
+                ${isFavorited(example.id) ? '⭐' : '☆'}
+              </button>
+            </div>
+          </div>
+
+          <p class="example-description">${example.description}</p>
+
+          <div class="wasp-breakdown">
+            <h4>WASP Breakdown:</h4>
+            <div class="wasp-component wasp-who">
+              <div class="wasp-label">Who (Role)</div>
+              ${example.wasp.who}
+            </div>
+            <div class="wasp-component wasp-action">
+              <div class="wasp-label">Action (Task)</div>
+              ${example.wasp.action}
+            </div>
+            <div class="wasp-component wasp-situation">
+              <div class="wasp-label">Situation (Context)</div>
+              ${example.wasp.situation}
+            </div>
+            <div class="wasp-component wasp-pattern">
+              <div class="wasp-label">Pattern (Style)</div>
+              ${example.wasp.pattern}
+            </div>
+          </div>
+
+          <div class="full-prompt">
+            <h4>Full Prompt (Copy & Use):</h4>
+            <div class="prompt-text">${example.fullPrompt}</div>
+            <button class="btn btn-primary" onclick="copyToClipboard(\`${example.fullPrompt.replace(/`/g, '\\`')}\`, this)" style="margin-top: 12px;">
+              📋 Copy Prompt
+            </button>
+          </div>
+
+          <div class="expected-output">
+            <h4>Expected Output:</h4>
+            <div class="output-preview">${example.output.replace(/\n/g, '<br>')}</div>
+          </div>
+
+          <div class="tips-section">
+            <h4>💡 Customization Tips:</h4>
+            <ul>
+              ${example.tips.map(tip => `<li>${tip}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="related-examples">
+            <strong>Related Examples:</strong> 
+            ${example.related.map(id => {
+              const relatedEx = examples.find(ex => ex.id === id);
+              return relatedEx ? `<a href="#${id}" onclick="scrollToExample('${id}')">${relatedEx.title}</a>` : '';
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter handling
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.category;
+        renderExamples();
+      });
+    });
+
+    // Search handling
+    document.getElementById('example-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderExamples();
+    });
+
+    function clearSearch() {
+      document.getElementById('example-search').value = '';
+      searchQuery = '';
+      renderExamples();
+    }
+
+    // Helper functions
+    function getCategoryName(category) {
+      const names = {
+        customer: '💬 Customer Service',
+        marketing: '📱 Marketing',
+        operations: '⚙️ Operations',
+        sales: '💰 Sales',
+        team: '👥 Team'
+      };
+      return names[category] || category;
+    }
+
+    function isFavorited(id) {
+      const data = Storage.getProgress();
+      return data.favorites && data.favorites.includes(id);
+    }
+
+    function toggleFavorite(id) {
+      Storage.toggleFavorite(id);
+      updateFavoritesCount();
+      renderExamples();
+    }
+
+    function updateFavoritesCount() {
+      const data = Storage.getProgress();
+      const count = data.favorites ? data.favorites.length : 0;
+      document.getElementById('favorites-count').textContent = count;
+    }
+
+    function scrollToExample(id) {
+      const element = document.querySelector(`[data-id="${id}"]`);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        element.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+        setTimeout(() => {
+          element.style.backgroundColor = '';
+        }, 2000);
+      }
+    }
+
+    // Initialize
+    Storage.markVisited('examples');
+    updateFavoritesCount();
+    renderExamples();
+  </script>
+</body>
+</html>

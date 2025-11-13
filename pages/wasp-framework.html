@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASP Framework - WASP & BAIT Guide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+      </div>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link active">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div style="display: inline-block; background: var(--background); padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; color: var(--text-medium);">
+          ⏱️ 10 min read
+        </div>
+        <h1>The WASP Framework</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          Build effective AI prompts every time with four simple components: <strong>W</strong>ho, <strong>A</strong>ction, <strong>S</strong>ituation, <strong>P</strong>attern
+        </p>
+
+        <!-- Visual Overview -->
+        <section style="margin-bottom: 48px;">
+          <div style="margin-bottom: 24px;">
+            <img src="../assets/images/visual-wasp-framework.svg" alt="WASP Framework visual showing Who, Action, Situation, and Pattern components with examples" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+          </div>
+
+          <div class="alert alert-success" style="margin-bottom: 24px;">
+            <strong>📊 Color Guide:</strong> Each part of WASP has its own color to help you remember:
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; font-size: 14px;">
+              <div style="padding: 8px; background: rgba(139, 195, 74, 0.2); border-radius: 4px; border-left: 3px solid var(--wasp-who);">🟢 <strong>Who</strong> = Green</div>
+              <div style="padding: 8px; background: rgba(33, 150, 243, 0.2); border-radius: 4px; border-left: 3px solid var(--wasp-action);">🔵 <strong>Action</strong> = Blue</div>
+              <div style="padding: 8px; background: rgba(255, 193, 7, 0.2); border-radius: 4px; border-left: 3px solid var(--wasp-situation);">🟡 <strong>Situation</strong> = Yellow</div>
+              <div style="padding: 8px; background: rgba(156, 39, 176, 0.2); border-radius: 4px; border-left: 3px solid var(--wasp-pattern);">🟣 <strong>Pattern</strong> = Purple</div>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #2D5016, #27ae60); color: white; padding: 32px;">
+            <h2 style="color: white;">Why WASP Works</h2>
+            <p style="opacity: 0.95;">Like setting a trap strategically, each component of WASP serves a specific purpose. Together, they create prompts that consistently get great results.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px;">
+              <div>
+                <div style="font-size: 24px; margin-bottom: 8px;">🎯</div>
+                <strong>Focused</strong><br>
+                <span style="opacity: 0.9; font-size: 14px;">Clear direction</span>
+              </div>
+              <div>
+                <div style="font-size: 24px; margin-bottom: 8px;">🎨</div>
+                <strong>Customizable</strong><br>
+                <span style="opacity: 0.9; font-size: 14px;">Your style, your voice</span>
+              </div>
+              <div>
+                <div style="font-size: 24px; margin-bottom: 8px;">🔄</div>
+                <strong>Repeatable</strong><br>
+                <span style="opacity: 0.9; font-size: 14px;">Works every time</span>
+              </div>
+              <div>
+                <div style="font-size: 24px; margin-bottom: 8px;">⚡</div>
+                <strong>Fast</strong><br>
+                <span style="opacity: 0.9; font-size: 14px;">Build prompts in seconds</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bad Prompt Examples -->
+        <section style="margin-bottom: 48px;">
+          <h2>❌ Common Mistakes to Avoid</h2>
+          <p style="color: var(--text-medium); margin-bottom: 24px;">Before we dive into WASP, let's see what happens when you DON'T use a framework:</p>
+
+          <div class="grid grid-2">
+            <div style="background: rgba(231, 76, 60, 0.1); padding: 24px; border-radius: 8px; border-left: 4px solid var(--error-red);">
+              <h4 style="color: var(--error-red); margin-top: 0;">❌ Bad Prompt</h4>
+              <p style="font-family: monospace; font-size: 14px; background: white; padding: 12px; border-radius: 4px; margin: 16px 0;">"Write something about termites"</p>
+              <div style="font-size: 13px; color: var(--text-medium);">
+                <strong>Problems:</strong>
+                <ul style="font-size: 13px; margin: 8px 0;">
+                  <li>No role for AI</li>
+                  <li>Vague task</li>
+                  <li>No context</li>
+                  <li>No style guidance</li>
+                </ul>
+                <strong>Result:</strong> Generic, useless content
+              </div>
+            </div>
+
+            <div style="background: rgba(39, 174, 96, 0.1); padding: 24px; border-radius: 8px; border-left: 4px solid var(--success-green);">
+              <h4 style="color: var(--success-green); margin-top: 0;">✓ Good Prompt (with WASP)</h4>
+              <p style="font-family: monospace; font-size: 14px; background: white; padding: 12px; border-radius: 4px; margin: 16px 0;">"You are a termite expert. Write a Facebook post for homeowners in Florida about signs of termite damage. Use 2-3 sentences, friendly tone, include a call to schedule inspection."</p>
+              <div style="font-size: 13px; color: var(--text-medium);">
+                <strong>Why it works:</strong>
+                <ul style="font-size: 13px; margin: 8px 0;">
+                  <li>✓ Clear role</li>
+                  <li>✓ Specific task</li>
+                  <li>✓ Context included</li>
+                  <li>✓ Style specified</li>
+                </ul>
+                <strong>Result:</strong> Useful, ready-to-use content
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top: 24px;">
+            <div class="card">
+              <strong style="color: var(--error-red);">❌ "Help me with marketing"</strong>
+              <p style="font-size: 13px; margin-top: 8px; color: var(--text-medium);">Too vague - no action, no details</p>
+            </div>
+            <div class="card">
+              <strong style="color: var(--error-red);">❌ "Write an email"</strong>
+              <p style="font-size: 13px; margin-top: 8px; color: var(--text-medium);">Missing: who, situation, style</p>
+            </div>
+            <div class="card">
+              <strong style="color: var(--error-red);">❌ "Make it professional"</strong>
+              <p style="font-size: 13px; margin-top: 8px; color: var(--text-medium);">What does "professional" mean? Be specific!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transition -->
+        <div style="background: var(--background); padding: 20px; border-radius: 8px; margin: 32px 0; border-left: 4px solid var(--primary-green);">
+          <p style="margin: 0;"><strong>Now let's learn each part of WASP.</strong> We'll start with "Who" - giving the AI a role to play.</p>
+        </div>
+
+        <!-- W - Who -->
+        <section id="who" style="margin-bottom: 48px;">
+          <h2>W - Who (Give AI a Role)</h2>
+          <div class="wasp-box wasp-who">
+            <p><strong>What it is:</strong> The expert identity you assign to the AI. This focuses its "expertise" and sets the tone.</p>
+            <p><strong>Why it matters:</strong> AI generates better responses when it knows what role to play. It's like telling an employee what hat to wear for a task.</p>
+          </div>
+
+          <h3>How to Write the "Who"</h3>
+          <div class="card">
+            <h4>Formula:</h4>
+            <p style="font-family: monospace; background: var(--background); padding: 12px; border-radius: 4px;">"You are a [expertise level] [role] who [specific skill or focus]"</p>
+
+            <h4 style="margin-top: 24px;">Examples:</h4>
+            <div class="grid grid-2" style="margin-top: 16px;">
+              <div style="background: var(--background); padding: 16px; border-radius: 8px;">
+                <strong>General:</strong><br>
+                "You are a pest control expert"
+              </div>
+              <div style="background: rgba(76, 175, 80, 0.1); padding: 16px; border-radius: 8px; border-left: 4px solid var(--success-green);">
+                <strong>Better:</strong><br>
+                "You are an experienced pest control customer service manager who specializes in handling concerned homeowners"
+              </div>
+            </div>
+          </div>
+
+          <h3>Real Examples</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="badge badge-beginner">Beginner</div>
+              <p style="margin-top: 12px;"><strong>"You are a pest control social media manager"</strong></p>
+              <p style="font-size: 13px; color: var(--text-medium);">Simple and effective for basic tasks</p>
+            </div>
+
+            <div class="card">
+              <div class="badge badge-intermediate">Intermediate</div>
+              <p style="margin-top: 12px;"><strong>"You are a termite specialist explaining treatment options to concerned homeowners"</strong></p>
+              <p style="font-size: 13px; color: var(--text-medium);">Adds expertise and audience context</p>
+            </div>
+
+            <div class="card">
+              <div class="badge badge-advanced">Advanced</div>
+              <p style="margin-top: 12px;"><strong>"You are an experienced commercial pest control sales consultant who helps property managers make informed decisions about integrated pest management programs"</strong></p>
+              <p style="font-size: 13px; color: var(--text-medium);">Very specific role, audience, and focus</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transition -->
+        <div style="background: var(--background); padding: 20px; border-radius: 8px; margin: 32px 0; border-left: 4px solid var(--wasp-action);">
+          <p style="margin: 0;"><strong>Next up: "Action"</strong> - telling the AI exactly what task to do.</p>
+        </div>
+
+        <!-- A - Action -->
+        <section id="action" style="margin-bottom: 48px;">
+          <h2>A - Action (Tell It What to Do)</h2>
+          <div class="wasp-box wasp-action">
+            <p><strong>What it is:</strong> The specific task you want completed. Use clear action verbs.</p>
+            <p><strong>Why it matters:</strong> Vague actions get vague results. Specific actions get exactly what you need.</p>
+          </div>
+
+          <h3>Strong Action Verbs</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <h4>Create</h4>
+              <ul style="font-size: 14px;">
+                <li>Write</li>
+                <li>Create</li>
+                <li>Generate</li>
+                <li>Draft</li>
+                <li>Compose</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h4>Transform</h4>
+              <ul style="font-size: 14px;">
+                <li>Rewrite</li>
+                <li>Summarize</li>
+                <li>Simplify</li>
+                <li>Expand</li>
+                <li>Translate</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h4>Organize</h4>
+              <ul style="font-size: 14px;">
+                <li>List</li>
+                <li>Outline</li>
+                <li>Categorize</li>
+                <li>Compare</li>
+                <li>Explain</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Bad vs Good Actions</h3>
+          <div class="grid grid-2">
+            <div style="background: rgba(231, 76, 60, 0.1); padding: 20px; border-radius: 8px; border-left: 4px solid var(--error-red);">
+              <h4 style="color: var(--error-red);">❌ Too Vague</h4>
+              <ul style="font-size: 14px;">
+                <li>"Help me with marketing"</li>
+                <li>"Write something about termites"</li>
+                <li>"Make it better"</li>
+                <li>"Do a post"</li>
+              </ul>
+            </div>
+
+            <div style="background: rgba(39, 174, 96, 0.1); padding: 20px; border-radius: 8px; border-left: 4px solid var(--success-green);">
+              <h4 style="color: var(--success-green);">✓ Clear & Specific</h4>
+              <ul style="font-size: 14px;">
+                <li>"Write a Facebook post promoting summer mosquito treatments"</li>
+                <li>"Create an email explaining termite treatment options"</li>
+                <li>"Rewrite this paragraph in simpler terms"</li>
+                <li>"Generate 5 subject lines for a seasonal promotion email"</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transition -->
+        <div style="background: var(--background); padding: 20px; border-radius: 8px; margin: 32px 0; border-left: 4px solid var(--wasp-situation);">
+          <p style="margin: 0;"><strong>Now for "Situation"</strong> - giving the AI background information so it can write something useful.</p>
+        </div>
+
+        <!-- S - Situation -->
+        <section id="situation" style="margin-bottom: 48px;">
+          <h2>S - Situation (Provide Context)</h2>
+          <div class="wasp-box wasp-situation">
+            <p><strong>What it is:</strong> Background information, constraints, and specific details the AI needs to know.</p>
+            <p><strong>Why it matters:</strong> Context turns generic responses into tailored, useful content.</p>
+          </div>
+
+          <h3>What to Include</h3>
+          <div class="grid grid-2">
+            <div class="card">
+              <h4>Business Context</h4>
+              <ul style="font-size: 14px;">
+                <li>Your service type (residential/commercial)</li>
+                <li>Geographic area and climate</li>
+                <li>Company size and specialties</li>
+                <li>Target audience</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h4>Specific Details</h4>
+              <ul style="font-size: 14px;">
+                <li>What happened (inspection results, complaint, etc.)</li>
+                <li>Customer concerns or questions</li>
+                <li>Constraints (budget, timeline, regulations)</li>
+                <li>Any relevant background</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Example with Rich Context</h3>
+          <div class="card" style="background: rgba(255, 193, 7, 0.1); border-left: 4px solid var(--wasp-situation);">
+            <p style="font-family: monospace; font-size: 14px;">"Customer called about seeing ants in kitchen after we treated 3 days ago. Treatment was for general pest control, not specifically ants. They're worried the treatment didn't work. This is their first service with us. They're a residential customer in Florida where ants are common year-round."</p>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--text-medium);">Notice how much information AI has to work with! This will generate a much more helpful response than just "write an email about ants."</p>
+          </div>
+        </section>
+
+        <!-- Transition -->
+        <div style="background: var(--background); padding: 20px; border-radius: 8px; margin: 32px 0; border-left: 4px solid var(--wasp-pattern);">
+          <p style="margin: 0;"><strong>Finally, "Pattern"</strong> - describing how you want the output to look and sound.</p>
+        </div>
+
+        <!-- P - Pattern -->
+        <section id="pattern" style="margin-bottom: 48px;">
+          <h2>P - Pattern (Show Examples or Style)</h2>
+          <div class="wasp-box wasp-pattern">
+            <p><strong>What it is:</strong> How you want the output to look, sound, or be formatted.</p>
+            <p><strong>Why it matters:</strong> This ensures the AI matches your voice and delivers in the format you need.</p>
+          </div>
+
+          <h3>Three Ways to Specify Pattern</h3>
+          <div class="grid grid-3">
+            <div class="card">
+              <h4>1. Describe Style</h4>
+              <p style="font-size: 14px;">"Professional but friendly, like talking to a neighbor"</p>
+              <p style="font-size: 14px; margin-top: 8px;">"Casual and upbeat, with emoji okay"</p>
+            </div>
+
+            <div class="card">
+              <h4>2. Specify Format</h4>
+              <p style="font-size: 14px;">"3 short paragraphs, under 150 words total"</p>
+              <p style="font-size: 14px; margin-top: 8px;">"Bullet points, one sentence each"</p>
+            </div>
+
+            <div class="card">
+              <h4>3. Give Example</h4>
+              <p style="font-size: 14px;">"Write it like this: [paste your example]"</p>
+              <p style="font-size: 14px; margin-top: 8px;">"Similar to how we write our Google reviews"</p>
+            </div>
+          </div>
+
+          <h3>Complete Pattern Examples</h3>
+          <div class="card">
+            <p><strong>Detailed:</strong> "Keep it under 150 words. Use 2-3 short paragraphs. Professional but empathetic tone - we want to reassure them without being defensive. Include: acknowledgment of concern, brief explanation, specific next steps, and invitation to call with questions. End with a friendly sign-off."</p>
+          </div>
+        </section>
+
+        <!-- Transition -->
+        <div style="background: var(--background); padding: 20px; border-radius: 8px; margin: 32px 0; border-left: 4px solid var(--primary-green);">
+          <p style="margin: 0;"><strong>Ready to see it all together?</strong> Here's a complete WASP prompt with all four parts working as a team.</p>
+        </div>
+
+        <!-- Complete Example -->
+        <section style="margin-bottom: 48px;">
+          <h2>Complete WASP Example</h2>
+          <p style="color: var(--text-medium); margin-bottom: 24px;">Here's how all four components work together:</p>
+
+          <div class="card">
+            <h3>Scenario: Customer Complaint Response</h3>
+            
+            <div class="wasp-box wasp-who">
+              <div class="wasp-label">W - Who</div>
+              You are an experienced pest control customer service manager who specializes in handling customer concerns with empathy and professionalism.
+            </div>
+
+            <div class="wasp-box wasp-action">
+              <div class="wasp-label">A - Action</div>
+              Write a response email to a customer complaint.
+            </div>
+
+            <div class="wasp-box wasp-situation">
+              <div class="wasp-label">S - Situation</div>
+              Customer is seeing ants in their kitchen 3 days after we treated for general pest control (not specifically for ants). They're worried the treatment failed. This is their first service with us. They're a residential customer in Florida where Argentine ants are very common. The technician did do a thorough interior treatment but ants can take 7-10 days to completely disappear as they're a colony pest.
+            </div>
+
+            <div class="wasp-box wasp-pattern">
+              <div class="wasp-label">P - Pattern</div>
+              Keep email under 200 words. Use 3 short paragraphs. Tone should be reassuring and professional, not defensive. Include: (1) acknowledgment and empathy, (2) explanation of how ant treatments work, (3) what they should expect over the next week, and (4) offer for follow-up if needed. End with thanks for their patience.
+            </div>
+
+            <div style="margin-top: 24px;">
+              <h4>Full Prompt:</h4>
+              <div style="background: var(--background); padding: 20px; border-radius: 8px; position: relative;">
+                <p style="font-family: monospace; font-size: 14px; line-height: 1.6; margin: 0;">You are an experienced pest control customer service manager who specializes in handling customer concerns with empathy and professionalism. Write a response email to a customer complaint. Customer is seeing ants in their kitchen 3 days after we treated for general pest control (not specifically for ants). They're worried the treatment failed. This is their first service with us. They're a residential customer in Florida where Argentine ants are very common. The technician did do a thorough interior treatment but ants can take 7-10 days to completely disappear as they're a colony pest. Keep email under 200 words. Use 3 short paragraphs. Tone should be reassuring and professional, not defensive. Include: (1) acknowledgment and empathy, (2) explanation of how ant treatments work, (3) what they should expect over the next week, and (4) offer for follow-up if needed. End with thanks for their patience.</p>
+                <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent, this)" style="position: absolute; top: 12px; right: 12px;">📋 Copy</button>
+              </div>
+            </div>
+
+            <div style="background: rgba(76, 175, 80, 0.1); padding: 20px; border-radius: 8px; margin-top: 16px; border-left: 4px solid var(--success-green);">
+              <strong>What AI Will Write:</strong><br><br>
+              <em>"Thank you for reaching out about the ants you're seeing. I completely understand your concern, especially since this is your first service with us - we want to make sure you're happy!<br><br>
+
+              With ant treatments, it's normal to still see some activity for the first 7-10 days. Ants are colony pests, which means the treatment works by being carried back to the nest. The ants you're seeing now are actually helping eliminate the colony - they just haven't gotten the message yet!<br><br>
+
+              Over the next week, you should see the activity decrease significantly. If you're still seeing ants after 10 days, please give us a call and we'll come back out at no charge. We stand behind our work!<br><br>
+
+              Thank you for your patience as the treatment does its job. Please don't hesitate to call if you have any questions."</em>
+            </div>
+
+            <div class="alert alert-success" style="margin-top: 16px;">
+              <strong>🎯 Try it now:</strong> Copy the prompt above and paste it into ChatGPT or Claude. See how the AI writes a complete, empathetic response!
+            </div>
+          </div>
+        </section>
+
+        <!-- Try It Yourself -->
+        <section style="background: var(--primary-green); color: white; padding: 48px 32px; border-radius: 12px; text-align: center;">
+          <h2 style="color: white; margin-bottom: 16px;">Ready to Build Your Own?</h2>
+          <p style="opacity: 0.95; margin-bottom: 24px; font-size: 18px;">Use the interactive Prompt Builder to create WASP prompts</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="prompt-builder.html" class="btn btn-primary" style="background: white; color: var(--primary-green); font-size: 18px;">Try Prompt Builder →</a>
+            <a href="bait-checklist.html" class="btn btn-secondary" style="border-color: white; color: white;">Learn BAIT Checklist →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT Guide</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+  <script>Storage.markVisited('wasp-framework');</script>
+</body>
+</html>

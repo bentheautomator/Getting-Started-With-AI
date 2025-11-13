@@ -1,0 +1,71 @@
+/* Design Tokens & CSS Variables */
+:root {
+  /* Primary Colors */
+  --primary-green: #2D5016;
+  --accent-gold: #FFD700;
+  --background: #f8f9fa;
+  --white: #FFFFFF;
+
+  /* Semantic Colors */
+  --success-green: #27ae60;
+  --warning-orange: #ff9800;
+  --error-red: #e74c3c;
+  --text-dark: #333333;
+  --text-medium: #666666;
+  --text-light: #999999;
+
+  /* WASP Component Colors */
+  --wasp-who: #4CAF50;
+  --wasp-action: #2196F3;
+  --wasp-situation: #FFC107;
+  --wasp-pattern: #9C27B0;
+
+  /* Font Sizes */
+  --heading-1: 32px;
+  --heading-2: 26px;
+  --heading-3: 22px;
+  --heading-4: 18px;
+  --body: 16px;
+  --small: 14px;
+  --tiny: 12px;
+
+  /* Font Weights */
+  --bold: 700;
+  --semibold: 600;
+  --regular: 400;
+
+  /* Spacing System (8px base) */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-xxl: 64px;
+
+  /* Responsive Breakpoints */
+  --mobile: 320px;
+  --tablet: 768px;
+  --desktop: 1024px;
+  --wide: 1440px;
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --header-height: 64px;
+  --max-content-width: 1200px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}

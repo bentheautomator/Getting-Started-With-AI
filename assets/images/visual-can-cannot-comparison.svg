@@ -1,0 +1,203 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1000" height="700" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="500" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    What AI Can &amp; Cannot Do
+  </text>
+  <text x="500" y="70" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#666">
+    Setting realistic expectations
+  </text>
+  
+  <!-- Dividing line -->
+  <line x1="500" y1="100" x2="500" y2="680" stroke="#999" stroke-width="3"/>
+  
+  <!-- Left side - CAN DO (Green) -->
+  <g>
+    <rect x="50" y="100" width="400" height="60" rx="10" fill="#27ae60"/>
+    <text x="250" y="140" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="white">
+      ✓ AI CAN DO
+    </text>
+  </g>
+  
+  <!-- Can do items -->
+  <g>
+    <!-- Item 1 -->
+    <circle cx="80" cy="200" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="207" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="195" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Write &amp; Edit Content
+    </text>
+    <text x="120" y="215" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Emails, posts, articles, reports, descriptions
+    </text>
+    
+    <!-- Item 2 -->
+    <circle cx="80" cy="260" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="267" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="255" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Explain Concepts
+    </text>
+    <text x="120" y="275" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Simplify technical info for customers
+    </text>
+    
+    <!-- Item 3 -->
+    <circle cx="80" cy="320" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="327" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Brainstorm Ideas
+    </text>
+    <text x="120" y="335" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Marketing campaigns, post topics, strategies
+    </text>
+    
+    <!-- Item 4 -->
+    <circle cx="80" cy="380" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="387" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="375" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Summarize Information
+    </text>
+    <text x="120" y="395" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Condense long documents or reports
+    </text>
+    
+    <!-- Item 5 -->
+    <circle cx="80" cy="440" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="447" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="435" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Create Templates
+    </text>
+    <text x="120" y="455" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Reusable formats for common tasks
+    </text>
+    
+    <!-- Item 6 -->
+    <circle cx="80" cy="500" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="507" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="495" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Adapt Tone &amp; Style
+    </text>
+    <text x="120" y="515" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Formal, casual, technical, friendly, etc.
+    </text>
+    
+    <!-- Item 7 -->
+    <circle cx="80" cy="560" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="567" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="555" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Answer Questions
+    </text>
+    <text x="120" y="575" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      General knowledge and how-to guidance
+    </text>
+    
+    <!-- Item 8 -->
+    <circle cx="80" cy="620" r="20" fill="#d5f4e6" stroke="#27ae60" stroke-width="2"/>
+    <text x="80" y="627" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#27ae60">✓</text>
+    <text x="120" y="615" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Iterate Quickly
+    </text>
+    <text x="120" y="635" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      "Make it shorter," "Try a different angle"
+    </text>
+  </g>
+  
+  <!-- Right side - CANNOT DO (Red) -->
+  <g>
+    <rect x="550" y="100" width="400" height="60" rx="10" fill="#e74c3c"/>
+    <text x="750" y="140" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="white">
+      ✗ AI CANNOT DO
+    </text>
+  </g>
+  
+  <!-- Cannot do items -->
+  <g>
+    <!-- Item 1 -->
+    <circle cx="580" cy="200" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="207" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="195" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Access Your Data
+    </text>
+    <text x="620" y="215" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Can't see your files, calendar, or email
+    </text>
+    
+    <!-- Item 2 -->
+    <circle cx="580" cy="260" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="267" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="255" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Take Physical Actions
+    </text>
+    <text x="620" y="275" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Can't send emails, make calls, click buttons
+    </text>
+    
+    <!-- Item 3 -->
+    <circle cx="580" cy="320" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="327" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Know Current Events
+    </text>
+    <text x="620" y="335" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Knowledge cutoff: January 2025
+    </text>
+    
+    <!-- Item 4 -->
+    <circle cx="580" cy="380" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="387" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="375" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Replace Your Expertise
+    </text>
+    <text x="620" y="395" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Doesn't know your business specifics
+    </text>
+    
+    <!-- Item 5 -->
+    <circle cx="580" cy="440" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="447" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="435" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Guarantee Accuracy
+    </text>
+    <text x="620" y="455" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Can make confident mistakes - always verify
+    </text>
+    
+    <!-- Item 6 -->
+    <circle cx="580" cy="500" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="507" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="495" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Understand Context
+    </text>
+    <text x="620" y="515" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Unless you tell it - needs your guidance
+    </text>
+    
+    <!-- Item 7 -->
+    <circle cx="580" cy="560" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="567" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="555" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Remember You
+    </text>
+    <text x="620" y="575" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Each conversation starts fresh (usually)
+    </text>
+    
+    <!-- Item 8 -->
+    <circle cx="580" cy="620" r="20" fill="#fee" stroke="#e74c3c" stroke-width="2"/>
+    <text x="580" y="627" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#e74c3c">✗</text>
+    <text x="620" y="615" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#2D5016">
+      Execute Business Tasks
+    </text>
+    <text x="620" y="635" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      Can't schedule, invoice, or manage software
+    </text>
+  </g>
+  
+  <!-- Bottom summary -->
+  <rect x="100" y="665" width="800" height="25" rx="5" fill="#FFD700" opacity="0.3"/>
+  <text x="500" y="683" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2D5016">
+    Think of AI as a skilled writing assistant, not a replacement for human judgment
+  </text>
+</svg>

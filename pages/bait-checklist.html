@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAIT Checklist - WASP & BAIT Guide</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/mobile-enhancements.css">
+  <link rel="stylesheet" href="../css/enhanced-examples.css">
+  <link rel="stylesheet" href="../css/print.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="site-wrapper">
+    <header class="site-header">
+      <div class="header-content">
+        <a href="../index.html" class="site-logo">🐝 WASP & BAIT</a>
+        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+      </div>
+    </header>
+    
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <ul>
+            <li class="nav-section">
+              <div class="nav-section-title">📚 Learning Path</div>
+              <ul>
+                <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+                <li><a href="getting-started.html" class="nav-link">🎓 Getting Started</a></li>
+                <li><a href="wasp-framework.html" class="nav-link">🐝 WASP Framework</a></li>
+                <li><a href="bait-checklist.html" class="nav-link active">✓ BAIT Checklist</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">🛠️ Tools & Examples</div>
+              <ul>
+                <li><a href="examples.html" class="nav-link">📚 Example Library</a></li>
+                <li><a href="prompt-builder.html" class="nav-link">🔨 Prompt Builder</a></li>
+                <li><a href="use-cases.html" class="nav-link">💼 Use Cases</a></li>
+              </ul>
+            </li>
+            <li class="nav-section">
+              <div class="nav-section-title">📖 Reference</div>
+              <ul>
+                <li><a href="quick-reference.html" class="nav-link">📄 Quick Reference</a></li>
+                <li><a href="faq.html" class="nav-link">❓ FAQ</a></li>
+                <li><a href="resources.html" class="nav-link">📊 Resources</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div style="display: inline-block; background: var(--background); padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; color: var(--text-medium);">
+          ⏱️ 8 min read
+        </div>
+        <h1>The BAIT Checklist</h1>
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+          Validate your prompts before sending with this 4-point quality checklist
+        </p>
+
+        <!-- Visual Overview -->
+        <section style="margin-bottom: 48px;">
+          <div style="margin-bottom: 24px;">
+            <img src="../assets/images/visual-bait-checklist.svg" alt="BAIT Checklist showing Be Specific, Add Context, Include Examples, and Tone & Format" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #FFD700, #ff9800); color: var(--text-dark); padding: 32px;">
+            <h2 style="color: var(--text-dark);">Why Use BAIT?</h2>
+            <p>After building your prompt with WASP, run it through BAIT to catch common problems before you hit send. Think of it as quality control for your prompts.</p>
+            <div style="margin-top: 24px; padding: 20px; background: white; border-radius: 8px;">
+              <h3 style="margin-top: 0;">The Process</h3>
+              <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 150px; text-align: center;">
+                  <div style="font-size: 32px;">🐝</div>
+                  <strong>Build with WASP</strong>
+                </div>
+                <div style="font-size: 24px;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center;">
+                  <div style="font-size: 32px;">✓</div>
+                  <strong>Check with BAIT</strong>
+                </div>
+                <div style="font-size: 24px;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center;">
+                  <div style="font-size: 32px;">🚀</div>
+                  <strong>Send & Succeed</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B - Be Specific -->
+        <section id="be-specific" style="margin-bottom: 48px;">
+          <h2>B - Be Specific</h2>
+          <div class="card" style="border-left: 4px solid var(--wasp-action);">
+            <h3>Check: Is my action clear and detailed enough?</h3>
+            <p>Vague prompts get vague results. Specific prompts get exactly what you need.</p>
+
+            <div class="grid grid-2" style="margin-top: 24px;">
+              <div style="background: rgba(231, 76, 60, 0.1); padding: 20px; border-radius: 8px;">
+                <h4 style="color: var(--error-red);">❌ Too Vague</h4>
+                <ul style="font-size: 14px;">
+                  <li>"Write an email"</li>
+                  <li>"Make a post"</li>
+                  <li>"Help with training"</li>
+                  <li>"Create content"</li>
+                </ul>
+              </div>
+
+              <div style="background: rgba(39, 174, 96, 0.1); padding: 20px; border-radius: 8px;">
+                <h4 style="color: var(--success-green);">✓ Specific</h4>
+                <ul style="font-size: 14px;">
+                  <li>"Write a follow-up email thanking customer for termite inspection"</li>
+                  <li>"Create a Facebook post promoting spring mosquito prevention"</li>
+                  <li>"Generate a safety checklist for new rodent control technicians"</li>
+                  <li>"Write 3 Instagram captions for before/after bed bug treatments"</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 24px;">
+              <strong>Pro Tip:</strong> If you can't visualize what the AI should produce, your prompt isn't specific enough. Add details until you have a clear mental picture.
+            </div>
+          </div>
+        </section>
+
+        <!-- A - Add Background Info -->
+        <section id="add-context" style="margin-bottom: 48px;">
+          <h2>A - Add Background Info</h2>
+          <div class="card" style="border-left: 4px solid var(--wasp-situation);">
+            <h3>Check: Did I give enough background information?</h3>
+            <p>Context transforms generic responses into useful, tailored content.</p>
+
+            <h4 style="margin-top: 24px;">Essential Context to Include:</h4>
+            <div class="grid grid-2">
+              <div class="card" style="background: var(--background);">
+                <h5>About Your Business</h5>
+                <ul style="font-size: 14px;">
+                  <li>Service type (residential/commercial)</li>
+                  <li>Geographic area</li>
+                  <li>Company specialties</li>
+                  <li>Target audience</li>
+                </ul>
+              </div>
+
+              <div class="card" style="background: var(--background);">
+                <h5>About This Situation</h5>
+                <ul style="font-size: 14px;">
+                  <li>What happened</li>
+                  <li>Customer concerns</li>
+                  <li>Constraints or requirements</li>
+                  <li>Relevant background</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <h4>Example: Adding Context</h4>
+              <div class="grid grid-2">
+                <div style="background: rgba(231, 76, 60, 0.1); padding: 16px; border-radius: 8px;">
+                  <strong style="color: var(--error-red);">Missing Context:</strong>
+                  <p style="font-size: 14px; margin: 8px 0 0 0;">"Write an email about ants"</p>
+                </div>
+                <div style="background: rgba(39, 174, 96, 0.1); padding: 16px; border-radius: 8px;">
+                  <strong style="color: var(--success-green);">Rich Context:</strong>
+                  <p style="font-size: 14px; margin: 8px 0 0 0;">"Write an email responding to a customer who is seeing ants 3 days after treatment. They're worried it didn't work. This is a residential customer in Florida. Ants can take 7-10 days to disappear completely as they're a colony pest."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- I - Include Examples -->
+        <section id="include-examples" style="margin-bottom: 48px;">
+          <h2>I - Include Examples</h2>
+          <div class="card" style="border-left: 4px solid var(--wasp-pattern);">
+            <h3>Check: Did I show the style, format, or tone I want?</h3>
+            <p>Show, don't just tell. Examples help AI match your exact needs.</p>
+
+            <h4 style="margin-top: 24px;">Three Ways to Show Examples:</h4>
+            <div class="grid grid-3">
+              <div class="card" style="background: var(--background);">
+                <h5>1. Describe Style</h5>
+                <p style="font-size: 14px;">"Professional but friendly, like talking to a neighbor"</p>
+                <p style="font-size: 14px;">"Casual and enthusiastic, emoji okay"</p>
+              </div>
+
+              <div class="card" style="background: var(--background);">
+                <h5>2. Specify Format</h5>
+                <p style="font-size: 14px;">"3 short paragraphs, under 150 words"</p>
+                <p style="font-size: 14px;">"Bullet points, one sentence each"</p>
+              </div>
+
+              <div class="card" style="background: var(--background);">
+                <h5>3. Paste Example</h5>
+                <p style="font-size: 14px;">"Write it similar to this: [paste your example text]"</p>
+                <p style="font-size: 14px;">"Match the style of our Google reviews"</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- T - Tone & Format -->
+        <section id="tone-format" style="margin-bottom: 48px;">
+          <h2>T - Tone & Format</h2>
+          <div class="card" style="border-left: 4px solid var(--accent-gold);">
+            <h3>Check: Did I specify length, style, and voice?</h3>
+            <p>These final details ensure the output fits perfectly into your workflow.</p>
+
+            <div class="grid grid-2" style="margin-top: 24px;">
+              <div class="card" style="background: var(--background);">
+                <h4>Tone Specifications</h4>
+                <ul style="font-size: 14px;">
+                  <li>Professional / Casual / Friendly</li>
+                  <li>Empathetic / Reassuring / Urgent</li>
+                  <li>Educational / Promotional / Informative</li>
+                  <li>Formal / Conversational</li>
+                </ul>
+              </div>
+
+              <div class="card" style="background: var(--background);">
+                <h4>Format Specifications</h4>
+                <ul style="font-size: 14px;">
+                  <li>Word count or character limit</li>
+                  <li>Number of paragraphs/sentences</li>
+                  <li>Structure (intro, body, conclusion)</li>
+                  <li>Special elements (CTA, disclaimer, etc.)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <h4>Complete Example:</h4>
+              <div style="background: rgba(255, 193, 7, 0.1); padding: 20px; border-radius: 8px; border-left: 4px solid var(--accent-gold);">
+                <p style="font-family: monospace; font-size: 13px; margin: 0;">"Keep email under 200 words. Use 3 short paragraphs. Professional but empathetic tone - reassuring without being defensive. First person (we/our). Include: acknowledgment, explanation, next steps. End with invitation to call with questions."</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Before & After -->
+        <section style="margin-bottom: 48px;">
+          <h2>Before & After: See the Difference</h2>
+          <div style="margin-bottom: 24px;">
+            <img src="../assets/images/visual-before-after.svg" alt="Comparison of bad prompt vs good prompt with WASP and BAIT applied" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md);">
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card" style="background: rgba(231, 76, 60, 0.05); border-left: 4px solid var(--error-red);">
+              <h3 style="color: var(--error-red);">❌ Before BAIT</h3>
+              <p style="font-family: monospace; font-size: 13px; background: white; padding: 12px; border-radius: 4px;">"Write an email about termites"</p>
+              <h4 style="margin-top: 16px;">Problems:</h4>
+              <ul style="font-size: 14px;">
+                <li>❌ Not specific - what about termites?</li>
+                <li>❌ No context - who, why, when?</li>
+                <li>❌ No examples - what style?</li>
+                <li>❌ No format - how long, what tone?</li>
+              </ul>
+            </div>
+
+            <div class="card" style="background: rgba(39, 174, 96, 0.05); border-left: 4px solid var(--success-green);">
+              <h3 style="color: var(--success-green);">✓ After BAIT</h3>
+              <p style="font-family: monospace; font-size: 13px; background: white; padding: 12px; border-radius: 4px;">"You are a termite specialist. Write a follow-up email to a customer after their termite inspection. Found moderate activity in garage, quoted $1,200, they seemed concerned about price. Keep under 150 words, 3 paragraphs, professional but reassuring tone. Include: inspection summary, treatment benefits, financing option, warranty mention."</p>
+              <h4 style="margin-top: 16px;">Fixed:</h4>
+              <ul style="font-size: 14px;">
+                <li>✓ Specific action and purpose</li>
+                <li>✓ Complete context and situation</li>
+                <li>✓ Clear structure and elements</li>
+                <li>✓ Defined length, tone, format</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Checklist -->
+        <section style="margin-bottom: 48px;">
+          <h2>Use This Checklist</h2>
+          <div class="card">
+            <h3>Before Sending Any Prompt, Ask:</h3>
+            <div style="margin-top: 20px;">
+              <label style="display: flex; align-items: center; padding: 12px; background: var(--background); border-radius: 8px; margin-bottom: 12px; cursor: pointer;">
+                <input type="checkbox" style="margin-right: 12px; transform: scale(1.3);">
+                <span><strong>B:</strong> Is my action specific enough that I can visualize the result?</span>
+              </label>
+
+              <label style="display: flex; align-items: center; padding: 12px; background: var(--background); border-radius: 8px; margin-bottom: 12px; cursor: pointer;">
+                <input type="checkbox" style="margin-right: 12px; transform: scale(1.3);">
+                <span><strong>A:</strong> Did I include relevant context and background?</span>
+              </label>
+
+              <label style="display: flex; align-items: center; padding: 12px; background: var(--background); border-radius: 8px; margin-bottom: 12px; cursor: pointer;">
+                <input type="checkbox" style="margin-right: 12px; transform: scale(1.3);">
+                <span><strong>I:</strong> Did I show the style, format, or tone I want?</span>
+              </label>
+
+              <label style="display: flex; align-items: center; padding: 12px; background: var(--background); border-radius: 8px; cursor: pointer;">
+                <input type="checkbox" style="margin-right: 12px; transform: scale(1.3);">
+                <span><strong>T:</strong> Did I specify length, structure, and voice?</span>
+              </label>
+            </div>
+
+            <div class="alert alert-success" style="margin-top: 24px;">
+              <strong>✓ All checked?</strong> Your prompt is ready to send! If you answered "no" to any, add more detail before hitting enter.
+            </div>
+          </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section style="background: var(--primary-green); color: white; padding: 48px 32px; border-radius: 12px; text-align: center;">
+          <h2 style="color: white; margin-bottom: 16px;">Put WASP & BAIT Into Practice</h2>
+          <p style="opacity: 0.95; margin-bottom: 24px; font-size: 18px;">Browse 32 ready-to-use examples or build your own prompt</p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="examples.html" class="btn btn-primary" style="background: white; color: var(--primary-green);">Browse Examples →</a>
+            <a href="prompt-builder.html" class="btn btn-secondary" style="border-color: white; color: white;">Build a Prompt →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 WASP & BAIT Guide</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-clipboard.js"></script>
+  <script src="../js/modern-interactions.js"></script>
+  <script src="../js/main.js"></script>
+  <script>Storage.markVisited('bait-checklist');</script>
+</body>
+</html>
