@@ -27,13 +27,13 @@
   <style>
     /* Better framework card spacing and readability */
     .accordion-body ul {
-      font-size: 16px;
+      font-size: var(--body);
       line-height: 1.8;
-      margin: 20px 0;
+      margin: var(--space-lg) 0;
     }
 
     .accordion-body p {
-      font-size: 18px;
+      font-size: var(--heading-4);
       line-height: 1.7;
     }
 
@@ -41,8 +41,8 @@
     .badge-recommended {
       background: var(--primary-green);
       color: white;
-      padding: 4px 10px;
-      border-radius: 12px;
+      padding: var(--space-xxs) 10px;
+      border-radius: var(--radius-lg);
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
@@ -144,12 +144,12 @@
       <main class="main-content" id="main-content">
         <!-- Hero Section -->
         <section class="hero">
-          <div style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-bottom: 12px;">
+          <div style="display: inline-block; background: rgba(255, 255, 255, 0.2); padding: var(--space-xxs) var(--space-xs-plus); border-radius: var(--radius-xl); font-size: 14px; margin-bottom: var(--space-xs-plus);">
             ⏱️ 3 min read
           </div>
           <h1>Learn AI Prompting - Start in 5 Minutes</h1>
           <p>Made for pest control business owners. Master the basics fast, then practice with 32 ready-to-use examples. Build better prompts with CARE. Check your work with BAIT.</p>
-          <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green); margin-top: 16px;">Get Started →</a>
+          <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green); margin-top: var(--space-sm);">Get Started →</a>
         </section>
 
         <!-- Try Your First Prompt (MOVED UP) -->
@@ -194,16 +194,16 @@
               <button class="btn btn-copy" onclick="copyToClipboard(this.previousElementSibling.textContent)" style="position: absolute; top: 8px; right: 8px;">📋 Copy</button>
             </div>
 
-            <div style="background: rgba(76, 175, 80, 0.1); padding: 20px; border-radius: 8px; margin-top: 16px; border-left: 4px solid var(--success-green);">
+            <div style="background: rgba(76, 175, 80, 0.1); padding: var(--space-sm-plus); border-radius: var(--radius-md); margin-top: var(--space-sm); border-left: 4px solid var(--success-green);">
               <strong>What AI Will Write:</strong><br><br>
               <em>"Hi! Thanks for letting us help with your ant problem today. We really appreciate your business! If you have any questions about the treatment, just give us a call. Have a great day!"</em>
             </div>
 
-            <div class="alert alert-success" style="margin-top: 16px;">
+            <div class="alert alert-success" style="margin-top: var(--space-sm);">
               <strong>🎯 Try it now:</strong> Copy the prompt above, paste it into ChatGPT or Claude, and watch it create your message!
               <br><br>
               <strong>💡 Make it yours:</strong>
-              <ul style="margin: 8px 0 0 20px;">
+              <ul style="margin: var(--space-xs) 0 0 var(--space-sm-plus);">
                 <li>Change "ants" to whatever pest you treated</li>
                 <li>Change "today" to "yesterday" or "this morning"</li>
                 <li>Add the customer's name if you want</li>
@@ -241,7 +241,7 @@
           <h2>What You'll Learn</h2>
 
           <!-- CARE Framework Accordion (Primary, Open by Default) -->
-          <div class="accordion accordion-primary" style="margin-bottom: 16px;">
+          <div class="accordion accordion-primary" style="margin-bottom: var(--space-sm);">
             <button class="accordion-header" aria-expanded="true">
               <span>🎯 CARE Framework<span class="badge-recommended">START HERE</span></span>
               <span class="accordion-icon">−</span>
@@ -256,13 +256,13 @@
                   <li><strong>E</strong>nd Format - Style & length</li>
                 </ul>
                 <p style="color: var(--text-medium); margin-top: 12px;"><em>Recommended for beginners - start here if you're new to AI prompting</em></p>
-                <a href="pages/care-framework.html" class="btn btn-primary" style="margin-top: 16px;">Learn CARE Framework →</a>
+                <a href="pages/care-framework.html" class="btn btn-primary" style="margin-top: var(--space-sm);">Learn CARE Framework →</a>
               </div>
             </div>
           </div>
 
           <!-- WASP Framework Accordion (Alternative) -->
-          <div class="accordion" style="margin-bottom: 16px;">
+          <div class="accordion" style="margin-bottom: var(--space-sm);">
             <button class="accordion-header" aria-expanded="false">
               <span>🐝 WASP Framework <span style="font-size: 13px; color: var(--text-medium); font-weight: normal;">(Alternative)</span></span>
               <span class="accordion-icon">+</span>
@@ -277,13 +277,13 @@
                   <li><strong>P</strong>attern - Output style</li>
                 </ul>
                 <p style="color: var(--text-medium); margin-top: 12px;"><em>Traditional framework - another way to structure your prompts</em></p>
-                <a href="pages/wasp-framework.html" class="btn btn-secondary" style="margin-top: 16px;">Learn WASP Framework →</a>
+                <a href="pages/wasp-framework.html" class="btn btn-secondary" style="margin-top: var(--space-sm);">Learn WASP Framework →</a>
               </div>
             </div>
           </div>
 
           <!-- BAIT Checklist Accordion -->
-          <div class="accordion" style="margin-bottom: 16px;">
+          <div class="accordion" style="margin-bottom: var(--space-sm);">
             <button class="accordion-header" aria-expanded="false">
               <span>✓ BAIT Checklist</span>
               <span class="accordion-icon">+</span>
@@ -298,7 +298,7 @@
                   <li><strong>T</strong>one & Format</li>
                 </ul>
                 <p style="color: var(--text-medium); margin-top: 12px;"><em>Works with both frameworks - use this to validate your prompts</em></p>
-                <a href="pages/bait-checklist.html" class="btn btn-secondary" style="margin-top: 16px;">Learn BAIT Checklist →</a>
+                <a href="pages/bait-checklist.html" class="btn btn-secondary" style="margin-top: var(--space-sm);">Learn BAIT Checklist →</a>
               </div>
             </div>
           </div>
@@ -350,7 +350,7 @@
         <section id="progress-overview" style="margin-bottom: 48px;">
           <h2>Your Progress</h2>
           <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
               <div>
                 <h3 style="margin: 0;">Welcome Back!</h3>
                 <p style="margin: 0; color: var(--text-medium);">Keep learning to master AI prompting</p>
@@ -360,15 +360,15 @@
                 <div style="font-size: 14px; color: var(--text-medium);">Complete</div>
               </div>
             </div>
-            <div style="background: var(--background); height: 8px; border-radius: 4px; overflow: hidden;">
+            <div style="background: var(--background); height: 8px; border-radius: var(--radius-sm); overflow: hidden;">
               <div style="background: var(--success-green); height: 100%; width: 0%; transition: width 0.3s;" id="progress-fill"></div>
             </div>
           </div>
         </section>
 
         <!-- Call to Action -->
-        <section style="background: var(--primary-green); color: var(--white); padding: 48px 32px; border-radius: 12px; text-align: center; margin-bottom: 48px;">
-          <h2 style="color: white; font-size: 32px; margin-bottom: 16px;">Ready to Get Started?</h2>
+        <section style="background: var(--primary-green); color: var(--white); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-lg); text-align: center; margin-bottom: 48px;">
+          <h2 style="color: white; font-size: 32px; margin-bottom: var(--space-sm);">Ready to Get Started?</h2>
           <p style="font-size: 18px; opacity: 0.95; margin-bottom: 32px;">Begin with the basics or jump straight to building prompts</p>
           <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center;">
             <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green); font-size: 18px; min-width: 250px;">Start Learning →</a>

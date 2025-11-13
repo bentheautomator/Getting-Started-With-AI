@@ -74,16 +74,34 @@
       </aside>
 
       <main class="main-content" id="main-content">
-        <div style="display: inline-block; background: var(--background); padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 16px; color: var(--text-medium);">
+        <div style="display: inline-block; background: var(--background); padding: 6px var(--space-sm); border-radius: var(--radius-xl); font-size: var(--small); margin-bottom: var(--space-sm); color: var(--text-medium);">
           ⏱️ 8 min read
         </div>
         <h1>Frequently Asked Questions</h1>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+        <p style="font-size: var(--heading-4); color: var(--text-medium); margin-bottom: var(--space-lg);">
           Get answers to 70+ common questions about using AI for your pest control business.
         </p>
 
+        <!-- Search Bar -->
+        <div style="margin-bottom: var(--space-md); position: relative;">
+          <input
+            type="text"
+            id="faq-search"
+            placeholder="🔍 Search FAQs by keyword (e.g., CARE, WASP, BAIT, cost, privacy...)"
+            style="width: 100%; padding: 12px 40px 12px 16px; font-size: var(--body); border: 2px solid var(--border-light); border-radius: var(--radius-md); transition: all var(--transition-fast);"
+            aria-label="Search FAQs"
+          >
+          <button
+            id="clear-search"
+            style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 20px; color: var(--text-medium); cursor: pointer; padding: 8px; display: none; transition: color var(--transition-fast);"
+            aria-label="Clear search"
+            title="Clear search"
+          >✕</button>
+          <div id="search-results-count" style="margin-top: 8px; font-size: var(--small); color: var(--text-medium); font-weight: var(--semibold);"></div>
+        </div>
+
         <!-- Filter Buttons -->
-        <div class="filters" style="margin-bottom: 32px;">
+        <div class="filters" style="margin-bottom: var(--space-lg);">
           <button class="filter-btn active" data-filter="all">All Questions</button>
           <button class="filter-btn" data-filter="basic">Basic Understanding</button>
           <button class="filter-btn" data-filter="access">Access & Cost</button>
@@ -307,22 +325,432 @@
           </div>
         </section>
 
-        <!-- Troubleshooting -->
-        <section data-category="troubleshooting" style="margin-top: 48px;">
-          <h2>11. Troubleshooting</h2>
+        <!-- Practical Usage -->
+        <section data-category="practical" style="margin-top: 48px;">
+          <h2>4. Practical Usage</h2>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>The AI's response doesn't match what I asked for</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              What should I use AI for first?
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
-                <p><strong>Quick fixes:</strong></p>
+                <p><strong>Best starting points:</strong></p>
+                <ul>
+                  <li><strong>Appointment reminders:</strong> Text messages confirming service</li>
+                  <li><strong>Review requests:</strong> Follow-up messages after good service</li>
+                  <li><strong>Social media posts:</strong> Seasonal pest prevention tips</li>
+                  <li><strong>Email responses:</strong> Common customer questions</li>
+                </ul>
+                <p>These are low-risk, high-value tasks that give quick wins and build your confidence.</p>
+                <p><strong>Pro tip:</strong> Use the <strong>CARE Framework</strong> (Context, Action, Role, End Format) for these tasks - it's simpler and more intuitive for beginners than WASP.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              How much time will this actually save me?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Realistic time savings:</strong></p>
+                <ul>
+                  <li><strong>Email writing:</strong> 10-15 minutes → 2-3 minutes</li>
+                  <li><strong>Social media post:</strong> 20 minutes → 3 minutes</li>
+                  <li><strong>Service description:</strong> 30 minutes → 5 minutes</li>
+                  <li><strong>Training document:</strong> 2 hours → 30 minutes</li>
+                </ul>
+                <p>Once you're comfortable, you'll save 5-10 hours per week on communication tasks.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I save my favorite prompts for reuse?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Yes! Here's how:</p>
+                <ul>
+                  <li><strong>In a note app:</strong> Keep a "Prompt Library" note with your best templates</li>
+                  <li><strong>ChatGPT Plus:</strong> Save custom GPTs with preset instructions</li>
+                  <li><strong>Claude Projects:</strong> Create projects with saved context</li>
+                  <li><strong>Simple doc:</strong> Word doc or Google Doc with categories</li>
+                </ul>
+                <p>Build a collection of 5-10 go-to prompts for your most common tasks.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quality & Reliability -->
+        <section data-category="quality" style="margin-top: 48px;">
+          <h2>5. Quality & Reliability</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              How do I know if the AI's output is good?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Use the <strong>BAIT Checklist</strong> to validate AI output:</p>
+                <ul>
+                  <li><strong>Be Specific:</strong> Does it include necessary details (dates, service types, etc.)?</li>
+                  <li><strong>Add Context:</strong> Is the background/situation clear?</li>
+                  <li><strong>Include Examples:</strong> Are concrete examples provided when needed?</li>
+                  <li><strong>Tone & Format:</strong> Does it match your business voice and the right format?</li>
+                </ul>
+                <p><strong>Also check:</strong></p>
+                <ul>
+                  <li><strong>Accuracy:</strong> Are the facts correct? (You're the pest expert - verify technical info)</li>
+                  <li><strong>Length:</strong> Right size for the medium (text, email, post)?</li>
+                  <li><strong>Completeness:</strong> Answers the question or solves the problem?</li>
+                </ul>
+                <p>If something feels off, edit it or regenerate with more specific instructions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Will AI make mistakes?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Yes, occasionally. AI can:</p>
+                <ul>
+                  <li><strong>"Hallucinate":</strong> Make up facts that sound real</li>
+                  <li><strong>Miss context:</strong> Not understand industry-specific details</li>
+                  <li><strong>Be outdated:</strong> Training data has a cutoff date</li>
+                  <li><strong>Misinterpret:</strong> Unclear prompts lead to wrong output</li>
+                </ul>
+                <p><strong>Solution:</strong> Always review before sending. You're the quality control - AI is the assistant, not the decision maker.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I trust AI for customer-facing content?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Yes, with review:</strong></p>
+                <ul>
+                  <li><strong>Do use for:</strong> First drafts, structure, tone suggestions</li>
+                  <li><strong>Always verify:</strong> Prices, guarantees, service details, local regulations</li>
+                  <li><strong>Add your touch:</strong> Personalize with specific customer details</li>
+                  <li><strong>Read it aloud:</strong> Make sure it sounds natural</li>
+                </ul>
+                <p>Think of AI like spell-check - helpful tool, but you're still responsible for the final message.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comparisons -->
+        <section data-category="comparison" style="margin-top: 48px;">
+          <h2>6. Comparisons</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              ChatGPT vs Claude - which is better?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Both are great! Key differences:</strong></p>
+                <p><strong>ChatGPT (OpenAI):</strong></p>
+                <ul>
+                  <li>More popular, larger community</li>
+                  <li>Better for quick, snappy content</li>
+                  <li>Free version very capable</li>
+                  <li>Plugins available (paid)</li>
+                </ul>
+                <p><strong>Claude (Anthropic):</strong></p>
+                <ul>
+                  <li>Better for longer, detailed content</li>
+                  <li>More "thoughtful" responses</li>
+                  <li>Can handle very long documents</li>
+                  <li>Good at following complex instructions</li>
+                </ul>
+                <p><strong>Recommendation:</strong> Try both free versions for a week. Pick whichever feels more natural.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Is the paid version worth it?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Worth it if:</strong></p>
+                <ul>
+                  <li>You use AI daily (multiple times per day)</li>
+                  <li>You hit the free tier limits regularly</li>
+                  <li>You need faster responses</li>
+                  <li>You want priority access during busy times</li>
+                  <li>You need advanced features (plugins, longer context)</li>
+                </ul>
+                <p><strong>Not worth it if:</strong> You only use it 2-3 times per week. Start free, upgrade when you're using it enough to justify $20/month.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              What about Google Gemini, Microsoft Copilot, etc.?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>They all work! The fundamentals (CARE/WASP framework) apply to any AI tool. Differences are minor:</p>
+                <ul>
+                  <li><strong>Google Gemini:</strong> Good if you're already in Google Workspace</li>
+                  <li><strong>Microsoft Copilot:</strong> Good if you use Microsoft 365</li>
+                  <li><strong>Others:</strong> Jasper, Copy.ai (marketing-focused, more expensive)</li>
+                </ul>
+                <p><strong>Best approach:</strong> Start with ChatGPT or Claude (most popular, most resources), then explore others if curious.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Techniques -->
+        <section data-category="techniques" style="margin-top: 48px;">
+          <h2>7. Advanced Techniques</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              What if I need multiple versions of the same content?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Just ask! Add to your prompt:</p>
+                <ul>
+                  <li>"Give me 3 different versions"</li>
+                  <li>"One formal, one casual, one funny"</li>
+                  <li>"Short version (50 words) and long version (200 words)"</li>
+                  <li>"A/B test variations with different hooks"</li>
+                </ul>
+                <p><strong>Example:</strong> "Write 3 different Facebook post versions about mosquito season - one emphasizing family safety, one emphasizing savings, one emphasizing convenience."</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I feed AI my existing content to match my style?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Yes! This is very effective:</p>
                 <ol>
-                  <li><strong>Check your WASP:</strong> Did you include all four parts (Who, Action, Situation, Pattern)?</li>
+                  <li>Paste 2-3 examples of your best emails/posts</li>
+                  <li>Say: "Here are examples of my writing style. Write a new [email/post] about [topic] in this same style."</li>
+                  <li>AI will match your tone, length, and structure</li>
+                </ol>
+                <p><strong>Pro tip:</strong> Save your best examples in a doc. Use them as templates whenever you need AI to sound like you.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              How do I get AI to write like I'm talking to a friend, not a robot?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Make it conversational:</strong></p>
+                <ul>
+                  <li>Add: "Write like you're talking to a neighbor"</li>
+                  <li>Or: "Casual, friendly tone - like texting a friend"</li>
+                  <li>Or: "Avoid corporate speak and jargon"</li>
+                  <li>Try: "Use contractions (we're, don't, it's)"</li>
+                </ul>
+                <p><strong>Example:</strong> Instead of "We appreciate your business," AI will write "Thanks for choosing us!"</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skepticism -->
+        <section data-category="skepticism" style="margin-top: 48px;">
+          <h2>8. Addressing Skepticism</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Isn't this just a fad that will go away?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>No. AI is like email or smartphones - it's not going away. Major companies (Google, Microsoft, Apple) are integrating it into everything. Within 2-3 years, AI will be built into all business software you use.</p>
+                <p><strong>Reality check:</strong> Competitors who learn this now will be faster and more efficient. You don't need to be an expert, but basic AI literacy is becoming a business necessity.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Doesn't using AI make my content less authentic?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p>Not if you review and personalize it. Think about it this way:</p>
+                <ul>
+                  <li><strong>Using spell-check doesn't make writing less authentic</strong></li>
+                  <li><strong>Using email templates doesn't make communication less genuine</strong></li>
+                  <li><strong>Using calculators doesn't make math less valid</strong></li>
+                </ul>
+                <p>AI is a tool. <strong>Your expertise, judgment, and personal touch make it authentic.</strong> You're still writing your message - just faster.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              I'm not tech-savvy. Is this too complicated for me?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>If you can text, you can use AI.</strong> Seriously - it's just typing what you want. No coding, no special skills.</p>
+                <p><strong>Here's all you need to know:</strong></p>
+                <ol>
+                  <li>Go to chat.openai.com or claude.ai</li>
+                  <li>Type what you want (like texting)</li>
+                  <li>Hit enter</li>
+                  <li>Get result, copy and use it</li>
+                </ol>
+                <p>The CARE and WASP frameworks just help you organize your thoughts. You don't need to be technical.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Business & Legal -->
+        <section data-category="business" style="margin-top: 48px;">
+          <h2>9. Business & Legal</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Who owns the content AI creates?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>You do.</strong> Both OpenAI and Anthropic's terms state that you own the output AI generates for you. You can:</p>
+                <ul>
+                  <li>Use it commercially</li>
+                  <li>Modify it</li>
+                  <li>Publish it</li>
+                  <li>Claim it as your own</li>
+                </ul>
+                <p><strong>Caveat:</strong> If multiple people use the same prompt, they'll get similar (but not identical) responses. So AI won't create something 100% unique.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Can I use AI for contracts, legal notices, or compliance documents?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>NO.</strong> Do not use AI for legal documents without lawyer review. AI can:</p>
+                <ul>
+                  <li>Make up regulations that don't exist</li>
+                  <li>Miss state-specific requirements</li>
+                  <li>Use outdated information</li>
+                  <li>Create liability</li>
+                </ul>
+                <p><strong>OK to use:</strong> First drafts of routine terms (cancellation policy, service descriptions), but always have your lawyer review.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Do I need to tell customers I used AI?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>No legal requirement for general business communications.</strong> You don't disclose when you use:</p>
+                <ul>
+                  <li>Email templates</li>
+                  <li>Spell check</li>
+                  <li>Grammar tools</li>
+                  <li>Copy-paste from previous emails</li>
+                </ul>
+                <p>AI is the same - it's a writing tool. However, <strong>do disclose if:</strong></p>
+                <ul>
+                  <li>Your industry has specific regulations</li>
+                  <li>Customer explicitly asks</li>
+                  <li>You're creating AI-generated images or videos (transparency is good here)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              What about employee AI usage - should I create a policy?
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Good idea! Simple policy template:</strong></p>
+                <ul>
+                  <li><strong>Allowed:</strong> Customer communications, marketing content, training materials</li>
+                  <li><strong>Must review:</strong> All AI output before sending to customers</li>
+                  <li><strong>Never share:</strong> Customer personal info, payment details, proprietary business info</li>
+                  <li><strong>Get approval for:</strong> Legal documents, contracts, compliance materials</li>
+                </ul>
+                <p>Keep it simple - one-page guidelines focused on data privacy and quality control.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section data-category="troubleshooting" style="margin-top: 48px;">
+          <h2>10. Troubleshooting</h2>
+
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              The AI's response doesn't match what I asked for
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Quick fixes using CARE or WASP:</strong></p>
+                <ol>
+                  <li><strong>Check your framework:</strong>
+                    <ul>
+                      <li><strong>CARE:</strong> Context, Action, Role, End Format - all present?</li>
+                      <li><strong>WASP:</strong> Who, Action, Situation, Pattern - all four parts?</li>
+                    </ul>
+                  </li>
                   <li><strong>Be more specific:</strong> Instead of "write an email," say "write a 150-word email..."</li>
                   <li><strong>Add examples:</strong> Show the AI what style you want</li>
+                  <li><strong>Apply BAIT:</strong> Be Specific, Add Context, Include Examples, Tone & Format</li>
                   <li><strong>Try again:</strong> Click "regenerate" or rephrase your prompt slightly</li>
                 </ol>
                 <p><strong>Example fix:</strong></p>
@@ -334,14 +762,14 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>The AI response is too long/short</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              The AI response is too long/short
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
-                <p>Add specific length requirements to your Pattern (P):</p>
+                <p>Add specific length requirements to your <strong>Pattern (WASP)</strong> or <strong>End Format (CARE)</strong>:</p>
                 <ul>
                   <li><strong>For text messages:</strong> "Under 160 characters"</li>
                   <li><strong>For emails:</strong> "Under 200 words" or "3 short paragraphs"</li>
@@ -353,10 +781,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>The tone doesn't sound like me/my business</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              The tone doesn't sound like me/my business
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -371,10 +799,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>The AI included wrong information</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              The AI included wrong information
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -390,10 +818,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>I'm getting an error or "I can't help with that"</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              I'm getting an error or "I can't help with that"
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -408,10 +836,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>Every response is different - how do I get consistency?</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              Every response is different - how do I get consistency?
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -427,10 +855,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>How do I make the AI continue/add more?</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              How do I make the AI continue/add more?
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -447,10 +875,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>The output looks weird (formatting issues)</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              The output looks weird (formatting issues)
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -466,18 +894,19 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>My prompt is too long - how do I simplify?</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              My prompt is too long - how do I simplify?
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
                 <p>Good prompts can be long! But if yours feels overwhelming:</p>
                 <ol>
-                  <li><strong>Focus on WASP essentials:</strong> Just need Who, Action, Situation, Pattern - everything else is optional</li>
+                  <li><strong>Try CARE instead of WASP:</strong> CARE (Context, Action, Role, End Format) is often simpler and shorter</li>
+                  <li><strong>Focus on framework essentials:</strong> Just need the 4 core components - everything else is optional</li>
                   <li><strong>Remove redundancy:</strong> Don't explain the same thing twice</li>
-                  <li><strong>Use bullets:</strong> Instead of long paragraphs, use bullet points for Situation details</li>
+                  <li><strong>Use bullets:</strong> Instead of long paragraphs, use bullet points for details</li>
                   <li><strong>Break into steps:</strong> For complex tasks, do it in 2-3 separate prompts</li>
                 </ol>
                 <p><strong>Example:</strong> First prompt creates outline, second prompt writes each section.</p>
@@ -485,10 +914,10 @@
             </div>
           </div>
 
-          <div class="accordion-item">
-            <button class="accordion-button">
-              <span class="accordion-icon">❓</span>
-              <span>I don't know what to ask - where do I start?</span>
+          <div class="accordion">
+            <button class="accordion-header" aria-expanded="false">
+              I don't know what to ask - where do I start?
+              <span class="accordion-icon">▼</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-body">
@@ -506,12 +935,12 @@
         </section>
 
         <!-- Call to Action -->
-        <section style="background: var(--primary-green); color: var(--white); padding: 48px 32px; border-radius: 12px; text-align: center; margin-top: 64px; margin-bottom: 48px;">
-          <h2 style="color: white; margin-bottom: 16px;">Still Have Questions?</h2>
-          <p style="opacity: 0.95; margin-bottom: 32px; font-size: 18px;">Try our interactive Prompt Builder or browse 32 examples</p>
+        <section style="background: var(--primary-green); color: var(--white); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-lg); text-align: center; margin-top: var(--space-xxl); margin-bottom: var(--space-xl);">
+          <h2 style="color: white; margin-bottom: var(--space-sm);">Still Have Questions?</h2>
+          <p style="opacity: 0.95; margin-bottom: var(--space-lg); font-size: var(--heading-4);">Try our interactive Prompt Builder or browse 32 examples</p>
           <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center;">
-            <a href="prompt-builder.html" class="btn btn-primary" style="background: white; color: var(--primary-green); font-size: 18px; min-width: 250px;">Try Prompt Builder →</a>
-            <a href="examples.html" class="btn btn-secondary" style="background: transparent; border: 2px solid white; color: white; font-size: 18px; min-width: 250px;">Browse Examples →</a>
+            <a href="prompt-builder.html" class="btn btn-primary" style="background: white; color: var(--primary-green); font-size: var(--heading-4); min-width: 250px;">Try Prompt Builder →</a>
+            <a href="examples.html" class="btn btn-secondary" style="background: transparent; border: 2px solid white; color: white; font-size: var(--heading-4); min-width: 250px;">Browse Examples →</a>
           </div>
         </section>
       </main>
@@ -522,7 +951,7 @@
         <div class="footer-content">
           <div class="footer-section">
             <h4>About This Guide</h4>
-            <p style="font-size: 14px;">An interactive learning manual teaching pest control professionals how to effectively use AI tools through industry-specific examples.</p>
+            <p style="font-size: var(--small);">An interactive learning manual teaching pest control professionals how to effectively use AI tools through industry-specific examples.</p>
           </div>
           <div class="footer-section">
             <h4>Quick Links</h4>
@@ -574,22 +1003,115 @@
     // Mark this section as visited
     Storage.markVisited('faq');
 
-    // Update filter functionality for FAQ categories
+    // Search functionality
+    const searchInput = document.getElementById('faq-search');
+    const searchResultsCount = document.getElementById('search-results-count');
+    const clearBtn = document.getElementById('clear-search');
+    let currentCategoryFilter = 'all';
+
+    function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      let visibleAccordions = 0;
+      let totalAccordions = 0;
+
+      // Show/hide clear button
+      clearBtn.style.display = searchInput.value.length > 0 ? 'block' : 'none';
+
+      // Get all sections and accordions
+      document.querySelectorAll('section[data-category]').forEach(section => {
+        const accordions = section.querySelectorAll('.accordion');
+        let sectionHasVisibleAccordion = false;
+
+        accordions.forEach(accordion => {
+          totalAccordions++;
+          const header = accordion.querySelector('.accordion-header');
+          const body = accordion.querySelector('.accordion-body');
+          const headerText = header ? header.textContent.toLowerCase() : '';
+          const bodyText = body ? body.textContent.toLowerCase() : '';
+
+          // Check if accordion matches search term
+          const matchesSearch = searchTerm === '' ||
+                                headerText.includes(searchTerm) ||
+                                bodyText.includes(searchTerm);
+
+          // Check if accordion matches category filter
+          const matchesCategory = currentCategoryFilter === 'all' ||
+                                 section.dataset.category === currentCategoryFilter;
+
+          // Show/hide accordion based on both search and category
+          if (matchesSearch && matchesCategory) {
+            accordion.style.display = 'block';
+            sectionHasVisibleAccordion = true;
+            visibleAccordions++;
+          } else {
+            accordion.style.display = 'none';
+          }
+        });
+
+        // Show/hide entire section based on whether it has visible accordions
+        if (sectionHasVisibleAccordion) {
+          section.style.display = 'block';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+
+      // Update results count
+      if (searchTerm === '') {
+        searchResultsCount.textContent = currentCategoryFilter === 'all'
+          ? `Showing all ${totalAccordions} questions`
+          : `Showing ${visibleAccordions} questions in this category`;
+      } else {
+        searchResultsCount.textContent = `Found ${visibleAccordions} matching question${visibleAccordions !== 1 ? 's' : ''}`;
+        if (visibleAccordions === 0) {
+          searchResultsCount.innerHTML = '<span style="color: var(--warning-orange);">No matches found. Try different keywords like "CARE", "WASP", "BAIT", "cost", "privacy"</span>';
+        }
+      }
+
+      // Highlight search input if active
+      if (searchTerm !== '') {
+        searchInput.style.borderColor = 'var(--primary-green)';
+        searchInput.style.boxShadow = '0 0 0 3px rgba(45, 80, 22, 0.1)';
+      } else {
+        searchInput.style.borderColor = 'var(--border-light)';
+        searchInput.style.boxShadow = 'none';
+      }
+    }
+
+    // Search on input
+    searchInput.addEventListener('input', performSearch);
+
+    // Clear search
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      performSearch();
+    });
+
+    // Clear button hover effect
+    clearBtn.addEventListener('mouseenter', () => {
+      clearBtn.style.color = 'var(--error-red)';
+    });
+    clearBtn.addEventListener('mouseleave', () => {
+      clearBtn.style.color = 'var(--text-medium)';
+    });
+
+    // Category filter functionality
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
+        currentCategoryFilter = filter;
+
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
-        document.querySelectorAll('section[data-category]').forEach(section => {
-          if (filter === 'all' || section.dataset.category === filter) {
-            section.style.display = 'block';
-          } else {
-            section.style.display = 'none';
-          }
-        });
+        // Re-run search with new category filter
+        performSearch();
       });
     });
+
+    // Initial count
+    performSearch();
   </script>
 </body>
 </html>

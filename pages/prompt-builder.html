@@ -18,7 +18,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-bottom: 48px;
+      margin-bottom: var(--space-xl);
     }
     
     @media (max-width: 768px) {
@@ -29,19 +29,19 @@
     
     .builder-section {
       background: white;
-      padding: 24px;
-      border-radius: 12px;
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
       border: 2px solid var(--border-light);
     }
     
     .builder-section h3 {
       margin-top: 0;
-      margin-bottom: 16px;
+      margin-bottom: var(--space-sm);
       color: var(--primary-green);
     }
     
     .form-group {
-      margin-bottom: 24px;
+      margin-bottom: var(--space-md);
     }
     
     .form-group label {
@@ -49,7 +49,7 @@
       font-weight: 600;
       margin-bottom: 8px;
       color: var(--text-dark);
-      font-size: 14px;
+      font-size: var(--small);
     }
     
     .form-group .label-helper {
@@ -63,11 +63,11 @@
     .form-group textarea,
     .form-group select {
       width: 100%;
-      padding: 12px;
+      padding: var(--space-xs-plus);
       border: 2px solid var(--border-light);
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 14px;
+      font-size: var(--small);
       transition: border-color 0.2s;
     }
     
@@ -99,12 +99,12 @@
     
     .preview-box {
       background: var(--background);
-      padding: 20px;
-      border-radius: 8px;
+      padding: var(--space-sm-plus);
+      border-radius: var(--radius-md);
       border: 2px solid var(--border-light);
       min-height: 200px;
       font-family: monospace;
-      font-size: 13px;
+      font-size: var(--small);
       line-height: 1.6;
       white-space: pre-wrap;
       word-wrap: break-word;
@@ -121,16 +121,16 @@
     }
     
     .bait-validation {
-      margin-top: 24px;
-      padding: 16px;
+      margin-top: var(--space-md);
+      padding: var(--space-sm);
       background: var(--background);
-      border-radius: 8px;
+      border-radius: var(--radius-md);
     }
     
     .bait-validation h4 {
       margin-top: 0;
       margin-bottom: 12px;
-      font-size: 14px;
+      font-size: var(--small);
       color: var(--text-dark);
     }
     
@@ -156,7 +156,7 @@
     }
     
     .bait-item label {
-      font-size: 13px;
+      font-size: var(--small);
       color: var(--text-dark);
       cursor: pointer;
       flex: 1;
@@ -165,7 +165,7 @@
     .action-buttons {
       display: flex;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: var(--space-md);
       flex-wrap: wrap;
     }
     
@@ -175,10 +175,10 @@
     
     .saved-prompt-item {
       background: white;
-      padding: 20px;
-      border-radius: 8px;
+      padding: var(--space-sm-plus);
+      border-radius: var(--radius-md);
       border: 2px solid var(--border-light);
-      margin-bottom: 16px;
+      margin-bottom: var(--space-sm);
     }
     
     .saved-prompt-header {
@@ -195,11 +195,11 @@
     
     .saved-prompt-text {
       font-family: monospace;
-      font-size: 13px;
+      font-size: var(--small);
       line-height: 1.6;
       color: var(--text-dark);
       background: var(--background);
-      padding: 12px;
+      padding: var(--space-xs-plus);
       border-radius: 6px;
       margin-bottom: 12px;
       white-space: pre-wrap;
@@ -212,7 +212,7 @@
     }
     
     .scenario-selector {
-      margin-bottom: 24px;
+      margin-bottom: var(--space-md);
     }
     
     .scenario-grid {
@@ -226,11 +226,11 @@
       padding: 12px 16px;
       border: 2px solid var(--border-light);
       background: white;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       text-align: left;
       cursor: pointer;
       transition: all 0.2s;
-      font-size: 13px;
+      font-size: var(--small);
     }
     
     .scenario-btn:hover {
@@ -254,15 +254,15 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: var(--space-md);
     }
 
     .framework-toggle-btn {
-      padding: 8px 16px;
+      padding: var(--space-xs) var(--space-sm);
       border: 2px solid var(--border-light);
       background: white;
-      border-radius: 20px;
-      font-size: 14px;
+      border-radius: var(--radius-xl);
+      font-size: var(--small);
       cursor: pointer;
       transition: all 0.2s;
       font-weight: 500;
@@ -280,12 +280,12 @@
     }
 
     .framework-description {
-      font-size: 14px;
+      font-size: var(--small);
       color: var(--text-medium);
-      margin-bottom: 24px;
-      padding: 12px;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs-plus);
       background: var(--background);
-      border-radius: 8px;
+      border-radius: var(--radius-md);
     }
   </style>
 </head>
@@ -346,14 +346,14 @@
 
       <main class="main-content" id="main-content">
         <h1>Interactive Prompt Builder</h1>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+        <p style="font-size: var(--heading-4); color: var(--text-medium); margin-bottom: var(--space-lg);">
           Build professional AI prompts step-by-step using the CARE or WASP framework. Your prompt updates in real-time as you type.
         </p>
 
         <!-- Scenario Selector -->
         <section class="scenario-selector">
           <h2>Start with a Scenario (Optional)</h2>
-          <p style="color: var(--text-medium); margin-bottom: 16px;">Choose a common scenario to get started quickly, or build from scratch below.</p>
+          <p style="color: var(--text-medium); margin-bottom: var(--space-sm);">Choose a common scenario to get started quickly, or build from scratch below.</p>
           
           <div class="scenario-grid">
             <button class="scenario-btn" onclick="loadScenario('appointment')">
@@ -386,7 +386,7 @@
         <hr style="margin: 48px 0; border: none; border-top: 2px solid var(--border-light);">
 
         <!-- Framework Selection -->
-        <section style="margin-bottom: 32px;">
+        <section style="margin-bottom: var(--space-lg);">
           <h2>Choose Your Framework</h2>
           <div class="framework-toggle">
             <button class="framework-toggle-btn active" data-framework="care" onclick="switchBuilderFramework('care')">🎯 CARE Format</button>
@@ -507,12 +507,12 @@
         </section>
 
         <!-- Help Section -->
-        <section style="background: var(--background); padding: 32px; border-radius: 12px; margin-bottom: 48px;">
+        <section style="background: var(--background); padding: var(--space-lg); border-radius: var(--radius-lg); margin-bottom: var(--space-xl);">
           <h2>Need Help?</h2>
           <div class="grid grid-2">
             <div>
               <h3 style="font-size: 16px; margin-bottom: 12px;">📖 Review the Frameworks</h3>
-              <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 12px;">
+              <p style="font-size: var(--small); color: var(--text-medium); margin-bottom: 12px;">
                 Not sure what to put in each field? Review the complete CARE and WASP frameworks with examples.
               </p>
               <a href="care-framework.html" class="btn btn-secondary">Learn CARE →</a>
@@ -520,7 +520,7 @@
             </div>
             <div>
               <h3 style="font-size: 16px; margin-bottom: 12px;">💡 Browse Examples</h3>
-              <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 12px;">
+              <p style="font-size: var(--small); color: var(--text-medium); margin-bottom: 12px;">
                 See 32 complete examples you can copy and customize for your needs.
               </p>
               <a href="examples.html" class="btn btn-secondary">View Examples →</a>
@@ -531,12 +531,12 @@
         <!-- Saved Prompts Section -->
         <section class="saved-prompts">
           <h2>💾 My Saved Prompts</h2>
-          <p style="color: var(--text-medium); margin-bottom: 24px;">
+          <p style="color: var(--text-medium); margin-bottom: var(--space-md);">
             Your saved prompts are stored locally in your browser. Export them to keep a backup.
           </p>
           
           <div id="saved-prompts-list">
-            <div style="text-align: center; padding: 48px 20px; color: var(--text-light);">
+            <div style="text-align: center; padding: var(--space-xl) var(--space-sm-plus); color: var(--text-light);">
               <p>No saved prompts yet. Create and save your first prompt above!</p>
             </div>
           </div>
@@ -549,7 +549,7 @@
         <div class="footer-content">
           <div class="footer-section">
             <h4>About</h4>
-            <p style="font-size: 14px;">Interactive AI prompting guide for pest control professionals.</p>
+            <p style="font-size: var(--small);">Interactive AI prompting guide for pest control professionals.</p>
           </div>
         </div>
         <div class="footer-bottom">
@@ -915,7 +915,7 @@
       const prompts = data.savedPrompts || [];
       
       if (prompts.length === 0) {
-        container.innerHTML = '<div style="text-align: center; padding: 48px 20px; color: var(--text-light);"><p>No saved prompts yet. Create and save your first prompt above!</p></div>';
+        container.innerHTML = '<div style="text-align: center; padding: var(--space-xl) var(--space-sm-plus); color: var(--text-light);"><p>No saved prompts yet. Create and save your first prompt above!</p></div>';
         return;
       }
       

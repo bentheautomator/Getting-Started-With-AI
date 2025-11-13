@@ -100,8 +100,22 @@ const Storage = {
   getCompletionPercentage() {
     const progress = this.getProgress();
     const totalSections = 11; // home, getting-started, care-framework, wasp-framework, bait-checklist, examples, prompt-builder, use-cases, quick-reference, faq, resources
-    const visited = (progress.sectionsVisited || []).length;
-    return Math.round((visited / totalSections) * 100);
+
+    // Valid section IDs
+    const validSections = ['home', 'getting-started', 'care-framework', 'wasp-framework', 'bait-checklist', 'examples', 'prompt-builder', 'use-cases', 'quick-reference', 'faq', 'resources'];
+
+    // Filter out any invalid or old section IDs (like 'pest-framework' from before rename)
+    const validVisited = (progress.sectionsVisited || []).filter(id => validSections.includes(id));
+
+    // Update storage if we filtered out invalid IDs
+    if (validVisited.length !== (progress.sectionsVisited || []).length) {
+      progress.sectionsVisited = validVisited;
+      this.updateProgress(progress);
+    }
+
+    // Calculate percentage and cap at 100%
+    const percentage = Math.round((validVisited.length / totalSections) * 100);
+    return Math.min(percentage, 100);
   },
 
   // Export data
