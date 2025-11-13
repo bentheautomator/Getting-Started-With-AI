@@ -297,6 +297,150 @@
       background: var(--accent-gold);
       border-color: var(--accent-gold);
     }
+
+    /* Framework Toggle - styles now in components.css */
+    .framework-selector-container {
+      margin-bottom: 32px;
+    }
+
+    .framework-selector-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .framework-selector-label {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .framework-description {
+      font-size: 14px;
+      color: var(--text-medium);
+      margin: 0;
+    }
+
+    /* CARE Breakdown */
+    .care-breakdown {
+      margin-bottom: 20px;
+    }
+
+    .care-breakdown h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .care-box {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      border-left: 4px solid;
+    }
+
+    .care-context {
+      background: rgba(255, 193, 7, 0.1);
+      border-color: #FFC107;
+    }
+
+    .care-action {
+      background: rgba(33, 150, 243, 0.1);
+      border-color: #2196F3;
+    }
+
+    .care-role {
+      background: rgba(76, 175, 80, 0.1);
+      border-color: #4CAF50;
+    }
+
+    .care-end-format {
+      background: rgba(156, 39, 176, 0.1);
+      border-color: #9C27B0;
+    }
+
+    .care-label {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* BAIT Checklist Visual */
+    .bait-checklist-visual {
+      margin-bottom: 20px;
+    }
+
+    .bait-checklist-visual h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .bait-item-enhanced {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: white;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .bait-letter {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--primary-green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .bait-content-enhanced {
+      flex: 1;
+    }
+
+    .bait-title {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: var(--text-dark);
+    }
+
+    .bait-description {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: var(--text-medium);
+    }
+
+    .bait-example-box {
+      background: var(--background);
+      padding: 12px;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary-green);
+    }
+
+    .bait-example-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .bait-example-text {
+      font-size: 13px;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
     
     .stats-bar {
       display: flex;
@@ -332,7 +476,14 @@
     <header class="site-header">
       <div class="header-content">
         <a href="../index.html" class="site-logo">🎯 CARE & BAIT</a>
-        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+        <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
+          <div class="font-size-toggle" aria-label="Font size control">
+            <button class="font-size-btn" data-size="small" aria-label="Small text" title="Small">S</button>
+            <button class="font-size-btn active" data-size="medium" aria-label="Medium text" title="Medium">M</button>
+            <button class="font-size-btn" data-size="large" aria-label="Large text" title="Large">L</button>
+          </div>
+          <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+        </div>
       </div>
     </header>
     
@@ -376,9 +527,24 @@
 
       <main class="main-content" id="main-content">
         <h1>Example Prompt Library</h1>
-        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
+        <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 16px;">
           32 ready-to-use prompts for pest control businesses. Copy, customize, and use immediately.
         </p>
+
+        <!-- Framework Selector -->
+        <div class="framework-selector-container">
+          <div class="framework-selector-header">
+            <span class="framework-selector-label">View examples in:</span>
+            <div class="framework-toggle">
+              <button class="framework-toggle-btn active" data-framework="care">🎯 CARE Format</button>
+              <button class="framework-toggle-btn" data-framework="wasp">🐝 WASP Format</button>
+              <button class="framework-toggle-btn" data-framework="bait">✓ BAIT Checklist</button>
+            </div>
+          </div>
+          <p class="framework-description">
+            <span id="framework-description">CARE: Context → Action → Role → End Format</span>
+          </p>
+        </div>
 
         <!-- Stats Bar -->
         <div class="stats-bar">
@@ -408,7 +574,7 @@
           </div>
           <div class="search-box">
             <input type="text" id="example-search" placeholder="Search examples..." aria-label="Search examples">
-            <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+            <button class="btn btn-secondary" id="clear-search-btn">Clear</button>
           </div>
         </div>
 
@@ -435,14 +601,21 @@
   </div>
 
   <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- Prevent main.js from initializing generic filters - this page has custom logic -->
+  <script>
+    window.skipFilterInit = true;
+  </script>
+
   <script src="../js/storage.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/search.js"></script>
   <script src="../js/progress.js"></script>
   <script src="../js/copy-clipboard.js"></script>
   <script src="../js/modern-interactions.js"></script>
+  <script src="../js/font-size-control.js"></script>
   <script src="../js/main.js"></script>
-  
+
   <script>
     // Example data
     const examples = [
@@ -1032,6 +1205,7 @@
     // Initialize
     let currentFilter = 'all';
     let searchQuery = '';
+    let currentFramework = 'care'; // Default to CARE framework
 
     function renderExamples() {
       const container = document.getElementById('examples-container');
@@ -1070,7 +1244,7 @@
               </div>
             </div>
             <div class="example-actions">
-              <button class="favorite-btn" onclick="toggleFavorite('${example.id}')" title="Bookmark">
+              <button class="favorite-btn toggle-favorite-btn" data-example-id="${example.id}" title="Bookmark">
                 ${isFavorited(example.id) ? '⭐' : '☆'}
               </button>
             </div>
@@ -1078,30 +1252,14 @@
 
           <p class="example-description">${example.description}</p>
 
-          <div class="wasp-breakdown">
-            <h4>WASP Breakdown:</h4>
-            <div class="wasp-component wasp-who">
-              <div class="wasp-label">Who (Role)</div>
-              ${example.wasp.who}
-            </div>
-            <div class="wasp-component wasp-action">
-              <div class="wasp-label">Action (Task)</div>
-              ${example.wasp.action}
-            </div>
-            <div class="wasp-component wasp-situation">
-              <div class="wasp-label">Situation (Context)</div>
-              ${example.wasp.situation}
-            </div>
-            <div class="wasp-component wasp-pattern">
-              <div class="wasp-label">Pattern (Style)</div>
-              ${example.wasp.pattern}
-            </div>
-          </div>
+          ${currentFramework === 'care' ? renderCareBreakdown(example) : ''}
+          ${currentFramework === 'wasp' ? renderWaspBreakdown(example) : ''}
+          ${currentFramework === 'bait' ? renderBaitChecklist(example) : ''}
 
           <div class="full-prompt">
             <h4>Full Prompt (Copy & Use):</h4>
             <div class="prompt-text">${example.fullPrompt}</div>
-            <button class="btn btn-primary" onclick="copyToClipboard(\`${example.fullPrompt.replace(/`/g, '\\`')}\`, this)" style="margin-top: 12px;">
+            <button class="btn btn-primary copy-prompt-btn" data-prompt-id="${example.id}" style="margin-top: 12px;">
               📋 Copy Prompt
             </button>
           </div>
@@ -1119,14 +1277,45 @@
           </div>
 
           <div class="related-examples">
-            <strong>Related Examples:</strong> 
+            <strong>Related Examples:</strong>
             ${example.related.map(id => {
               const relatedEx = examples.find(ex => ex.id === id);
-              return relatedEx ? `<a href="#${id}" onclick="scrollToExample('${id}')">${relatedEx.title}</a>` : '';
+              return relatedEx ? `<a href="#${id}" class="scroll-to-example" data-scroll-id="${id}">${relatedEx.title}</a>` : '';
             }).join('')}
           </div>
         </div>
       `).join('');
+
+      // Attach event listeners to dynamically created buttons
+      setTimeout(() => {
+        // Copy prompt buttons
+        document.querySelectorAll('.copy-prompt-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const promptId = this.dataset.promptId;
+            const example = examples.find(ex => ex.id === promptId);
+            if (example) {
+              copyToClipboard(example.fullPrompt, this);
+            }
+          });
+        });
+
+        // Favorite toggle buttons
+        document.querySelectorAll('.toggle-favorite-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const exampleId = this.dataset.exampleId;
+            toggleFavorite(exampleId);
+          });
+        });
+
+        // Scroll to example links
+        document.querySelectorAll('.scroll-to-example').forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const scrollId = this.dataset.scrollId;
+            scrollToExample(scrollId);
+          });
+        });
+      }, 0);
     }
 
     // Filter handling
@@ -1145,10 +1334,172 @@
       renderExamples();
     });
 
+    document.getElementById('clear-search-btn').addEventListener('click', () => {
+      clearSearch();
+    });
+
     function clearSearch() {
       document.getElementById('example-search').value = '';
       searchQuery = '';
       renderExamples();
+    }
+
+    // Framework switching
+    function switchFramework(framework) {
+      currentFramework = framework;
+
+      // Update button states
+      document.querySelectorAll('.framework-toggle-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.framework === framework) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Update description text
+      const descriptions = {
+        care: 'CARE: Context → Action → Role → End Format',
+        wasp: 'WASP: Who → Action → Situation → Pattern',
+        bait: 'BAIT: Validation checklist showing how this example demonstrates good prompting principles'
+      };
+      document.getElementById('framework-description').textContent = descriptions[framework];
+
+      // Re-render examples with new framework
+      renderExamples();
+    }
+
+    // Framework rendering helpers
+    function renderWaspBreakdown(example) {
+      return `
+        <div class="wasp-breakdown">
+          <h4>WASP Breakdown:</h4>
+          <div class="wasp-component wasp-who">
+            <div class="wasp-label">Who (Role)</div>
+            ${example.wasp.who}
+          </div>
+          <div class="wasp-component wasp-action">
+            <div class="wasp-label">Action (Task)</div>
+            ${example.wasp.action}
+          </div>
+          <div class="wasp-component wasp-situation">
+            <div class="wasp-label">Situation (Context)</div>
+            ${example.wasp.situation}
+          </div>
+          <div class="wasp-component wasp-pattern">
+            <div class="wasp-label">Pattern (Style)</div>
+            ${example.wasp.pattern}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCareBreakdown(example) {
+      return `
+        <div class="care-breakdown">
+          <h4>CARE Breakdown:</h4>
+          <div class="care-box care-context">
+            <div class="care-label">Context (Background)</div>
+            ${example.wasp.situation}
+          </div>
+          <div class="care-box care-action">
+            <div class="care-label">Action (Task)</div>
+            ${example.wasp.action}
+          </div>
+          <div class="care-box care-role">
+            <div class="care-label">Role (Who)</div>
+            ${example.wasp.who}
+          </div>
+          <div class="care-box care-end-format">
+            <div class="care-label">End Format (Style)</div>
+            ${example.wasp.pattern}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBaitChecklist(example) {
+      // Analyze the example to generate BAIT validation
+      const prompt = example.fullPrompt;
+
+      // Extract BAIT elements from the prompt
+      const hasSpecifics = example.wasp.situation.length > 20 || example.wasp.pattern.length > 20;
+      const hasContext = example.wasp.situation.length > 0;
+      const hasExamples = prompt.includes('like') || prompt.includes('such as') || prompt.includes('example');
+      const hasTone = example.wasp.pattern.toLowerCase().includes('tone') ||
+                      example.wasp.pattern.toLowerCase().includes('professional') ||
+                      example.wasp.pattern.toLowerCase().includes('friendly') ||
+                      example.wasp.pattern.toLowerCase().includes('casual');
+      const hasFormat = example.wasp.pattern.toLowerCase().includes('format') ||
+                        example.wasp.pattern.toLowerCase().includes('characters') ||
+                        example.wasp.pattern.toLowerCase().includes('words') ||
+                        example.wasp.pattern.toLowerCase().includes('bullet') ||
+                        example.wasp.pattern.toLowerCase().includes('list');
+
+      return `
+        <div class="bait-checklist-visual">
+          <h4>BAIT Validation Checklist:</h4>
+          <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 24px;">
+            How this example demonstrates effective prompting principles:
+          </p>
+
+          <div class="bait-item-enhanced">
+            <div class="bait-letter">B</div>
+            <div class="bait-content-enhanced">
+              <h5 class="bait-title">Be Specific</h5>
+              <p class="bait-description">
+                ${hasSpecifics ? '✓ Includes specific details, constraints, and requirements' : '✓ Provides clear task definition'}
+              </p>
+              <div class="bait-example-box">
+                <div class="bait-example-label">Example from prompt:</div>
+                <div class="bait-example-text">"${example.wasp.pattern.substring(0, 100)}${example.wasp.pattern.length > 100 ? '...' : ''}"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bait-item-enhanced">
+            <div class="bait-letter">A</div>
+            <div class="bait-content-enhanced">
+              <h5 class="bait-title">Add Context</h5>
+              <p class="bait-description">
+                ${hasContext ? '✓ Provides situational background and relevant details' : '✓ Establishes the scenario'}
+              </p>
+              <div class="bait-example-box">
+                <div class="bait-example-label">Context provided:</div>
+                <div class="bait-example-text">"${example.wasp.situation.substring(0, 100)}${example.wasp.situation.length > 100 ? '...' : ''}"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bait-item-enhanced">
+            <div class="bait-letter">I</div>
+            <div class="bait-content-enhanced">
+              <h5 class="bait-title">Include Examples</h5>
+              <p class="bait-description">
+                ${hasExamples ? '✓ Contains examples or demonstrations' : '✓ Clear task definition serves as implicit example'}
+              </p>
+              <div class="bait-example-box">
+                <div class="bait-example-label">Expected output shows:</div>
+                <div class="bait-example-text">"${example.output.substring(0, 100).replace(/\n/g, ' ')}${example.output.length > 100 ? '...' : ''}"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bait-item-enhanced">
+            <div class="bait-letter">T</div>
+            <div class="bait-content-enhanced">
+              <h5 class="bait-title">Tone & Format</h5>
+              <p class="bait-description">
+                ${hasTone ? '✓ Specifies desired tone' : ''}
+                ${hasFormat ? '✓ Defines output format' : '✓ Implies format through task description'}
+              </p>
+              <div class="bait-example-box">
+                <div class="bait-example-label">Style guidance:</div>
+                <div class="bait-example-text">"${example.wasp.pattern}"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     // Helper functions
@@ -1190,6 +1541,14 @@
         }, 2000);
       }
     }
+
+    // Framework toggle event listeners
+    document.querySelectorAll('.framework-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const framework = btn.dataset.framework;
+        switchFramework(framework);
+      });
+    });
 
     // Initialize
     Storage.markVisited('examples');

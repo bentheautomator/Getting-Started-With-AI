@@ -13,6 +13,7 @@
   --text-dark: #333333;
   --text-medium: #666666;
   --text-light: #999999;
+  --border-light: #dee2e6;
 
   /* WASP Component Colors */
   --wasp-who: #4CAF50;
@@ -78,4 +79,97 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-full: 9999px;
+
+  /* Base Font Size (for scaling) */
+  --font-size-base: 16px;
+}
+
+/* Font Size Control Scales */
+body.font-size-small {
+  --font-size-base: 14px;
+  --heading-1: 28px;
+  --heading-2: 23px;
+  --heading-3: 19px;
+  --heading-4: 16px;
+  --body: 14px;
+  --small: 12px;
+  --tiny: 11px;
+}
+
+body.font-size-medium {
+  --font-size-base: 16px;
+  --heading-1: 32px;
+  --heading-2: 26px;
+  --heading-3: 22px;
+  --heading-4: 18px;
+  --body: 16px;
+  --small: 14px;
+  --tiny: 12px;
+}
+
+body.font-size-large {
+  --font-size-base: 18px;
+  --heading-1: 36px;
+  --heading-2: 29px;
+  --heading-3: 25px;
+  --heading-4: 20px;
+  --body: 18px;
+  --small: 16px;
+  --tiny: 14px;
+}
+
+/* Font Size Toggle Control */
+.font-size-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: var(--space-sm);
+}
+
+.font-size-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: var(--semibold);
+  color: var(--text-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.font-size-btn:hover {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+  background: rgba(45, 80, 22, 0.05);
+}
+
+.font-size-btn.active {
+  background: var(--primary-green);
+  color: var(--white);
+  border-color: var(--primary-green);
+}
+
+.font-size-btn:focus {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .font-size-toggle {
+    margin-right: var(--space-xs);
+  }
+
+  .font-size-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
 }

@@ -10,8 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Accordion functionality
   initializeAccordions();
 
-  // Filter functionality
-  initializeFilters();
+  // Filter functionality (skip if page has custom filter logic)
+  if (!window.skipFilterInit) {
+    initializeFilters();
+  }
 
   // Form character counters
   initializeCharCounters();

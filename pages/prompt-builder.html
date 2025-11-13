@@ -247,6 +247,45 @@
       font-size: 12px;
       color: var(--text-medium);
     }
+
+    /* Framework Toggle */
+    .framework-toggle {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .framework-toggle-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--border-light);
+      background: white;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .framework-toggle-btn:hover {
+      border-color: var(--primary-green);
+      background: rgba(45, 80, 22, 0.05);
+    }
+
+    .framework-toggle-btn.active {
+      background: var(--primary-green);
+      color: white;
+      border-color: var(--primary-green);
+    }
+
+    .framework-description {
+      font-size: 14px;
+      color: var(--text-medium);
+      margin-bottom: 24px;
+      padding: 12px;
+      background: var(--background);
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
@@ -255,7 +294,14 @@
     <header class="site-header">
       <div class="header-content">
         <a href="../index.html" class="site-logo">🎯 CARE & BAIT</a>
-        <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+        <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
+          <div class="font-size-toggle" aria-label="Font size control">
+            <button class="font-size-btn" data-size="small" aria-label="Small text" title="Small">S</button>
+            <button class="font-size-btn active" data-size="medium" aria-label="Medium text" title="Medium">M</button>
+            <button class="font-size-btn" data-size="large" aria-label="Large text" title="Large">L</button>
+          </div>
+          <button class="mobile-menu-toggle" id="menu-toggle">☰</button>
+        </div>
       </div>
     </header>
     
@@ -300,7 +346,7 @@
       <main class="main-content" id="main-content">
         <h1>Interactive Prompt Builder</h1>
         <p style="font-size: 18px; color: var(--text-medium); margin-bottom: 32px;">
-          Build professional AI prompts step-by-step using the WASP framework. Your prompt updates in real-time as you type.
+          Build professional AI prompts step-by-step using the CARE or WASP framework. Your prompt updates in real-time as you type.
         </p>
 
         <!-- Scenario Selector -->
@@ -338,68 +384,80 @@
 
         <hr style="margin: 48px 0; border: none; border-top: 2px solid var(--border-light);">
 
+        <!-- Framework Selection -->
+        <section style="margin-bottom: 32px;">
+          <h2>Choose Your Framework</h2>
+          <div class="framework-toggle">
+            <button class="framework-toggle-btn active" data-framework="care" onclick="switchBuilderFramework('care')">🎯 CARE Format</button>
+            <button class="framework-toggle-btn" data-framework="wasp" onclick="switchBuilderFramework('wasp')">🐝 WASP Format</button>
+          </div>
+          <div class="framework-description" id="framework-description">
+            CARE: Context → Action → Role → End Format (Default, recommended for beginners)
+          </div>
+        </section>
+
         <!-- Builder Section -->
         <section class="builder-container">
           <!-- Input Form -->
           <div class="builder-section">
-            <h3>🐝 Build Your WASP Prompt</h3>
+            <h3 id="builder-title">🎯 Build Your CARE Prompt</h3>
             
             <form id="prompt-form">
-              <div class="form-group">
+              <div class="form-group" id="field1-group">
                 <label for="who">
-                  W - Who (Role)
-                  <span class="label-helper">What expert should the AI be?</span>
+                  <span id="field1-label">R - Role</span>
+                  <span class="label-helper" id="field1-helper">What expert should the AI be?</span>
                 </label>
-                <input 
-                  type="text" 
-                  id="who" 
+                <input
+                  type="text"
+                  id="who"
                   placeholder="e.g., You are a professional pest control customer service manager"
                   maxlength="200"
                 >
                 <div class="char-counter"><span id="who-count">0</span>/200</div>
-                <div class="field-hint">💡 Tip: Be specific about expertise level and audience focus</div>
+                <div class="field-hint" id="field1-hint">💡 Tip: Be specific about expertise level and audience focus</div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" id="field2-group">
                 <label for="action">
-                  A - Action (Task)
-                  <span class="label-helper">What should the AI create?</span>
+                  <span id="field2-label">A - Action</span>
+                  <span class="label-helper" id="field2-helper">What should the AI create?</span>
                 </label>
-                <textarea 
-                  id="action" 
+                <textarea
+                  id="action"
                   placeholder="e.g., Write a follow-up email to a customer after their termite inspection"
                   maxlength="300"
                 ></textarea>
                 <div class="char-counter"><span id="action-count">0</span>/300</div>
-                <div class="field-hint">💡 Tip: Use action verbs like Write, Create, Explain, Generate</div>
+                <div class="field-hint" id="field2-hint">💡 Tip: Use action verbs like Write, Create, Explain, Generate</div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" id="field3-group">
                 <label for="situation">
-                  S - Situation (Context)
-                  <span class="label-helper">What background does the AI need?</span>
+                  <span id="field3-label">C - Context</span>
+                  <span class="label-helper" id="field3-helper">What background does the AI need?</span>
                 </label>
-                <textarea 
-                  id="situation" 
+                <textarea
+                  id="situation"
                   placeholder="e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price"
                   maxlength="500"
                 ></textarea>
                 <div class="char-counter"><span id="situation-count">0</span>/500</div>
-                <div class="field-hint">💡 Tip: Include relevant details: audience, location, constraints, specific circumstances</div>
+                <div class="field-hint" id="field3-hint">💡 Tip: Include relevant details: audience, location, constraints, specific circumstances</div>
               </div>
 
-              <div class="form-group">
+              <div class="form-group" id="field4-group">
                 <label for="pattern">
-                  P - Pattern (Style)
-                  <span class="label-helper">How should it look and sound?</span>
+                  <span id="field4-label">E - End Format</span>
+                  <span class="label-helper" id="field4-helper">How should the output look?</span>
                 </label>
-                <textarea 
-                  id="pattern" 
+                <textarea
+                  id="pattern"
                   placeholder="e.g., Keep under 150 words, empathetic tone. Include financing option and warranty. End with clear call-to-action"
                   maxlength="400"
                 ></textarea>
                 <div class="char-counter"><span id="pattern-count">0</span>/400</div>
-                <div class="field-hint">💡 Tip: Specify length, tone, format, and any must-include elements</div>
+                <div class="field-hint" id="field4-hint">💡 Tip: Specify length, tone, format, and any must-include elements</div>
               </div>
             </form>
           </div>
@@ -416,19 +474,19 @@
               <h4>✓ BAIT Quality Check</h4>
               <div class="bait-item" id="bait-specific">
                 <input type="checkbox" id="check-specific" disabled>
-                <label for="check-specific"><strong>B</strong>e Specific - Action is clear and detailed</label>
+                <label for="check-specific" id="bait-specific-label"><strong>B</strong>e Specific - Action is clear and detailed</label>
               </div>
               <div class="bait-item" id="bait-context">
                 <input type="checkbox" id="check-context" disabled>
-                <label for="check-context"><strong>A</strong>dd Context - Situation provides background</label>
+                <label for="check-context" id="bait-context-label"><strong>A</strong>dd Context - Context provides background</label>
               </div>
               <div class="bait-item" id="bait-examples">
                 <input type="checkbox" id="check-examples" disabled>
-                <label for="check-examples"><strong>I</strong>nclude Examples - Pattern shows desired style</label>
+                <label for="check-examples" id="bait-examples-label"><strong>I</strong>nclude Examples - End Format shows desired style</label>
               </div>
               <div class="bait-item" id="bait-tone">
                 <input type="checkbox" id="check-tone" disabled>
-                <label for="check-tone"><strong>T</strong>one & Format - Length and tone specified</label>
+                <label for="check-tone" id="bait-tone-label"><strong>T</strong>one & Format - Length and tone specified in End Format</label>
               </div>
             </div>
 
@@ -452,11 +510,12 @@
           <h2>Need Help?</h2>
           <div class="grid grid-2">
             <div>
-              <h3 style="font-size: 16px; margin-bottom: 12px;">📖 Review the Framework</h3>
+              <h3 style="font-size: 16px; margin-bottom: 12px;">📖 Review the Frameworks</h3>
               <p style="font-size: 14px; color: var(--text-medium); margin-bottom: 12px;">
-                Not sure what to put in each field? Review the complete WASP framework with examples.
+                Not sure what to put in each field? Review the complete CARE and WASP frameworks with examples.
               </p>
-              <a href="wasp-framework.html" class="btn btn-secondary">Learn WASP →</a>
+              <a href="care-framework.html" class="btn btn-secondary">Learn CARE →</a>
+              <a href="wasp-framework.html" class="btn btn-secondary" style="margin-left: 8px;">Learn WASP →</a>
             </div>
             <div>
               <h3 style="font-size: 16px; margin-bottom: 12px;">💡 Browse Examples</h3>
@@ -506,17 +565,151 @@
   <script src="../js/progress.js"></script>
   <script src="../js/copy-clipboard.js"></script>
   <script src="../js/modern-interactions.js"></script>
+  <script src="../js/font-size-control.js"></script>
   <script src="../js/main.js"></script>
   
   <script>
     // Prompt builder functionality
     const fields = ['who', 'action', 'situation', 'pattern'];
-    
+    let currentBuilderFramework = 'care'; // Default to CARE
+
+    // Framework configurations
+    const frameworkConfigs = {
+      care: {
+        title: '🎯 Build Your CARE Prompt',
+        description: 'CARE: Context → Action → Role → End Format (Default, recommended for beginners)',
+        fields: {
+          field1: {
+            label: 'R - Role',
+            helper: 'What expert should the AI be?',
+            placeholder: 'e.g., You are a professional pest control customer service manager',
+            hint: '💡 Tip: Be specific about expertise level and audience focus'
+          },
+          field2: {
+            label: 'A - Action',
+            helper: 'What should the AI create?',
+            placeholder: 'e.g., Write a follow-up email to a customer after their termite inspection',
+            hint: '💡 Tip: Use action verbs like Write, Create, Explain, Generate'
+          },
+          field3: {
+            label: 'C - Context',
+            helper: 'What background does the AI need?',
+            placeholder: 'e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price',
+            hint: '💡 Tip: Include relevant details: audience, location, constraints, specific circumstances'
+          },
+          field4: {
+            label: 'E - End Format',
+            helper: 'How should the output look?',
+            placeholder: 'e.g., Keep under 150 words, empathetic tone. Include financing option and warranty. End with clear call-to-action',
+            hint: '💡 Tip: Specify length, tone, format, and any must-include elements'
+          }
+        },
+        baitLabels: {
+          specific: '<strong>B</strong>e Specific - Action is clear and detailed',
+          context: '<strong>A</strong>dd Context - Context provides background',
+          examples: '<strong>I</strong>nclude Examples - End Format shows desired style',
+          tone: '<strong>T</strong>one & Format - Length and tone specified in End Format'
+        },
+        assemblyOrder: ['situation', 'action', 'who', 'pattern'] // Context, Action, Role, End Format
+      },
+      wasp: {
+        title: '🐝 Build Your WASP Prompt',
+        description: 'WASP: Who → Action → Situation → Pattern (Traditional framework)',
+        fields: {
+          field1: {
+            label: 'W - Who (Role)',
+            helper: 'What expert should the AI be?',
+            placeholder: 'e.g., You are a professional pest control customer service manager',
+            hint: '💡 Tip: Be specific about expertise level and audience focus'
+          },
+          field2: {
+            label: 'A - Action (Task)',
+            helper: 'What should the AI create?',
+            placeholder: 'e.g., Write a follow-up email to a customer after their termite inspection',
+            hint: '💡 Tip: Use action verbs like Write, Create, Explain, Generate'
+          },
+          field3: {
+            label: 'S - Situation (Context)',
+            helper: 'What background does the AI need?',
+            placeholder: 'e.g., Customer had inspection yesterday, found moderate activity, quoted $1,200, seemed concerned about price',
+            hint: '💡 Tip: Include relevant details: audience, location, constraints, specific circumstances'
+          },
+          field4: {
+            label: 'P - Pattern (Style)',
+            helper: 'How should it look and sound?',
+            placeholder: 'e.g., Keep under 150 words, empathetic tone. Include financing option and warranty. End with clear call-to-action',
+            hint: '💡 Tip: Specify length, tone, format, and any must-include elements'
+          }
+        },
+        baitLabels: {
+          specific: '<strong>B</strong>e Specific - Action is clear and detailed',
+          context: '<strong>A</strong>dd Context - Situation provides background',
+          examples: '<strong>I</strong>nclude Examples - Pattern shows desired style',
+          tone: '<strong>T</strong>one & Format - Length and tone specified in Pattern'
+        },
+        assemblyOrder: ['who', 'action', 'situation', 'pattern'] // Who, Action, Situation, Pattern
+      }
+    };
+
+    // Switch framework
+    function switchBuilderFramework(framework) {
+      currentBuilderFramework = framework;
+
+      // Update button states
+      document.querySelectorAll('.framework-toggle-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.framework === framework) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Update UI
+      updateFieldLabels(framework);
+      updatePreview();
+      validateBAIT();
+    }
+
+    // Update field labels and placeholders
+    function updateFieldLabels(framework) {
+      const config = frameworkConfigs[framework];
+
+      // Update title and description
+      document.getElementById('builder-title').textContent = config.title;
+      document.getElementById('framework-description').textContent = config.description;
+
+      // Update each field
+      Object.keys(config.fields).forEach(fieldKey => {
+        const fieldConfig = config.fields[fieldKey];
+        document.getElementById(`${fieldKey}-label`).textContent = fieldConfig.label;
+        document.getElementById(`${fieldKey}-helper`).textContent = fieldConfig.helper;
+        document.getElementById(`${fieldKey}-hint`).textContent = fieldConfig.hint;
+
+        // Update placeholder (map field1-4 to actual input IDs)
+        const inputMap = {
+          field1: 'who',
+          field2: 'action',
+          field3: 'situation',
+          field4: 'pattern'
+        };
+        const inputId = inputMap[fieldKey];
+        const inputElement = document.getElementById(inputId);
+        if (inputElement) {
+          inputElement.placeholder = fieldConfig.placeholder;
+        }
+      });
+
+      // Update BAIT labels
+      document.getElementById('bait-specific-label').innerHTML = config.baitLabels.specific;
+      document.getElementById('bait-context-label').innerHTML = config.baitLabels.context;
+      document.getElementById('bait-examples-label').innerHTML = config.baitLabels.examples;
+      document.getElementById('bait-tone-label').innerHTML = config.baitLabels.tone;
+    }
+
     // Initialize character counters
     fields.forEach(field => {
       const input = document.getElementById(field);
       const counter = document.getElementById(`${field}-count`);
-      
+
       input.addEventListener('input', () => {
         counter.textContent = input.value.length;
         updatePreview();
@@ -526,27 +719,34 @@
 
     // Update live preview
     function updatePreview() {
-      const who = document.getElementById('who').value.trim();
-      const action = document.getElementById('action').value.trim();
-      const situation = document.getElementById('situation').value.trim();
-      const pattern = document.getElementById('pattern').value.trim();
-      
+      const values = {
+        who: document.getElementById('who').value.trim(),
+        action: document.getElementById('action').value.trim(),
+        situation: document.getElementById('situation').value.trim(),
+        pattern: document.getElementById('pattern').value.trim()
+      };
+
       const preview = document.getElementById('preview');
-      
-      if (!who && !action && !situation && !pattern) {
+
+      if (!values.who && !values.action && !values.situation && !values.pattern) {
         preview.className = 'preview-box empty';
         preview.textContent = 'Start filling out the form on the left to see your prompt build in real-time...';
         return;
       }
-      
+
       preview.className = 'preview-box';
-      
+
+      // Assemble prompt in framework-specific order
+      const config = frameworkConfigs[currentBuilderFramework];
+      const order = config.assemblyOrder;
+
       let prompt = '';
-      if (who) prompt += who + ' ';
-      if (action) prompt += action + ' ';
-      if (situation) prompt += situation + ' ';
-      if (pattern) prompt += pattern;
-      
+      order.forEach(fieldName => {
+        if (values[fieldName]) {
+          prompt += values[fieldName] + ' ';
+        }
+      });
+
       preview.textContent = prompt.trim();
     }
 
@@ -783,6 +983,9 @@
     // Initialize
     Storage.markVisited('prompt-builder');
     displaySavedPrompts();
+
+    // Set initial framework labels (CARE is default)
+    updateFieldLabels('care');
   </script>
 </body>
 </html>
