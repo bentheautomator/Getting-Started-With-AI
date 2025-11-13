@@ -15,12 +15,64 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/utilities.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/mobile-enhancements.css">
   <link rel="stylesheet" href="css/enhanced-examples.css">
   <link rel="stylesheet" href="css/print.css">
+
+  <!-- Custom Homepage Styles -->
+  <style>
+    /* Better framework card spacing and readability */
+    .accordion-body ul {
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+
+    .accordion-body p {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* Badge for START HERE */
+    .badge-recommended {
+      background: var(--primary-green);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+      display: inline-block;
+    }
+
+    /* Emphasized accordion for CARE */
+    .accordion-primary {
+      border: 3px solid var(--primary-green);
+    }
+
+    .accordion-primary .accordion-header {
+      background: linear-gradient(135deg, rgba(45, 80, 22, 0.05), rgba(255, 255, 255, 1));
+    }
+
+    /* Quick links grid max 3 columns */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 1024px) {
+      .quick-links {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
@@ -35,11 +87,6 @@
         <a href="index.html" class="site-logo">🎯 AI Frameworks Made Easy</a>
 
         <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
-          <div class="search-container">
-            <input type="search" class="search-input" placeholder="Search examples, topics..." id="global-search" aria-label="Search site">
-            <span class="search-icon">🔍</span>
-            <div class="search-results" id="search-results" hidden></div>
-          </div>
           <div class="font-size-toggle" aria-label="Font size control">
             <button class="font-size-btn" data-size="small" aria-label="Small text" title="Small">S</button>
             <button class="font-size-btn active" data-size="medium" aria-label="Medium text" title="Medium">M</button>
@@ -105,135 +152,7 @@
           <a href="pages/getting-started.html" class="btn btn-primary" style="background: white; color: var(--primary-green); margin-top: 16px;">Get Started →</a>
         </section>
 
-        <!-- Progress Overview -->
-        <section id="progress-overview" style="margin-bottom: 48px;">
-          <h2>Your Progress</h2>
-          <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <div>
-                <h3 style="margin: 0;">Welcome Back!</h3>
-                <p style="margin: 0; color: var(--text-medium);">Keep learning to master AI prompting</p>
-              </div>
-              <div style="text-align: right;">
-                <div style="font-size: 32px; font-weight: bold; color: var(--primary-green);" id="completion-percentage">0%</div>
-                <div style="font-size: 14px; color: var(--text-medium);">Complete</div>
-              </div>
-            </div>
-            <div style="background: var(--background); height: 8px; border-radius: 4px; overflow: hidden;">
-              <div style="background: var(--success-green); height: 100%; width: 0%; transition: width 0.3s;" id="progress-fill"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Quick Links -->
-        <section style="margin-bottom: 48px;">
-          <h2>Start Here</h2>
-          <div class="quick-links">
-            <a href="pages/getting-started.html" class="quick-link-card">
-              <div class="quick-link-icon">🎓</div>
-              <div class="quick-link-title">Getting Started</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Learn AI basics and choose your tool</p>
-            </a>
-
-            <a href="pages/care-framework.html" class="quick-link-card">
-              <div class="quick-link-icon">🎯</div>
-              <div class="quick-link-title">CARE Framework</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Context → Action → Role → End Format</p>
-            </a>
-
-            <a href="pages/wasp-framework.html" class="quick-link-card">
-              <div class="quick-link-icon">🐝</div>
-              <div class="quick-link-title">WASP Framework</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Who → Action → Situation → Pattern</p>
-            </a>
-
-            <a href="pages/bait-checklist.html" class="quick-link-card">
-              <div class="quick-link-icon">✓</div>
-              <div class="quick-link-title">BAIT Checklist</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Quality check for your prompts</p>
-            </a>
-
-            <a href="pages/examples.html" class="quick-link-card">
-              <div class="quick-link-icon">📚</div>
-              <div class="quick-link-title">Example Library</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">32 ready-to-use examples</p>
-            </a>
-
-            <a href="pages/prompt-builder.html" class="quick-link-card">
-              <div class="quick-link-icon">🔨</div>
-              <div class="quick-link-title">Prompt Builder</div>
-              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Create custom prompts</p>
-            </a>
-          </div>
-        </section>
-
-        <!-- Time Savings -->
-        <section style="margin-bottom: 48px;">
-          <div class="card" style="background: linear-gradient(135deg, rgba(45, 80, 22, 0.1), rgba(39, 174, 96, 0.1)); border-left: 4px solid var(--success-green);">
-            <h3>⏱️ How Much Time Can You Save?</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px;">
-              <div>
-                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">10-15 min</div>
-                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Writing customer emails</div>
-                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 20 min → Now: 5 min</div>
-              </div>
-              <div>
-                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">30-45 min</div>
-                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Creating social media posts</div>
-                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 1 hour → Now: 15 min</div>
-              </div>
-              <div>
-                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">5-10 hours</div>
-                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Per week total</div>
-                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Get back time for real work</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- What You'll Learn -->
-        <section style="margin-bottom: 48px;">
-          <h2>What You'll Learn</h2>
-          <div class="grid grid-3">
-            <div class="card">
-              <h3 style="color: var(--care-action);">🎯 CARE Framework</h3>
-              <p><strong>Build great prompts</strong> using four simple parts:</p>
-              <ul style="font-size: 14px;">
-                <li><strong>C</strong>ontext - Background info</li>
-                <li><strong>A</strong>ction - What to do</li>
-                <li><strong>R</strong>ole - AI's identity</li>
-                <li><strong>E</strong>nd Format - Style & length</li>
-              </ul>
-              <p style="font-size: 13px; color: var(--text-medium); margin-top: 12px;"><em>Recommended for beginners</em></p>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--wasp-action);">🐝 WASP Framework</h3>
-              <p><strong>Alternative approach</strong> with four parts:</p>
-              <ul style="font-size: 14px;">
-                <li><strong>W</strong>ho - AI's role</li>
-                <li><strong>A</strong>ction - What to do</li>
-                <li><strong>S</strong>ituation - Context</li>
-                <li><strong>P</strong>attern - Output style</li>
-              </ul>
-              <p style="font-size: 13px; color: var(--text-medium); margin-top: 12px;"><em>Traditional framework</em></p>
-            </div>
-
-            <div class="card">
-              <h3 style="color: var(--accent-gold);">✓ BAIT Checklist</h3>
-              <p><strong>Check your work</strong> with this 4-point quality check:</p>
-              <ul style="font-size: 14px;">
-                <li><strong>B</strong>e Specific</li>
-                <li><strong>A</strong>dd Context</li>
-                <li><strong>I</strong>nclude Examples</li>
-                <li><strong>T</strong>one & Format</li>
-              </ul>
-              <p style="font-size: 13px; color: var(--text-medium); margin-top: 12px;"><em>Works with both frameworks</em></p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Featured Examples -->
+        <!-- Try Your First Prompt (MOVED UP) -->
         <section style="margin-bottom: 48px;">
           <h2>Try Your First Prompt</h2>
           <p style="color: var(--text-medium);">Here's a simple example to get you started. Copy it and try it in ChatGPT!</p>
@@ -289,6 +208,160 @@
                 <li>Change "today" to "yesterday" or "this morning"</li>
                 <li>Add the customer's name if you want</li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Time Savings -->
+        <section style="margin-bottom: 48px;">
+          <div class="card" style="background: linear-gradient(135deg, rgba(45, 80, 22, 0.1), rgba(39, 174, 96, 0.1)); border-left: 4px solid var(--success-green);">
+            <h3>⏱️ How Much Time Can You Save?</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px;">
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">10-15 min</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Writing customer emails</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 20 min → Now: 5 min</div>
+              </div>
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">30-45 min</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Creating social media posts</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Was: 1 hour → Now: 15 min</div>
+              </div>
+              <div>
+                <div style="font-size: 36px; font-weight: bold; color: var(--primary-green);">5-10 hours</div>
+                <div style="font-size: 14px; color: var(--text-medium); margin-top: 4px;">Per week total</div>
+                <div style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Get back time for real work</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- What You'll Learn -->
+        <section style="margin-bottom: 48px;">
+          <h2>What You'll Learn</h2>
+
+          <!-- CARE Framework Accordion (Primary, Open by Default) -->
+          <div class="accordion accordion-primary" style="margin-bottom: 16px;">
+            <button class="accordion-header" aria-expanded="true">
+              <span>🎯 CARE Framework<span class="badge-recommended">START HERE</span></span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content active">
+              <div class="accordion-body">
+                <p><strong>Build great prompts</strong> using four simple parts:</p>
+                <ul>
+                  <li><strong>C</strong>ontext - Background info</li>
+                  <li><strong>A</strong>ction - What to do</li>
+                  <li><strong>R</strong>ole - AI's identity</li>
+                  <li><strong>E</strong>nd Format - Style & length</li>
+                </ul>
+                <p style="color: var(--text-medium); margin-top: 12px;"><em>Recommended for beginners - start here if you're new to AI prompting</em></p>
+                <a href="pages/care-framework.html" class="btn btn-primary" style="margin-top: 16px;">Learn CARE Framework →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- WASP Framework Accordion (Alternative) -->
+          <div class="accordion" style="margin-bottom: 16px;">
+            <button class="accordion-header" aria-expanded="false">
+              <span>🐝 WASP Framework <span style="font-size: 13px; color: var(--text-medium); font-weight: normal;">(Alternative)</span></span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Alternative approach</strong> with four parts:</p>
+                <ul>
+                  <li><strong>W</strong>ho - AI's role</li>
+                  <li><strong>A</strong>ction - What to do</li>
+                  <li><strong>S</strong>ituation - Context</li>
+                  <li><strong>P</strong>attern - Output style</li>
+                </ul>
+                <p style="color: var(--text-medium); margin-top: 12px;"><em>Traditional framework - another way to structure your prompts</em></p>
+                <a href="pages/wasp-framework.html" class="btn btn-secondary" style="margin-top: 16px;">Learn WASP Framework →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- BAIT Checklist Accordion -->
+          <div class="accordion" style="margin-bottom: 16px;">
+            <button class="accordion-header" aria-expanded="false">
+              <span>✓ BAIT Checklist</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-body">
+                <p><strong>Check your work</strong> with this 4-point quality check:</p>
+                <ul>
+                  <li><strong>B</strong>e Specific</li>
+                  <li><strong>A</strong>dd Context</li>
+                  <li><strong>I</strong>nclude Examples</li>
+                  <li><strong>T</strong>one & Format</li>
+                </ul>
+                <p style="color: var(--text-medium); margin-top: 12px;"><em>Works with both frameworks - use this to validate your prompts</em></p>
+                <a href="pages/bait-checklist.html" class="btn btn-secondary" style="margin-top: 16px;">Learn BAIT Checklist →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section style="margin-bottom: 48px;">
+          <h2>Start Here</h2>
+          <div class="quick-links">
+            <a href="pages/getting-started.html" class="quick-link-card">
+              <div class="quick-link-icon">🎓</div>
+              <div class="quick-link-title">Getting Started</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Learn AI basics and choose your tool</p>
+            </a>
+
+            <a href="pages/care-framework.html" class="quick-link-card">
+              <div class="quick-link-icon">🎯</div>
+              <div class="quick-link-title">CARE Framework</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Context → Action → Role → End Format</p>
+            </a>
+
+            <a href="pages/wasp-framework.html" class="quick-link-card">
+              <div class="quick-link-icon">🐝</div>
+              <div class="quick-link-title">WASP Framework</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Who → Action → Situation → Pattern</p>
+            </a>
+
+            <a href="pages/bait-checklist.html" class="quick-link-card">
+              <div class="quick-link-icon">✓</div>
+              <div class="quick-link-title">BAIT Checklist</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Quality check for your prompts</p>
+            </a>
+
+            <a href="pages/examples.html" class="quick-link-card">
+              <div class="quick-link-icon">📚</div>
+              <div class="quick-link-title">Example Library</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">32 ready-to-use examples</p>
+            </a>
+
+            <a href="pages/prompt-builder.html" class="quick-link-card">
+              <div class="quick-link-icon">🔨</div>
+              <div class="quick-link-title">Prompt Builder</div>
+              <p style="font-size: 14px; color: var(--text-medium); margin: 0;">Create custom prompts</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Progress Overview -->
+        <section id="progress-overview" style="margin-bottom: 48px;">
+          <h2>Your Progress</h2>
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div>
+                <h3 style="margin: 0;">Welcome Back!</h3>
+                <p style="margin: 0; color: var(--text-medium);">Keep learning to master AI prompting</p>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 32px; font-weight: bold; color: var(--primary-green);" id="completion-percentage">0%</div>
+                <div style="font-size: 14px; color: var(--text-medium);">Complete</div>
+              </div>
+            </div>
+            <div style="background: var(--background); height: 8px; border-radius: 4px; overflow: hidden;">
+              <div style="background: var(--success-green); height: 100%; width: 0%; transition: width 0.3s;" id="progress-fill"></div>
             </div>
           </div>
         </section>
@@ -358,7 +431,6 @@
   <!-- JavaScript -->
   <script src="js/storage.js"></script>
   <script src="js/navigation.js"></script>
-  <script src="js/search.js"></script>
   <script src="js/progress.js"></script>
   <script src="js/copy-clipboard.js"></script>
   <script src="js/modern-interactions.js"></script>
