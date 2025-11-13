@@ -172,20 +172,21 @@ All pages follow this structure:
 
 ## Content Pages
 
-The site has 10 trackable sections for progress calculation:
+The site has 11 trackable sections for progress calculation:
 
 1. **home** (index.html) - Homepage with quick start example
 2. **getting-started** - AI basics, tool comparison, terminology
-3. **wasp-framework** - WASP Framework explanation and examples
-4. **bait-checklist** - BAIT validation checklist
-5. **examples** - 30+ example prompts with WASP breakdown
-6. **prompt-builder** - Interactive WASP form builder
-7. **use-cases** - Industry-specific use cases
-8. **quick-reference** - Printable reference materials
-9. **faq** - 70 Q&As (content in AI-Prompting-FAQ.md)
-10. **resources** - Downloads and external resources
+3. **care-framework** - CARE Framework explanation and examples (PRIMARY)
+4. **wasp-framework** - WASP Framework explanation and examples (ALTERNATIVE)
+5. **bait-checklist** - BAIT validation checklist (works with both frameworks)
+6. **examples** - 30+ example prompts with framework breakdown
+7. **prompt-builder** - Interactive form builder
+8. **use-cases** - Industry-specific use cases
+9. **quick-reference** - Printable reference materials
+10. **faq** - 70 Q&As (content in AI-Prompting-FAQ.md)
+11. **resources** - Downloads and external resources
 
-Progress is calculated as `(sectionsVisited.length / 10) * 100` in storage.js:100.
+Progress is calculated as `(sectionsVisited.length / 11) * 100` in storage.js:102.
 
 ## Key UI Components
 

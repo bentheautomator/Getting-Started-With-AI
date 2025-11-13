@@ -99,7 +99,7 @@ const Storage = {
   // Get completion percentage
   getCompletionPercentage() {
     const progress = this.getProgress();
-    const totalSections = 10;
+    const totalSections = 11; // home, getting-started, care-framework, wasp-framework, bait-checklist, examples, prompt-builder, use-cases, quick-reference, faq, resources
     const visited = (progress.sectionsVisited || []).length;
     return Math.round((visited / totalSections) * 100);
   },
